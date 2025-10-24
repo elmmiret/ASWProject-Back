@@ -1,153 +1,131 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Programming.dev Feed</title>
-    <!-- Load Tailwind CSS from CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f3f4f6;
-        }
-    </style>
-</head>
-<body class="min-h-screen flex flex-col">
+<%#
+  This file is for the main feed content and assumes it is wrapped by 
+  app/views/layouts/application.html.erb, which handles the HTML, HEAD, and BODY tags.
+%>
 
-    <%# FLASH MESSAGES: Displays notices (like the success message) %>
-    <% if notice %>
-      <div id="flash-notice" class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-md mx-auto max-w-7xl mt-4" role="alert">
-        <p class="font-bold">Success!</p>
-        <p class="text-sm"><%= notice %></p>
-      </div>
-    <% end %>
+<%# -------------------- HEADER / NAVIGATION BAR -------------------- %>
+<header class="app-header">
+    <div class="nav-content">
+        
+        <%# Left side: App Name %>
+        <a href="<%= root_path %>" class="app-logo">
+            (Name of the app)
+        </a>
+        
+        <%# Center: Main Navigation Buttons (Centered) %>
+        <div class="nav-center-group">
+            <a href="#" class="nav-button">Communities</a>
+            <%# [Button called Create post connected which goes to the create post page when clicked] %>
+            <a href="<%= new_post_path %>" class="nav-button create-post-button">Create Post</a>
+            <a href="#" class="nav-button">Create Community</a>
+        </div>
 
-    <!-- Header / Navbar -->
-    <header class="bg-white shadow-md sticky top-0 z-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav class="h-16 flex items-center justify-between">
-                
-                <!-- START LEFT BLOCK: Logo + Links (Tightly Grouped) -->
-                <div class="flex items-center space-x-6"> 
+        <%# Far Right: Auth Group %>
+        <div class="auth-group">
+            <%# [sign in] %>
+            <a href="#" class="auth-button sign-in">Sign In</a>
+            <%# [log in] %>
+            <a href="#" class="auth-button log-in">Log In</a>
+        </div>
+    </div>
+</header>
+
+<%# -------------------- MAIN CONTENT & LAYOUT -------------------- %>
+
+<main class="main-layout">
+    
+    <%# FEED COLUMN: Slightly off center to the left (66% width) %>
+    <div class="feed-column">
+        <h2 style="color: #d1d5db; font-size: 20px; margin-bottom: 20px;">Feed (New & Active)</h2>
+        
+        <%# POST LISTINGS START HERE %>
+        <%# Assuming @posts is an array of post objects for demonstration %>
+        <%# Placeholder logic for an empty feed: %>
+        <% if @posts.nil? || @posts.empty? %>
+            <div class="post-card" style="text-align: center; padding: 40px; display: block;">
+                <p style="font-weight: bold; font-size: 16px;">No Posts Available Yet</p>
+                <p style="font-size: 14px;">Use the "Create Post" button to start.</p>
+            </div>
+        <% else %>
+            <% @posts.each do |post| %>
+                <%# A wide box outlining the post %>
+                <div class="post-card">
                     
-                    <!-- Logo & Title (Updated) -->
-                    <a href="<%= root_path %>" class="flex items-center text-xl font-semibold text-gray-800 rounded-lg p-2 hover:bg-gray-50">
-                        <div class="w-8 h-8 rounded-full bg-blue-500 mr-2 flex items-center justify-center text-white text-sm">P</div>
-                        <span class="hidden sm:inline">Programming.dev</span>
-                        <span class="sm:hidden">P.dev</span>
+                    <%# LEFT SECTION: Voting Box %>
+                    <div class="voting-box">
+                        <%# [upvote button] %>
+                        <button class="vote-button upvote-button">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                        </button>
+                        <%# (number of upvotes) %>
+                        <span class="vote-score"><%= post.score %></span>
+                        <%# [downvote button] %>
+                        <button class="vote-button downvote-button">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                        </button>
+                    </div>
+
+                    <%# MIDDLE SECTION: Image/Link %>
+                    <%# [Post image, if it is a post with url it links to the url] %>
+                    <%# The link is conditionally set to the post URL if available %>
+                    <a href="<%= post.url.present? ? post.url : '#' %>" class="post-image-link" target="<%= post.url.present? ? '_blank' : '_self' %>">
+                        <%# Placeholder Icon for Image %>
+                        <svg class="placeholder-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-12 0h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                     </a>
-                    
-                    <!-- Main Links (Updated: Closer to title, added Create Community) -->
-                    <div class="hidden md:flex space-x-2"> 
-                        <a href="#" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md font-medium transition duration-150">Communities</a>
-                        <a href="<%= new_post_path %>" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md font-medium transition duration-150">Create Post</a>
-                        <a href="#" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md font-medium transition duration-150">Create Community</a>
-                    </div>
-                </div>
-                <!-- END LEFT BLOCK -->
 
-                <!-- Icons/User Actions (Remains far right) -->
-                <div class="flex items-center space-x-4">
-                    <button class="text-gray-500 hover:text-gray-700 p-2 rounded-full hover:bg-gray-100 transition duration-150">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                    </button>
-                    <a href="#" class="bg-blue-600 text-white px-4 py-1.5 rounded-lg font-medium hover:bg-blue-700 transition duration-150 shadow-md">Login</a>
-                    <button class="md:hidden text-gray-500 hover:text-gray-700 p-2 rounded-full hover:bg-gray-100 transition duration-150">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                    </button>
-                </div>
-            </nav>
-        </div>
-    </header>
+                    <%# RIGHT SECTION: Content and Actions %>
+                    <div class="post-content-section">
+                        <%# (title text) %>
+                        <h3 class="post-title"><%= post.title %></h3>
+                        
+                        <%# (post creator) (post community) %>
+                        <p class="post-meta">
+                            Posted by <%= post.author %> in /c/<%= post.community %>
+                        </p>
+                        
+                        <%# Simple text content (if available, otherwise it's just a link post) %>
+                        <% if post.content.present? %>
+                            <p style="font-size: 14px;"><%= post.content.truncate(120) %></p>
+                        <% end %>
 
-    <!-- Main Content Area -->
-    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6">
-        <div class="flex flex-col md:flex-row gap-6">
-
-            <!-- Primary Content Column -->
-            <div class="w-full md:w-8/12 lg:w-9/12">
-                <h2 class="text-2xl font-bold text-gray-700 mb-4">Feed Content</h2>
-
-                <!-- Control Bar (Listing, Sorting, etc.) - Remains static for now -->
-                <div class="flex flex-wrap gap-2 mb-6 bg-white p-3 rounded-lg shadow-sm border border-gray-200">
-                    <div class="flex space-x-1">
-                        <button class="px-3 py-1 text-sm bg-blue-600 text-white rounded-l-lg">Posts</button>
-                        <button class="px-3 py-1 text-sm text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-r-lg border">Comments</button>
-                    </div>
-                    <div class="flex space-x-1">
-                        <button class="px-3 py-1 text-sm bg-blue-600 text-white rounded-l-lg">Local</button>
-                        <button class="px-3 py-1 text-sm text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-r-lg border">All</button>
-                    </div>
-                    <select class="form-select text-sm p-1.5 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500">
-                        <option>Active</option>
-                        <option>Hot</option>
-                        <option>New</option>
-                        <option>Top Day</option>
-                    </select>
-                </div>
-
-                <!-- POST LISTINGS START HERE -->
-                <div class="space-y-4">
-                    
-                    <% if @posts.empty? %>
-                        <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 text-center text-gray-500">
-                            <p class="font-semibold mb-2">No Posts Yet!</p>
-                            <p class="text-sm">Be the first to create one!</p>
-                            <a href="<%= new_post_path %>" class="mt-4 inline-block bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-600 transition duration-150">Create First Post</a>
-                        </div>
-                    <% end %>
-
-                    <% @posts.each do |post| %>
-                        <!-- Single Post Card: Repeats for every item in the @posts list -->
-                        <div class="bg-white p-4 rounded-xl shadow-md flex space-x-4 border border-gray-200">
-                            <!-- Vote Bar/Score -->
-                            <div class="hidden sm:flex flex-col items-center justify-start text-gray-400">
-                                <button class="hover:text-blue-600 p-1 rounded-md"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg></button>
-                                <span class="font-bold text-lg text-gray-800"><%= post.score %></span>
-                                <button class="hover:text-red-600 p-1 rounded-md"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg></button>
-                            </div>
+                        <%# Post Actions %>
+                        <div class="post-actions">
+                            <%# [comment button] %>
+                            <a href="#" class="action-button">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 5px;" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                                <%= post.comments_count %> Comments
+                            </a>
                             
-                            <!-- Content Area -->
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-xl font-semibold mb-1 truncate"><%= post.title %></h3>
-                                <p class="text-sm text-blue-600 mb-2">/c/<%= post.community %></p>
-                                <div class="flex items-center text-sm text-gray-500 space-x-3">
-                                    <span class="flex items-center">
-                                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
-                                        <%= post.comments_count %> Comments
-                                    </span>
-                                    <span>·</span>
-                                    <%# Using strftime since Rails helpers like 'time_ago_in_words' aren't available here. %>
-                                    <span><%= post.created_at.strftime("%b %d, %Y") %></span>
-                                    <span>·</span>
-                                    <span class="text-gray-800">by <%= post.author %></span>
-                                </div>
-                            </div>
-
-                            <!-- Thumbnail (Image Placeholder) -->
-                            <div class="w-20 h-20 flex-shrink-0 bg-gray-200 rounded-lg overflow-hidden flex items-center justify-center">
-                                <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-12 0h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                            </div>
+                            <%# [chain symbol button linking to the url again] %>
+                            <% if post.url.present? %>
+                                <a href="<%= post.url %>" target="_blank" class="action-button">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 5px;" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.815l-1.554 1.553m0 0L5.63 18.064m1.102-1.101a4 4 0 005.656 0l4-4a4 4 0 10-5.656-5.656l-1.102 1.101z"></path></svg>
+                                    View Link
+                                </a>
+                            <% end %>
                         </div>
-                    <% end %>
-
+                    </div>
                 </div>
-                <!-- POST LISTINGS END HERE -->
+            <% end %>
+        <% end %>
 
-            </div>
+    </div>
 
-            <!-- Sidebar Column -->
-            <div class="hidden md:block md:w-4/12 lg:w-3/12">
-                <div class="bg-white p-4 rounded-xl shadow-md border border-gray-200 sticky top-20">
-                    <h3 class="text-lg font-bold text-gray-700 mb-3 border-b pb-2">Community Info</h3>
-                    <p class="text-sm text-gray-600 mb-4">
-                        This sidebar is perfect for community rules, links, or advertising.
-                    </p>
-                    <a href="<%= new_post_path %>" class="inline-block bg-green-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-600 transition duration-150">Create Post</a>
-                </div>
-            </div>
+    <%# SIDEBAR COLUMN (33% width, sticky) %>
+    <div class="sidebar-column">
+        <div class="post-form-container">
+            <h3 class="form-title" style="font-size: 18px;">Sidebar Information</h3>
+            <p style="font-size: 14px; color: #d1d5db;">This area can be used for community rules, trending topics, or user profiles.</p>
         </div>
-    </main>
-</body>
-</html>
+        
+        <%# Example of another card in the sidebar %>
+        <div class="post-form-container" style="margin-top: 20px;">
+            <h3 class="form-title" style="font-size: 18px;">Trending</h3>
+            <ul style="font-size: 14px; list-style: none; padding: 0;">
+                <li style="margin-bottom: 8px;">1. New Ruby 4.0 Features</li>
+                <li style="margin-bottom: 8px;">2. Latest CSS Grid Tricks</li>
+                <li>3. Database Design War</li>
+            </ul>
+        </div>
+    </div>
+</main>
