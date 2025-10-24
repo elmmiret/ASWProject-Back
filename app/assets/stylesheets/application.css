@@ -174,8 +174,8 @@ a {
 
 /* 2. Post Image/Thumbnail (Now resembling a comment icon more closely) */
 .post-image-link {
-    width: 40px; /* Smaller square */
-    height: 40px; /* Smaller square */
+    width: 120px; /* Smaller square */
+    height: 120px; /* Smaller square */
     flex-shrink: 0;
     margin: 0 10px; /* Centered between voting and content */
     border-radius: 4px;
@@ -206,7 +206,7 @@ a {
 
 .post-title {
     font-weight: bold;
-    font-size: 1em; /* Smaller title font */
+    font-size: 1.4em; /* Smaller title font */
     color: #ffffff;
     margin-bottom: 2px; /* Very tight spacing */
     white-space: nowrap;
@@ -217,7 +217,7 @@ a {
 .post-meta {
     font-size: 0.75em; /* Smaller meta font */
     color: #9ca3af;
-    margin-bottom: 5px; /* Tight spacing below meta */
+    margin-bottom: 0px; /* Tight spacing below meta */
     display: flex;
     align-items: center;
     gap: 5px; /* Gap between meta elements like author, community, time */
@@ -265,9 +265,9 @@ a {
 
 .post-form-wrapper {
     width: 100%;
-    max-width: 500px; /* Consistent narrower width for the form */
+    max-width: 900px; /* Consistent narrower width for the form */
     margin: 0 auto;
-    padding-top: 30px; /* Adjusted padding from the top */
+    padding-top: 150px; /* Adjusted padding from the top */
 }
 
 .post-form-container {
@@ -289,6 +289,11 @@ a {
 
 .form-field {
     margin-bottom: 15px; /* Reduced margin */
+    /* *** START: CHANGES FOR SIDE-BY-SIDE LAYOUT *** */
+    display: flex;
+    align-items: center; /* Vertically align items */
+    gap: 15px; /* Space between label and input */
+    /* *** END: CHANGES FOR SIDE-BY-SIDE LAYOUT *** */
 }
 
 .form-label {
@@ -297,6 +302,11 @@ a {
     font-weight: bold;
     color: #d1d5db;
     font-size: 0.9em; /* Smaller label font */
+    /* *** START: CHANGES FOR SIDE-BY-SIDE LAYOUT *** */
+    flex-basis: 120px; /* Give the label a fixed width */
+    text-align: right; /* Align label text to the right, next to the input */
+    flex-shrink: 0; /* Prevent label from shrinking */
+    /* *** END: CHANGES FOR SIDE-BY-SIDE LAYOUT *** */
 }
 
 .form-input,
@@ -304,6 +314,9 @@ a {
 .form-textarea {
     width: 100%;
     padding: 10px; /* Reduced padding */
+    /* *** START: CHANGES FOR SIDE-BY-SIDE LAYOUT *** */
+    flex-grow: 1; /* Allow input to take up the rest of the space */
+    /* *** END: CHANGES FOR SIDE-BY-SIDE LAYOUT *** */
     border: 1px solid #374151; /* Consistent border */
     background-color: #111827; /* Darker background for inputs */
     color: #ffffff;
@@ -330,6 +343,18 @@ a {
 
 .form-submit-wrapper {
     padding-top: 15px; /* Reduced padding */
+}
+
+.form-field-stacked {
+    display: block; /* Overrides the flex display */
+    gap: 0;
+    margin-left: 61px;
+}
+
+.form-field-stacked .form-label {
+    flex-basis: auto; /* Remove fixed label width */
+    text-align: left; /* Align label to the left */
+    margin-bottom: 5px; /* Add space between label and textarea */
 }
 
 .form-submit-button {
@@ -376,5 +401,16 @@ a {
     .post-form-container {
         padding: 20px;
         margin: 0 10px;
+    }
+    .form-field {
+        /* Revert to stacking on small screens for better usability */
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    .form-label {
+        flex-basis: auto; /* Remove fixed width */
+        text-align: left; /* Revert text alignment */
+        margin-bottom: 4px; /* Add back a small margin */
     }
 }
