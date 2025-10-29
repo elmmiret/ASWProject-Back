@@ -1,10 +1,416 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+/* -------------------------------------------------------------------
+ * Post Form Styles - Custom CSS for Dark Theme
+ * ------------------------------------------------------------------- */
+
+/* Base Styles: Black Background, White Text */
+body {
+    background-color: #111827; /* Very dark gray/black */
+    color: #ffffff; /* White text for contrast */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+a {
+    color: #4da6ff; /* A lighter blue for links */
+    text-decoration: none;
+}
+
+/* -------------------- GENERAL LAYOUT & HEADER -------------------- */
+
+.app-header {
+    background-color: #1f2937; /* Slightly lighter gray than body for header */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 20px; /* Reduced padding */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-center-group {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.app-logo {
+    font-size: 1.4em; /* Slightly smaller */
+    font-weight: bold;
+    color: #ffffff;
+    padding-right: 20px; /* Reduced spacing */
+    text-decoration: none;
+}
+
+/* Buttons in the Header */
+.nav-button,
+.auth-button {
+    padding: 6px 12px; /* Reduced padding */
+    border-radius: 4px; /* Slightly less rounded */
+    font-size: 0.85em; /* Slightly smaller font */
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s;
+    margin: 0 4px; /* Reduced margin */
+    border: 1px solid transparent;
+}
+
+.nav-button {
+    color: #d1d5db;
+    background-color: transparent;
+}
+
+.nav-button:hover {
+    background-color: #374151;
+}
+
+.create-post-button {
+    background-color: #3b82f6; /* Blue primary action */
+    color: #ffffff;
+}
+
+.create-post-button:hover {
+    background-color: #2563eb;
+}
+
+.auth-group {
+    display: flex;
+    align-items: center;
+}
+
+.auth-button.sign-in {
+    background-color: #1f2937;
+    border-color: #4b5563;
+}
+
+.auth-button.log-in {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+    color: #ffffff;
+}
+.auth-button.log-in:hover {
+    background-color: #2563eb;
+}
+
+/* -------------------- MAIN CONTENT LAYOUT -------------------- */
+
+.main-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 20px; /* Reduced padding */
+    display: flex;
+    gap: 20px; /* Reduced gap */
+}
+
+/* Off-center layout: Feed takes 2/3, Sidebar takes 1/3 */
+.feed-column {
+    flex: 2;
+    min-width: 0;
+}
+
+.sidebar-column {
+    flex: 1;
+    min-width: 250px; /* Slightly narrower sidebar */
+    position: sticky;
+    top: 80px; /* Adjusted sticky position */
+}
+
+/* -------------------- POST CARD STYLES (Detailed) -------------------- */
+.post-card {
+    background-color: #1f2937;
+    padding: 0;
+    border-radius: 8px;
+    border: 1px solid #374151;
+    margin-bottom: 10px; /* Reduced margin between cards */
+    color: #d1d5db;
+    display: flex;
+    align-items: center; /* Align items center for tighter row */
+}
+
+/* 1. Voting Column */
+.voting-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Center votes vertically */
+    padding: 8px 6px; /* Reduced padding */
+    background-color: #374151;
+    border-radius: 8px 0 0 8px;
+    height: 100%; /* Take full height of post-card */
+    min-width: 40px; /* Narrower width */
+    flex-shrink: 0;
+}
+
+.vote-button {
+    background: none;
+    border: none;
+    color: #9ca3af; /* More subdued than d1d5db */
+    cursor: pointer;
+    padding: 2px;
+    transition: color 0.2s;
+    line-height: 1; /* Tighter line height for buttons */
+}
+
+.vote-button:hover {
+    color: #3b82f6;
+}
+
+.vote-score {
+    font-weight: bold;
+    font-size: 0.9em; /* Smaller score font */
+    margin: 2px 0; /* Reduced margin */
+    color: #ffffff;
+}
+
+/* 2. Post Image/Thumbnail (Now resembling a comment icon more closely) */
+.post-image-link {
+    width: 120px; /* Smaller square */
+    height: 120px; /* Smaller square */
+    flex-shrink: 0;
+    margin: 0 10px; /* Centered between voting and content */
+    border-radius: 4px;
+    background-color: #374151; /* Darker placeholder */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #ffffff;
+    align-self: center; /* Align to center of the card */
+}
+
+.post-image-link .placeholder-icon {
+    width: 20px; /* Smaller icon */
+    height: 20px;
+    color: #9ca3af; /* More subdued */
+}
+
+/* 3. Post Content Group (Title, Details, Actions) */
+.post-content-section {
+    flex-grow: 1;
+    padding: 10px 15px 10px 0; /* Reduced padding, no left padding as image provides spacing */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0; /* Allows content to shrink */
+}
+
+.post-title {
+    font-weight: bold;
+    font-size: 1.4em; /* Smaller title font */
+    color: #ffffff;
+    margin-bottom: 2px; /* Very tight spacing */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.post-meta {
+    font-size: 0.75em; /* Smaller meta font */
+    color: #9ca3af;
+    margin-bottom: 0px; /* Tight spacing below meta */
+    display: flex;
+    align-items: center;
+    gap: 5px; /* Gap between meta elements like author, community, time */
+}
+.post-meta .community-link {
+    color: #4da6ff; /* Specific link color for community */
+}
+.post-meta .meta-tag {
+    background-color: #374151;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.7em;
+    color: #d1d5db;
+}
+
+
+.post-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Tighter gap between action buttons */
+    margin-top: 5px; /* Reduced margin from content */
+    padding-top: 5px; /* Reduced padding */
+    border-top: 1px solid #374151; /* Lighter border */
+}
+
+.action-button {
+    display: flex;
+    align-items: center;
+    color: #9ca3af; /* Subdued color */
+    font-size: 0.8em; /* Smaller font */
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.action-button svg {
+    width: 16px; /* Smaller icon size */
+    height: 16px;
+    margin-right: 4px; /* Tighten icon-text gap */
+}
+
+.action-button:hover {
+    color: #3b82f6;
+}
+
+/* -------------------- FORM STYLES (Inherited) -------------------- */
+
+.post-form-wrapper {
+    width: 100%;
+    max-width: 900px; /* Consistent narrower width for the form */
+    margin: 0 auto;
+    padding-top: 150px; /* Adjusted padding from the top */
+}
+
+.post-form-container {
+    background-color: #1f2937; /* Consistent dark gray */
+    padding: 25px; /* Slightly reduced padding */
+    border-radius: 8px; /* Slightly less rounded */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4); /* Lighter shadow */
+    border: 1px solid #374151; /* Consistent border */
+}
+
+.form-title {
+    font-size: 1.6em; /* Slightly smaller title */
+    color: #ffffff;
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #374151; /* Consistent border */
+}
+
+.form-field {
+    margin-bottom: 15px; /* Reduced margin */
+    /* *** START: CHANGES FOR SIDE-BY-SIDE LAYOUT *** */
+    display: flex;
+    align-items: center; /* Vertically align items */
+    gap: 15px; /* Space between label and input */
+    /* *** END: CHANGES FOR SIDE-BY-SIDE LAYOUT *** */
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 4px; /* Reduced margin */
+    font-weight: bold;
+    color: #d1d5db;
+    font-size: 0.9em; /* Smaller label font */
+    /* *** START: CHANGES FOR SIDE-BY-SIDE LAYOUT *** */
+    flex-basis: 120px; /* Give the label a fixed width */
+    text-align: right; /* Align label text to the right, next to the input */
+    flex-shrink: 0; /* Prevent label from shrinking */
+    /* *** END: CHANGES FOR SIDE-BY-SIDE LAYOUT *** */
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    padding: 10px; /* Reduced padding */
+    /* *** START: CHANGES FOR SIDE-BY-SIDE LAYOUT *** */
+    flex-grow: 1; /* Allow input to take up the rest of the space */
+    /* *** END: CHANGES FOR SIDE-BY-SIDE LAYOUT *** */
+    border: 1px solid #374151; /* Consistent border */
+    background-color: #111827; /* Darker background for inputs */
+    color: #ffffff;
+    border-radius: 4px; /* Slightly less rounded */
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2); /* Lighter inset shadow */
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    border-color: #3b82f6;
+    outline: 0;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4); /* Smaller focus ring */
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 120px; /* Slightly smaller min height */
+}
+
+.form-file-input {
+    padding: 8px;
+}
+
+.form-submit-wrapper {
+    padding-top: 15px; /* Reduced padding */
+}
+
+.form-field-stacked {
+    display: block; /* Overrides the flex display */
+    gap: 0;
+    margin-left: 61px;
+}
+
+.form-field-stacked .form-label {
+    flex-basis: auto; /* Remove fixed label width */
+    text-align: left; /* Align label to the left */
+    margin-bottom: 5px; /* Add space between label and textarea */
+}
+
+.form-submit-button {
+    width: 100%;
+    padding: 10px 20px; /* Reduced padding */
+    border-radius: 4px;
+    font-size: 1em; /* Smaller font */
+    background-color: #3b82f6;
+    color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3); /* Lighter shadow */
+}
+
+.form-submit-button:hover {
+    background-color: #2563eb;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+    .nav-center-group {
+        display: none;
+    }
+    .main-layout {
+        flex-direction: column;
+        padding: 10px; /* Reduced padding */
+    }
+    .sidebar-column {
+        position: static;
+        min-width: auto;
+        margin-top: 10px; /* Space from feed column */
+    }
+    .post-card {
+        margin-bottom: 8px; /* Even tighter spacing on mobile */
+    }
+    .post-image-link {
+        margin: 0 8px;
+    }
+    .post-content-section {
+        padding: 8px 10px 8px 0;
+    }
+    .post-form-wrapper {
+        padding-top: 15px;
+    }
+    .post-form-container {
+        padding: 20px;
+        margin: 0 10px;
+    }
+    .form-field {
+        /* Revert to stacking on small screens for better usability */
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    .form-label {
+        flex-basis: auto; /* Remove fixed width */
+        text-align: left; /* Revert text alignment */
+        margin-bottom: 4px; /* Add back a small margin */
+    }
+}

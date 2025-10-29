@@ -25,11 +25,12 @@ class HomeController < ApplicationController
     @post.author = "User_#{SecureRandom.hex(4)}" # Placeholder for logged-in user
 
     if @post.save
-      # Redirects the user back to the homepage and sets a success message.
-      redirect_to root_path, notice: "Post created successfully and saved to the database!"
+      # Redirect back to the homepage feed with a success message
+      redirect_to root_path, notice: "Post '#{@post.title}' successfully created!"
     else
-      # If saving failed, re-render the form.
-      render :new, status: :unprocessable_entity
+      # If save fails, re-render the form with error messages
+      # Need to explicitly render the correct view here too.
+      render "posts/new", status: :unprocessable_entity
     end
   end
 
@@ -37,20 +38,18 @@ class HomeController < ApplicationController
 
   # Fetches all posts from the database.
   def set_posts
-    # Attempt to fetch all posts from the database (Active Record Model)
-    # The 'order' clause ensures the newest posts appear at the top
+    # Assuming 'created_at' and 'score' columns exist in the database now.
     @posts = Post.all.order(created_at: :desc)
 
-  rescue NameError
-    # Fallback to mock data if the Post model hasn't been created yet (before 'rails db:migrate')
-    @posts = [
-      { title: "Trick XOR Treat", community: "Programmer Humor", author: "wizardbeard", score: 730, comments_count: 39, time_ago: "2 days ago" },
-      { title: "Time heals everything", community: "Programmer Humor", author: "cm0002", score: 514, comments_count: 34, time_ago: "12 hours ago" }
-    ]
+    # Safety Check: If the table is empty, initialize to an empty array.
+    # We only do this if the Post model loaded successfully.
+    if @posts.nil?
+        @posts = []
+    end
   end
 
   # Strong Parameters: Defines which fields are safe to use from the form submission.
   def post_params
-    params.require(:post).permit(:title, :community, :content)
+    params.require(:post).permit(:title, :community, :content, :url)
   end
 end
