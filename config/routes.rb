@@ -7,14 +7,18 @@ Rails.application.routes.draw do
 
   get "posts/new", to: "home#new", as: :new_post
 
-  get "comment&new", to: "comment#new", as: :new_comment
-
   post "posts", to: "home#create", as: :posts
-
-  post "comments", to: "comment#create", as: :comments
 
   # This line sets the root URL (e.g., http://localhost:3000/)
   # to be handled by the 'index' method within the 'Hello' controller.
+  #
+  resources :posts, only: [ :new, :create, :show ] do
+    # Nested resource for Comments, defining routes like:
+    # GET /posts/:post_id/comments (post_comments_path) -> comment#index
+    # GET /posts/:post_id/comments/new (new_post_comment_path) -> comment#new
+    # POST /posts/:post_id/comments (post_comments_path) -> comment#create
+    resources :comments, only: [ :index, :new, :create, :destroy ]
+  end
   # root "hello#index"
 
   root "home#index"

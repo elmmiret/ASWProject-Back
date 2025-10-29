@@ -1,0 +1,36 @@
+<div class="post-form-wrapper">
+  <div class="post-form-container">
+    <h2 class="form-title">Submit a New Comment</h2>
+
+    <%# Note: Assuming @comment is initialized in CommentControler#new %>
+    <%= form_with model: [@post, @comment], local: true do |form| %>
+      <% if @comment.errors.any? %>
+        <div id="error_explanation" style="color: #ff4d4d; margin-bottom: 15px;">
+          <h2><%= pluralize(@comment.errors.count, "error") %> prohibited this comment from being saved:</h2>
+          <ul>
+            <% @comment.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%# User Field (Side-by-side) %>
+      <div class="form-field">
+        <%= form.label :user_id, "Your Name:", class: "form-label" %>
+        <%# Using user_id for placeholder for user, adjust model field name if needed %>
+        <%= form.text_field :user_id, class: "form-input", placeholder: "e.g., JaneDoe" %>
+      </div>
+
+      <%# Content Field (Stacked layout - using form-field-stacked class) %>
+      <div class="form-field form-field-stacked">
+        <%= form.label :content, "Comment Body:", class: "form-label" %>
+        <%= form.text_area :content, class: "form-textarea", placeholder: "What are your thoughts?" %>
+      </div>
+
+      <div class="form-submit-wrapper">
+        <%= form.submit "Create Comment", class: "form-submit-button" %>
+      </div>
+    <% end %>
+  </div>
+</div>
