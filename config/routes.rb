@@ -7,7 +7,11 @@ Rails.application.routes.draw do
 
   get "posts/new", to: "home#new", as: :new_post
 
+  get "comment&new", to: "comment#new", as: :new_comment
+
   post "posts", to: "home#create", as: :posts
+
+  post "comments", to: "comment#create", as: :comments
 
   # This line sets the root URL (e.g., http://localhost:3000/)
   # to be handled by the 'index' method within the 'Hello' controller.
