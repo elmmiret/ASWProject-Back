@@ -3,10 +3,20 @@
 class HomeController < ApplicationController
   # Runs before the index action to ensure all posts are fetched.
   before_action :set_posts, only: [ :index ]
+  before_action :set_post, only: [ :show, :destroy ]
 
   # Renders the main feed: app/views/home/index.html.erb
   def index
     # @posts is now set by set_posts, which fetches from the database.
+  end
+
+  def show
+    # @post is set by set_post. This will render
+    # app/views/home/show.html.erb (which you may need to create)
+    # or redirect to the post's comments page if that is your design.
+    # For now, let's redirect to the comments page, which is your
+    # current way of viewing a single post's details.
+    redirect_to post_comments_path(@post)
   end
 
   # NEW ACTION: Renders the post creation form
@@ -34,6 +44,11 @@ class HomeController < ApplicationController
     end
   end
 
+  def destroy
+    @post.destroy!
+    redirect_to root_path, notice: "Post was successfully deleted."
+  end
+
   private
 
   # Fetches all posts from the database.
@@ -46,6 +61,10 @@ class HomeController < ApplicationController
     if @posts.nil?
         @posts = []
     end
+  end
+
+  def set_post
+    @post = Post.find(params[:id])
   end
 
   # Strong Parameters: Defines which fields are safe to use from the form submission.

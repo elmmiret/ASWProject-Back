@@ -137,6 +137,8 @@ a {
     margin-bottom: 10px; /* Reduced margin between cards */
     color: #d1d5db;
     display: flex;
+    flex-wrap: nowrap;
+    overflow: 0;
     align-items: center; /* Align items center for tighter row */
 }
 
@@ -244,6 +246,7 @@ a {
     margin-top: 5px; /* Reduced margin from content */
     padding-top: 5px; /* Reduced padding */
     border-top: 1px solid #374151; /* Lighter border */
+    flex-wrap: wrap;
 }
 
 .action-button {
