@@ -20,6 +20,11 @@
 
 <%- if devise_mapping.omniauthable? %>
   <%- resource_class.omniauth_providers.each do |provider| %>
-    <%= button_to "Sign in with #{OmniAuth::Utils.camelize(provider)}", omniauth_authorize_path(resource_name, provider), data: { turbo: false } %><br />
+    <%= form_for "Login",
+      url: omniauth_authorize_path(resource_name, provider), 
+      method: :post,
+      data: {turbo: "false"} do |f| %>
+      <%= image_submit_tag("web_dark_sq_ctn@1x.png", alt: "Login with Google") %>
+    <% end %>
   <% end %>
 <% end %>
