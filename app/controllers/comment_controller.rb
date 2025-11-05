@@ -1,6 +1,6 @@
 # app/controllers/home_controller.rb
 
-class CommentControler < ApplicationController
+class CommentController < ApplicationController
   before_action :set_comments, only: [ :index ]
 
   def new
