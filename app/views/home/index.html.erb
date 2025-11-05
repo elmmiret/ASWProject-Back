@@ -22,10 +22,14 @@
 
         <%# Far Right: Auth Group %>
         <div class="auth-group">
-            <%# [sign in] %>
-            <a href="#" class="auth-button sign-in">Sign In</a>
-            <%# [log in] %>
-            <a href="#" class="auth-button log-in">Log In</a>
+            <% if current_user %>
+            <p class="text-sm font-semibold text-gray-800"><%= current_user.email %></p>
+            <%= link_to "Edit Account", edit_user_registration_path %>
+            <%= button_to "Logout", destroy_user_session_path, data: {turbo: "false"}, method: :delete %>
+            <% else %>
+            <%# [Log In / Sign Up] %>
+            <%= link_to "Log In / Sign Up", new_user_session_path, class: "auth-button log-in" %>
+            <% end %>
         </div>
     </div>
 </header>
