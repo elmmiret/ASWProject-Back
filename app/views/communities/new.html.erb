@@ -1,0 +1,55 @@
+<h1>Communities#new</h1>
+<p>Find me in app/views/communities/new.html.erb</p>
+
+<main class="main-layout">
+    <div class="feed-column">
+        <div class="post-form-container">
+            <h2 class="form-title">Crear una Nueva Comunidad</h2>
+
+            <%= form_with(model: @community, url: communities_path, method: :post, local: true) do |form| %>
+                
+                <% if @community.errors.any? %>
+                    <div style="color: red; margin-bottom: 15px;">
+                        <h4><%= pluralize(@community.errors.count, "error") %> impidió guardar:</h4>
+                        <ul>
+                            <% @community.errors.full_messages.each do |message| %>
+                                <li><%= message %></li>
+                            <% end %>
+                        </ul>
+                    </div>
+                <% end %>
+
+                <div class="form-field">
+                    <%= form.label :name, "Nombre (ej. 'ruby_on_rails', sin espacios)" %>
+                    <p style="font-size: 12px; color: #9CA3AF; margin-bottom: 5px;">/c/<%= form.text_field :name, class: "form-input", placeholder: "nombre_comunidad" %></p>
+                </div>
+
+                <div class="form-field">
+                    <%= form.label :title, "Título (ej. 'Comunidad de Ruby on Rails')" %>
+                    <%= form.text_field :title, class: "form-input", placeholder: "El título visible de tu comunidad" %>
+                </div>
+
+                <div class="form-field">
+                    <%= form.label :description, "Descripción (para la barra lateral)" %>
+                    <%= form.text_area :content, rows: 4, class: "form-input", placeholder: "Reglas, tema, etc." %>
+                </div>
+
+                <div class="form-actions">
+                    <%= form.submit "Crear Comunidad", class: "nav-button primary-button" %>
+                </div>
+            <% end %>
+        </div>
+    </div>
+    
+    <%# Puedes incluir tu barra lateral aquí si es un parcial %>
+    <div class="sidebar-column">
+         <div class="post-form-container">
+            <h3 class="form-title">Reglas de Creación</h3>
+            <p style="font-size: 14px; color: #d1d5db;">
+                - El nombre no puede cambiarse.<br>
+                - Debe ser único.<br>
+                - No uses espacios en el nombre.
+            </p>
+        </div>
+    </div>
+</main>

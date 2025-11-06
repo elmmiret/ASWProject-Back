@@ -1,0 +1,51 @@
+<h1>Communities#index</h1>
+<p>Find me in app/views/communities/index.html.erb</p>
+
+<main class="main-layout">
+    
+    <%# Columna principal para la lista %>
+    <div class="feed-column">
+        <h2 style="color: #d1d5db; font-size: 20px; margin-bottom: 20px;">
+            Todas las Comunidades
+        </h2>
+
+        <% if @communities.empty? %>
+            <div class="post-card" style="text-align: center; padding: 40px;">
+                <p>No hay comunidades. ¡Crea la primera!</p>
+            </div>
+        <% else %>
+            <% @communities.each do |community| %>
+                <div class="post-card" style="padding: 20px; display: flex; justify-content: space-between; align-items: center;">
+                    
+                    <%# Sección de Información %>
+                    <div>
+                        <h3 class="post-title" style="margin: 0;">
+                            <%# Enlaza a la página de la comunidad %>
+                            <%= link_to community.title, community_path(community.name), class: "post-title-link" %>
+                        </h3>
+                        <p class="post-meta" style="margin: 5px 0 0 0;">
+                            /c/<%= community.name %> &bull; <%= community.members.count %> miembros
+                        </p>
+                    </div>
+
+                    <%# Sección de Botón %>
+                    <div>
+                        <%= link_to "Ver", community_path(community.name), class: "nav-button primary-button" %>
+                    </div>
+
+                </div>
+            <% end %>
+        <% end %>
+    </div>
+
+    <%# Barra lateral (puedes dejarla vacía o con la info estándar) %>
+    <div class="sidebar-column">
+        <div class="post-form-container">
+            <h3 class="form-title">Comunidades</h3>
+            <p style="font-size: 14px; color: #d1d5db;">
+                Explora todas las comunidades activas.
+            </p>
+             <%= link_to "Crear Nueva Comunidad", new_community_path, class: "nav-button primary-button", style: "margin-top: 15px; display: block; text-align: center;" %>
+        </div>
+    </div>
+</main>

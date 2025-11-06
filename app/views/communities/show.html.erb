@@ -1,0 +1,94 @@
+<main class="main-layout">
+    
+    <%# ------------------ COLUMNA DE POSTS (70%) ------------------ %>
+    <div class="feed-column">
+        <h2 style="color: #d1d5db; font-size: 20px; margin-bottom: 20px;">
+            Posts en /c/<%= @community.name %>
+        </h2>
+        
+        <% if @posts.empty? %>
+            <div class="post-card" style="text-align: center; padding: 40px; display: block;">
+                <p style="font-weight: bold; font-size: 16px;">No hay posts en esta comunidad</p>
+                <p style="font-size: 14px;">¡Sé el primero en publicar!</p>
+            </div>
+        <% else %>
+            <%# Bucle para mostrar cada post %>
+            <% @posts.each do |post| %>
+                <%#
+                  Recomiendo mover este bloque a un parcial: app/views/posts/_post.html.erb
+                  Y luego simplemente llamar: <%= render 'posts/post', post: post %>
+                %>
+                
+                <%# --- INICIO POST CARD --- %>
+                <div class="post-card">
+                    <div class="voting-box">
+                        <button class="vote-button upvote-button">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                        </button>
+                        <span class="vote-score"><%= post.score %></span>
+                        <button class="vote-button downvote-button">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                        </button>
+                    </div>
+                    
+                    <div class="post-content-section">
+                        <h3 class="post-title"><%= post.title %></h3>
+                        <p class="post-meta">
+                            Posted by <%= post.author %>
+                        </p>
+                        <div class="post-actions">
+                            <a href="<%= post_comments_path(post) %>" class="action-button">
+                                <%= post.comments_count %> Comments
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <%# --- FIN POST CARD --- %>
+                
+            <% end %>
+        <% end %>
+
+    </div>
+
+    <%# ------------------ COLUMNA LATERAL (30%) ------------------ %>
+    <div class="sidebar-column">
+        <div class="post-form-container">
+            <h3 class="form-title" style="font-size: 18px;"><%= @community.title %></h3>
+            
+            <p style="font-size: 14px; color: #d1d5db; margin-bottom: 15px;">
+                <%= @community.description %>
+            </p>
+            
+            <p style="font-size: 12px; color: #9CA3AF; margin-bottom: 20px;">
+                Creada por: <%= @community.user.username %> <%# Asumiendo que User tiene 'username' %>
+            </p>
+
+            <%#
+              AQUÍ IRÁN LOS BOTONES DE UNIRSE/SALIR
+              (Ver la siguiente pregunta)
+            %>
+
+            <hr style="border-color: #374151; margin: 20px 0;">
+
+            <%# --- INICIO: SECCIÓN DE MIEMBROS --- %>
+            <h4 style="font-size: 16px; margin-top: 20px; border-bottom: 1px solid #4B5563; padding-bottom: 5px;">
+                Miembros (<%= @community.members.count %>)
+            </h4>
+            
+            <ul style="list-style: none; padding: 0; margin-top: 10px; font-size: 14px; color: #d1d5db;">
+                <% if @community.members.empty? %>
+                    <li style="color: #9CA3AF;">Sé el primero en unirte.</li>
+                <% else %>
+                    <% @community.members.each do |member| %>
+                        <li style="margin-bottom: 8px;">
+                            <%# TODO: Enlazar al perfil del usuario si existe %>
+                            <%= member.username %>
+                        </li>
+                    <% end %>
+                <% end %>
+            </ul>
+            <%# --- FIN: SECCIÓN DE MIEMBROS --- %>
+            
+        </div>
+    </div>
+</main>

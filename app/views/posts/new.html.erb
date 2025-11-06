@@ -33,12 +33,12 @@
 
       <!-- Community Selection (Scroll Wheel) -->
       <div class="form-field">
-        <%= form.label :community, "Community:", class: "form-label" %>
-        <%# NOTE: We use a simple select tag here. In a real app, this would be populated from the database. %>
-        <%= form.select :community, 
-            options_for_select(["ProgrammerHumor", "Ruby", "webdev", "askprogramming"]), 
-            { prompt: "Select a community" }, 
-            { required: true, class: "form-input form-select" } %>
+        <%= form.label :community_id, "Comunidad" %>
+
+        <%# Esto crea un <select> dropdown con todas las comunidades %>
+        <%= form.collection_select :community_id, Community.all.order(:name), :id, :name, 
+            { prompt: "Elige una comunidad" }, 
+            { class: "form-input" } %>
       </div>
 
       <!-- Image Selection -->

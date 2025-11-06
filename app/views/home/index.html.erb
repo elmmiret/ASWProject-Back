@@ -79,17 +79,12 @@
     <%# SIDEBAR COLUMN (33% width, sticky) %>
     <div class="sidebar-column">
         <div class="post-form-container">
-            <h3 class="form-title" style="font-size: 18px;">Sidebar Information</h3>
-            <p style="font-size: 14px; color: #d1d5db;">This area can be used for community rules, trending topics, or user profiles.</p>
+            <h3 class="form-title" style="font-size: 18px;">Comunidades</h3>
+            <%= link_to "Crear Nueva Comunidad", new_community_path, class: "nav-button primary-button" %>
+            <%= link_to "Ver todas", communities_path, class: "nav-button" %>
         </div>
-        
+
         <div class="post-form-container" style="margin-top: 20px;">
-            <h3 class="form-title" style="font-size: 18px;">Trending</h3>
-            <ul style="font-size: 14px; list-style: none; padding: 0;">
-                <li style="margin-bottom: 8px;">1. New Ruby 4.0 Features</li>
-                <li style="margin-bottom: 8px;">2. Latest CSS Grid Tricks</li>
-                <li>3. Database Design War</li>
-            </ul>
-        </div>
+            <h3 class="form-title" style="font-size: 18px;">Sidebar Information</h3>
     </div>
 </main>
