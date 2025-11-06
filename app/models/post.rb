@@ -1,4 +1,4 @@
 class Post < ApplicationRecord
-  # You can add model associations or validations here later.
-  # For now, this is enough to resolve the NameError.
+  belongs_to :community
+  belongs_to :user, counter_cache: true
 end

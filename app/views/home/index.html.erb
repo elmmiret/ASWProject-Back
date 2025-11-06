@@ -60,60 +60,78 @@
         <% else %>
             <% @posts.each do |post| %>
                 <%# A wide box outlining the post %>
-                <div class="post-card">
+           
+     <div class="post-card">
                     
                     <%# LEFT SECTION: Voting Box %>
                     <div class="voting-box">
                         <%# [upvote button] %>
-                        <button class="vote-button upvote-button">
+ 
+                       <button class="vote-button upvote-button">
                             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
                         </button>
-                        <%# (number of upvotes) %>
+       
+                 <%# (number of upvotes) %>
                         <span class="vote-score"><%= post.score %></span>
                         <%# [downvote button] %>
-                        <button class="vote-button downvote-button">
+                        <button 
+class="vote-button downvote-button">
                             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
                         </button>
                     </div>
 
-                    <%# MIDDLE SECTION: Image/Link %>
+          
+          <%# MIDDLE SECTION: Image/Link %>
                     <%# [Post image, if it is a post with url it links to the url] %>
                     <%# The link is conditionally set to the post URL if available %>
-                    <a href="<%= post.url.present? ? post.url : '#' %>" class="post-image-link" target="<%= post.url.present? ? '_blank' : '_self' %>">
+                   
+ <a href="<%= post.url.present? ? post.url : post_path(post) %>" class="post-image-link" target="<%= post.url.present? ?
+'_blank' : '_self' %>">
                         <%# Placeholder Icon for Image %>
                         <svg class="placeholder-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-12 0h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                    </a>
+     
+               </a>
 
                     <%# RIGHT SECTION: Content and Actions %>
                     <div class="post-content-section">
-                        <%# (title text) %>
-                        <h3 class="post-title"><%= post.title %></h3>
+                        <%# (title text) - Ahora enlaza al 'show' del post %>
+           
+             <h3 class="post-title"><%= link_to post.title, post_path(post) %></h3>
                         
-                        <%# (post creator) (post community) %>
+                        <%# Usamos las asociaciones 'user' y 'community' %>
                         <p class="post-meta">
-                            Posted by <%= post.author %> in /c/<%= post.community %>
+                      Posted by <%= post.user&.username %> in /c/<%= post.community&.name %>
                         </p>
                         
-                        <%# Simple text content (if available, otherwise it's just a link post) %>
-                        <% if post.content.present? %>
+                      
+  <%# Simple text content (if available, otherwise it's just a link post) %>
+                        <% if post.content.present?
+%>
                             <p style="font-size: 14px;"><%= post.content.truncate(120) %></p>
                         <% end %>
 
                         <%# Post Actions %>
-                        <div class="post-actions">
-                            <%# [comment button] %>
-                            <a href="#" class="action-button">
-                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 5px;" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
-                                <%= post.comments_count %> Comments
+               
+         <div class="post-actions">
+                            <%# [comment button] - Ahora enlaza al post %>
+                            <a href="<%= post_path(post) %>" class="action-button">
+                             
+   <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 5px;"
+xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                                <%= post.comments_count || 0 %> Comments
                             </a>
-                            
+              
+              
                             <%# [chain symbol button linking to the url again] %>
-                            <% if post.url.present? %>
-                                <a href="<%= post.url %>" class="action-button">
-                                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 5px;" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.815l-1.554 1.553m0 0L5.63 18.064m1.102-1.101a4 4 0 005.656 0l4-4a4 4 0 10-5.656-5.656l-1.102 1.101z"></path></svg>
+                            <% if post.url.present?
+%>
+                                <a href="<%= post.url %>" class="action-button" target="_blank">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 5px;"
+xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.815l-1.554 1.553m0 0L5.63 18.064m1.102-1.101a4 4 0 005.656 0l4-4a4 4 0 10-5.656-5.656l-1.102 1.101z"></path></svg>
                                     View Link
                                 </a>
-                            <% end %>
+      
+                      <% end %>
                         </div>
                     </div>
                 </div>

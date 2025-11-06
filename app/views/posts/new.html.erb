@@ -1,7 +1,6 @@
 <%#
-  This file contains ONLY the content specific to the "Create Post" page.
-  It is wrapped by the 'application.html.erb' layout file, which provides
-  the full HTML structure and the custom CSS link.
+  Este archivo renderiza el formulario para crear un post.
+  Es envuelto por el layout 'application.html.erb'.
 %>
 
 <div class="post-form-wrapper">
@@ -9,8 +8,8 @@
     <h1 class="form-title">Create a New Post</h1>
 
     <%#
-      Rails form helper. Note the use of 'form.text_field' and 'form.text_area'
-      which is the preferred way over manually adding the 'name' attribute.
+      El 'form_with' usa la variable @post del PostsController.
+      Detecta automáticamente que es un post nuevo y enviará la información a la acción 'create' (POST /posts).
     %>
     <%= form_with(model: @post, url: posts_path, method: :post, class: "space-y-6", local: true) do |form| %>
 
