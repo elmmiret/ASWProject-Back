@@ -102,6 +102,65 @@ a {
     background-color: #2563eb;
 }
 
+.user-menu-container {
+    position: relative;
+    display: inline-block;
+}
+
+.btn-dropdown-toggle {
+    background-color: transparent;
+    color: #ffffff;
+    border: 0;
+}
+
+.dropdown-menu {
+    width: 160px;
+    font-size: inherit;
+    display: none;
+    position: absolute;
+    right: 0; 
+    z-index: 100;
+    list-style: none;
+    text-align: left;
+    margin-top: 0;
+    background-color: #374151;
+    border: 1px solid #444;
+    border-radius: 0.375rem;
+    padding: 0.25rem 0;
+}
+
+.dropdown-item {
+    color: #ffffff;
+    display: block;
+    width: 100%;
+    clear: both;
+    font-weight: 400;
+    padding: 0.25rem 1rem;
+    background-color: transparent;
+    border: 0;
+    box-sizing: border-box;
+    font-size: inherit;
+    text-align: inherit;
+    text-decoration: none;
+}
+
+.dropdown-item:hover {
+    background-color: #00bc8c;
+}
+
+.dropdown-item:active {
+    background-color: #00bc8c;
+}
+
+.dropdown-divider {
+    background-color: #444;
+    margin: 0;
+}
+
+.user-menu-container:hover .dropdown-menu {
+    display: block;
+}
+
 /* -------------------- MAIN CONTENT LAYOUT -------------------- */
 
 .main-layout {
