@@ -18,6 +18,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_05_141743) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
+end
   
 ActiveRecord::Schema[8.0].define(version: 2025_11_06_120446) do
   create_table "action_text_rich_texts", force: :cascade do |t|
