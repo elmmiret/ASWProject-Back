@@ -5,6 +5,11 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable,
          :omniauthable, omniauth_providers: [ :google_oauth2 ]
 
+  validates :username, presence: true, uniqueness: { case_sensitive: false }
+
+  has_one_attached :avatar
+  has_one_attached :banner
+
   def self.from_omniauth(auth)
     where(provider: auth.provider, uid: auth.uid).first_or_create do |user|
       user.email = auth.info.email
@@ -15,5 +20,17 @@ class User < ApplicationRecord
       user.posts_count = 0
       user.comments_count = 0
     end
+  end
+
+  def profile_avatar
+    if avatar.attached?
+      avatar
+    else
+      avatar_url
+    end
+  end
+
+  def profile_banner
+    banner
   end
 end
