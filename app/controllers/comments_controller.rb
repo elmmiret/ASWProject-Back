@@ -2,11 +2,7 @@
 
 class CommentsController < ApplicationController
   before_action :set_post
-  before_action :set_comments, only: [ :index ]
   before_action :set_comment, only: [ :destroy ]
-
-  def index
-  end
 
   def new
     # @post is already set. We initialize a new comment belonging to this post.
