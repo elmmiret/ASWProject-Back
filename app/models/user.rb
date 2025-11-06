@@ -5,6 +5,8 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable,
          :omniauthable, omniauth_providers: [ :google_oauth2 ]
 
+  validates :username, presence: true, uniqueness: { case_sensitive: false }
+
   has_one_attached :avatar
   has_one_attached :banner
 
