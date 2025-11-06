@@ -14,8 +14,32 @@
   <% end %>
 
   <div class="field">
+    <%= f.label :full_name %> <br />
+    <%= f.text_field :full_name %>
+  </div>
+
+  <div class="field">
     <%= f.label :username %> <br />
-    <%= f.text_field :username, autocomplete: "new-username" %>
+    <%= f.text_field :username %>
+  </div>
+
+  <div class="field">
+    <%= f.label :bio %> <br />
+    <%= f.text_area :bio %>
+  </div>
+
+  <div class="field">
+    <%= f.label :avatar %>
+    <%= image_tag resource.profile_avatar, size: "100x100" %> <br />
+    <%= f.file_field :avatar %>
+  </div>
+
+  <div class="field">
+    <%= f.label :banner %>
+    <% if resource.banner.attached? %>
+    <%= image_tag resource.profile_banner, size: "400x100" %> <br />
+    <% end %>
+    <%= f.file_field :banner %>
   </div>
 
   <!-- 
