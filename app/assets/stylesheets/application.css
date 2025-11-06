@@ -637,3 +637,42 @@ input[type="email"][disabled] {
         margin-bottom: 4px; /* Add back a small margin */
     }
 }
+
+
+/* Login */
+.login-container {
+    padding: 30px;
+    max-width: 400px;
+    margin: 50px auto;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background-color: #374151;
+    color: #e9f1fa;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.login-container h2 {
+    color: #eee;
+    margin-bottom: 25px;
+}
+
+.login-container form {
+    display: inline-block;
+    margin: 0;
+}
+
+.login-container input[type="image"] {
+    display: block;
+    width: 191px;
+    height: auto;
+    margin: 0 auto;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    transition: opacity 0.2s ease;
+}
+
+.login-container input[type="image"]:hover {
+    opacity: 0.9;
+}
