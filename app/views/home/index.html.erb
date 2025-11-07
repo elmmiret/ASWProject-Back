@@ -40,7 +40,21 @@
                         <h3 class="post-title"><%= post.title %></h3>
                         
                         <p class="post-meta">
-                            Posted by <%= post.author %> in /c/<%= post.community %>
+                            Posted by <%= post.author %> in
+                            
+                            <%# Comprobamos que el post tenga una comunidad asignada %>
+                            <% if post.community %>
+                                <%# 
+                                Usamos community_path(post.community) para generar la URL (ej. /communities/ruby)
+                                y post.community.name para el texto.
+                                %>
+                                <%= link_to "#{post.community.name}", 
+                                            community_path(post.community), 
+                                            class: "post-community-link" %>
+                            <% else %>
+                                <%# Si por alguna razón un post no tiene comunidad %>
+                                <span style="color: #9CA3AF;">/c/unknown</span>
+                            <% end %>
                         </p>
                         
                         <% if post.content.present? %>
@@ -78,12 +92,6 @@
 
     <%# SIDEBAR COLUMN (33% width, sticky) %>
     <div class="sidebar-column">
-        <div class="post-form-container">
-            <h3 class="form-title" style="font-size: 18px;">Comunidades</h3>
-            <%= link_to "Crear Nueva Comunidad", new_community_path, class: "nav-button primary-button" %>
-            <%= link_to "Ver todas", communities_path, class: "nav-button" %>
-        </div>
-
         <div class="post-form-container" style="margin-top: 20px;">
             <h3 class="form-title" style="font-size: 18px;">Sidebar Information</h3>
     </div>

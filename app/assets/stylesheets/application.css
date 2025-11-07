@@ -12,6 +12,17 @@ body {
     min-height: 100vh;
 }
 
+.post-community-link {
+    color: #9CA3AF;  /* Un gris claro, como el resto del post-meta */
+    font-weight: 500;
+    text-decoration: none; /* Quita el subrayado */
+  }
+  
+  .post-community-link:hover {
+    color: #d1d5db; /* Un poco más claro al pasar el ratón */
+    text-decoration: underline; /* Subraya al pasar el ratón */
+  }
+
 a {
     color: #4da6ff; /* A lighter blue for links */
     text-decoration: none;

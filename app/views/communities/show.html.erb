@@ -3,7 +3,7 @@
     <%# ------------------ COLUMNA DE POSTS (70%) ------------------ %>
     <div class="feed-column">
         <h2 style="color: #d1d5db; font-size: 20px; margin-bottom: 20px;">
-            Posts en /c/<%= @community.name %>
+            Posts en <%= @community.title %>
         </h2>
         
         <% if @posts.empty? %>

@@ -1,5 +1,4 @@
-<h1>Communities#index</h1>
-<p>Find me in app/views/communities/index.html.erb</p>
+<h1>Communities</h1>
 
 <main class="main-layout">
     
@@ -24,7 +23,7 @@
                             <%= link_to community.title, community_path(community.name), class: "post-title-link" %>
                         </h3>
                         <p class="post-meta" style="margin: 5px 0 0 0;">
-                            /c/<%= community.name %> &bull; <%= community.members.count %> miembros
+                            <%= community.name %> &bull; <%= community.members.count %> miembros
                         </p>
                     </div>
 

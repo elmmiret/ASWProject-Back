@@ -8,10 +8,13 @@
     
     <%# Center: Main Navigation Buttons (Centered) %>
     <div class="nav-center-group">
-        <a href="#" class="nav-button">Communities</a>
         <%# [Button called Create post connected which goes to the create post page when clicked] %>
         <a href="<%= new_post_path %>" class="nav-button create-post-button">Create Post</a>
-        <a href="#" class="nav-button">Create Community</a>
+
+        <%= link_to "Communities", 
+            communities_path, 
+            class: "nav-button create-post-button", 
+            style: "margin-left: 10px;" %>
     </div>
 
     <%# Far Right: Auth Group %>
