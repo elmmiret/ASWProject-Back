@@ -25,7 +25,6 @@ class PostsController < ApplicationController
     @post.author = current_user.username
 
     if @post.save
-      current_user.increment!(:posts_count)
       redirect_to root_path, notice: "Post '#{@post.title}' successfully created!"
     else
       render "posts/new", status: :unprocessable_entity
