@@ -23,12 +23,13 @@ class CommentsController < ApplicationController
   end
 
   def destroy
-    if @comment.user_id == current_user.id
+    return_path = params[:return_to].presence || post_comments_path(@post)
+    if @comment.user == current_user
       @comment.destroy!
-      redirect_to post_comments_path(@post), notice: "Comment was successfully deleted."
+      redirect_to return_path, notice: "Comment was successfully deleted."
     else
       # 403 Forbidden or simply redirect with an error message
-      redirect_to post_comments_path(@post), alert: "You are not authorized to delete this comment."
+      redirect_to return_path, alert: "You are not authorized to delete this comment."
     end
   end
 
@@ -56,6 +57,6 @@ class CommentsController < ApplicationController
 
   def comment_params
     # Ensure you permit the content and user_id fields
-    params.require(:comment).permit(:content, :user_id)
+    params.require(:comment).permit(:content)
   end
 end

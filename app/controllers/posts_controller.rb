@@ -45,8 +45,9 @@ class PostsController < ApplicationController
   end
 
   def destroy
+    return_path = params[:return_to].presence || root_path
     @post.destroy
-    redirect_to root_path, notice: "Post was successfully deleted."
+    redirect_to return_path, notice: "Post was successfully deleted."
   end
 
   private
