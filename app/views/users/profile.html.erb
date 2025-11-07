@@ -3,9 +3,9 @@
         <%= image_tag @user.profile_banner, class: "profile-banner-image" %> <br />
     </div>
 <% end %>
-<h1><%= @user.username %></h1>
-<%= image_tag @user.profile_avatar, size: "100x100" %>
-<div>
+<div class="profile-container">
+    <h1><%= @user.username %></h1>
+    <%= image_tag @user.profile_avatar, size: "100x100" %>
     <h6><%= pluralize(@user.views, "View") %></h6>
     <h6><%= pluralize(@user.posts_count, "Post") %>  <%= pluralize(@user.comments_count, "Comment") %></h6>
     <h5><b>Joined <%= time_ago_in_words(@user.created_at)%> ago</b></h5>
@@ -14,7 +14,6 @@
         <p class="user-bio"><%= @user.bio %></p>
     <% end %>
 </div>
-<p>Find me in app/views/users/profile.html.erb</p>
 
 <br />
 
@@ -87,7 +86,8 @@
             
             <div class="comment-item">
                 <%# Display the user's username %>
-                <p>Comment by: <strong><%= comment.user&.username || 'Anonymous User' %></strong></p> 
+                <p>Comment by: <strong><%= comment.user.username || 'Anonymous User' %></strong>
+                    on the post <strong><%= link_to comment.post.title, post_comments_path(comment.post) %></strong></p> 
                 <%# Display the content (Content moved out of comment-item div) %>
             </div>
             

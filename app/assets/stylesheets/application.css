@@ -725,3 +725,91 @@ input[type="email"][disabled] {
     color: #721c24;
     border-color: #f5c6cb;
 }
+
+/* --- Profile Container Styling --- */
+.profile-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #183d66;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Username and Header --- */
+.profile-container h1 {
+    color: #e0e0e0;
+    /* A contrasting color for the username (e.g., green) */
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* --- Profile Avatar --- */
+.profile-container img {
+    display: block;
+    /* Make image a block element */
+    margin: 0 auto 20px auto;
+    /* Center the image and add space below */
+    border: 3px solid #467cbb;
+    /* Border color matching the username */
+    border-radius: 50%;
+    /* Makes the image circular */
+    object-fit: cover;
+    /* Ensures the image covers the area without distortion */
+}
+
+/* --- Stats/Info Section (the <div>) --- */
+.profile-container div {
+    text-align: center;
+    padding-top: 15px;
+    border-top: 1px solid #333;
+    /* Separator line */
+}
+
+/* --- Small Headers (Views, Posts, Comments) --- */
+.profile-container h6 {
+    display: inline-block;
+    /* Allows items to sit side-by-side */
+    margin: 0 10px;
+    /* Spacing between the stats */
+    font-size: 0.9em;
+    color: #b0b0b0;
+    /* Slightly muted color for secondary info */
+}
+
+/* --- Joined Date and Biography Headers --- */
+.profile-container h5 {
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-size: 1.1em;
+    color: #e0e0e0;
+}
+
+/* --- Bold Text within Headers --- */
+.profile-container h5 b {
+    font-weight: 700;
+}
+
+/* --- Biography Content --- */
+.profile-container .user-bio {
+    text-align: left;
+    /* Align bio text to the left for better readability */
+    line-height: 1.6;
+    /* Increased line height for easy reading */
+    margin-top: 0;
+    padding: 10px 0;
+}
+
+/* --- General Spacing for Stats Block --- */
+/* You might want to wrap the h6's in their own div for better control */
+/* e.g., <div class="stats-group">...</div> */
+/* If you keep the current structure: */
+.profile-container div h6:last-of-type {
+    margin-bottom: 15px;
+    /* Add space below the stats line */
+}
+
+.user-posts, .user-comments {
+    padding: 30px 90px;
+}
