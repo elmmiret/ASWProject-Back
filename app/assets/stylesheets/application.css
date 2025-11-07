@@ -714,7 +714,7 @@ input[type="email"][disabled] {
 
 /* --- Success/Notice Message Styling --- */
 .notice {
-    background-color: #d4edda;
+    background-color: #c7f5d2;
     color: #155724;
     border-color: #c3e6cb;
 }
