@@ -1,0 +1,9 @@
+<% if @user.banner.attached? %>
+    <div class="banner">
+        <%= image_tag @user.profile_banner, class: "profile-banner-image" %> <br />
+    </div>
+<% end %>
+<h1><%= @user.username %></h1>
+<h6><%= pluralize(@user.views, "view") %></h6>
+<p>Find me in app/views/users/profile.html.erb</p>
+

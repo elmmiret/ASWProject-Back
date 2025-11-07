@@ -4,7 +4,7 @@ class PostsController < ApplicationController
   before_action :authenticate_user!, except: %i[show comments_index]
 
   def new
-    @post = Post.new
+    @post = current_user.posts.new
   end
 
   def show
@@ -17,7 +17,7 @@ class PostsController < ApplicationController
   end
 
   def create
-    @post = Post.new(post_params)
+    @post = current_user.posts.new(post_params)
 
     # Setting temporary mock values
     @post.score = 0
@@ -25,6 +25,7 @@ class PostsController < ApplicationController
     @post.author = current_user.username
 
     if @post.save
+      current_user.increment!(:posts_count)
       redirect_to root_path, notice: "Post '#{@post.title}' successfully created!"
     else
       render "posts/new", status: :unprocessable_entity

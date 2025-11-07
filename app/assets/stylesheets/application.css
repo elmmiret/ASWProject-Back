@@ -676,3 +676,19 @@ input[type="email"][disabled] {
 .login-container input[type="image"]:hover {
     opacity: 0.9;
 }
+
+/* -------------------- USER PROFILE -------------------- */
+.banner {
+    height: 250px;
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+}
+
+.profile-banner-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center center;
+}
