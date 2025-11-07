@@ -1,6 +1,7 @@
 # app/controllers/posts_controller.rb
 class PostsController < ApplicationController
   before_action :set_post, only: [ :show, :destroy ]
+  before_action :authenticate_user!, only: [:new, :create]
 
   def new
     @post = Post.new

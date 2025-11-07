@@ -4,7 +4,7 @@ class Community < ApplicationRecord
   has_many :posts, dependent: :destroy
 
   validates :name, presence: true, uniqueness: true, format: { with: /\A[a-zA-Z0-9_]+\z/, message: "solo puede contener letras, números y guiones bajos" }
-  validates :title, presence: true
+  validates :title, presence: false
 
   has_many :subscriptions, dependent: :destroy
   has_many :members, through: :subscriptions, source: :user
