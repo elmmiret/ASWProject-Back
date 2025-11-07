@@ -51,7 +51,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_07_095849) do
 
   create_table "comments", force: :cascade do |t|
     t.text "content"
-    t.string "user_id"
+    t.integer "user_id"
     t.integer "post_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
