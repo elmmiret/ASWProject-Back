@@ -8,7 +8,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   end
   test "should get profile" do
     sign_in @user
-    get users_profile_url
+    get user_url(@user)
     assert_response :success
   end
 end
