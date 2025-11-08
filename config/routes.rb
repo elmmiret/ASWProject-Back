@@ -12,6 +12,9 @@ Rails.application.routes.draw do
 
   root "home#index"
 
+  resources :communities, only: [ :index, :new, :create ]
+    get "/c/:name", to: "communities#show", as: "community"
+
   resources :posts, only: [ :index, :new, :create, :show, :destroy ], controller: "posts" do
     member do
       post "upvote"
