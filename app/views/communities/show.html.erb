@@ -72,7 +72,7 @@
                         <h3 class="post-title"><%= post.title %></h3>
                         
                         <p class="post-meta">
-                            Posted by <%= post.author %> in
+                            Posted by <%= post.user.username %> in
                             
                             <%# Comprobamos que el post tenga una comunidad asignada %>
                             <% if post.community %>
