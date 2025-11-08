@@ -1,5 +1,9 @@
 # config/routes.rb
 Rails.application.routes.draw do
+  get "communities/index"
+  get "communities/show"
+  get "communities/new"
+  get "communities/create"
   get "users/profile"
   devise_for :users, controllers: {
     registrations: "users/registrations",
@@ -30,4 +34,7 @@ Rails.application.routes.draw do
       end
     end
   end
+
+
+  resources :communities, path: "communities", param: :name, only: [ :index, :show, :new, :create ]
 end

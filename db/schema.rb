@@ -134,5 +134,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_08_184141) do
   add_foreign_key "communities", "users"
   add_foreign_key "posts", "communities"
   add_foreign_key "posts", "users"
+  add_foreign_key "subscriptions", "communities"
+  add_foreign_key "subscriptions", "users"
   add_foreign_key "votes", "users"
 end
