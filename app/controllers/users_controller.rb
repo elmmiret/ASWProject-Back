@@ -1,7 +1,17 @@
 class UsersController < ApplicationController
   before_action :authenticate_user!
+
+  rescue_from ActiveRecord::RecordNotFound, with: :user_not_found
   def profile
-    @user = current_user
-    @user.update(views: @user.views + 1)
+    @user = User.find(params[:id])
+    if @user != current_user
+      User.increment_counter(:views, @user.id)
+    end
+  end
+
+  private
+
+  def user_not_found
+    redirect_to root_path, alert: "User not found."
   end
 end
