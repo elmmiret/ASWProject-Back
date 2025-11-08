@@ -1,5 +1,4 @@
 class CommunitiesController < ApplicationController
- 
   # GET /communities
   def index
     @communities = Community.includes(:posts).order(name: :asc)
@@ -32,7 +31,7 @@ class CommunitiesController < ApplicationController
     end
   end
 
-  private 
+  private
 
   def community_params
     params.require(:community).permit(:name, :title, :avatar, :banner)

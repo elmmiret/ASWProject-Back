@@ -24,5 +24,5 @@ Rails.application.routes.draw do
     resources :comments, only: [ :new, :create, :destroy ]
   end
 
-  resources :communities, path: 'communities', param: :name, only: [:index, :show, :new, :create]
+  resources :communities, path: "communities", param: :name, only: [ :index, :show, :new, :create ]
 end
