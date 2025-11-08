@@ -2,7 +2,7 @@ class CommunitiesController < ApplicationController
  
   # GET /communities
   def index
-    @communities = Community.all.order(name: :asc)
+    @communities = Community.includes(:posts).order(name: :asc)
   end
 
   # GET /communities/ruby
@@ -26,7 +26,7 @@ class CommunitiesController < ApplicationController
     @community.user = current_user
 
     if @community.save
-      redirect_to root_path, notice: "Comunidad '#{@community.title}' creada con éxito."
+      redirect_to communities_path, notice: "Comunidad '#{@community.title}' creada con éxito."
     else
       render :new, status: :unprocessable_entity
     end

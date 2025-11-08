@@ -23,7 +23,9 @@
                             <%= link_to community.title, community_path(community.name), class: "post-title-link" %>
                         </h3>
                         <p class="post-meta" style="margin: 5px 0 0 0;">
-                            <%= community.name %> &bull; <%= community.members.count %> miembros
+                            <%= community.name %> &bull; 
+                            <%= community.members.count %> subscriptores &bull;
+                            <%= community.posts.size %> publicaciones
                         </p>
                     </div>
 
