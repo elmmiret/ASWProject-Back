@@ -56,6 +56,6 @@ class PostsController < ApplicationController
   end
 
   def post_params
-    params.require(:post).permit(:title, :community, :content, :url)
+    params.require(:post).permit(:title, :community_id, :content, :url, :image)
   end
 end

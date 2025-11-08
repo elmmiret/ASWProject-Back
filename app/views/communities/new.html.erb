@@ -1,0 +1,63 @@
+<h1>Communities</h1>
+
+<main class="main-layout">
+    <div class="feed-column">
+        <div class="post-form-container">
+            <h2 class="form-title">Crear una Nueva Comunidad</h2>
+
+            <%= form_with(model: @community, url: communities_path, method: :post, local: true) do |form| %>
+                
+                <% if @community.errors.any? %>
+                    <div style="color: red; margin-bottom: 15px;">
+                        <h4><%= pluralize(@community.errors.count, "error") %> impidió guardar:</h4>
+                        <ul>
+                            <% @community.errors.full_messages.each do |message| %>
+                                <li><%= message %></li>
+                            <% end %>
+                        </ul>
+                    </div>
+                <% end %>
+
+                <%# CAMPO 1: Nombre %>
+                <div class="form-field">
+                    <%= form.label :name, "Identificador (sin espacios)" %>
+                    <p style="font-size: 12px; color: #9CA3AF; margin-bottom: 5px;">/c/<%= form.text_field :name, class: "form-input", placeholder: "nombre_comunidad" %></p>
+                </div>
+
+                <%# CAMPO 2: Título %>
+                <div class="form-field">
+                    <%= form.label :title, "Título" %>
+                    <%= form.text_field :title, class: "form-input", placeholder: "El título visible de tu comunidad" %>
+                </div>
+
+                <%# CAMPO 3: Avatar %>
+                <div class="form-field">
+                    <%= form.label :avatar, "Avatar (Foto de perfil de la comunidad)" %>
+                    <%= form.file_field :avatar, class: "form-input", accept: "image/png,image/jpeg,image/gif" %>
+                </div>
+
+                <%# CAMPO 4: Banner %>
+                <div class="form-field">
+                    <%= form.label :banner, "Banner (Imagen de cabecera)" %>
+                    <%= form.file_field :banner, class: "form-input", accept: "image/png,image/jpeg,image/gif" %>
+                </div>
+
+                <div class="form-actions">
+                    <%= form.submit "Crear Comunidad", class: "nav-button primary-button" %>
+                </div>
+            <% end %>
+        </div>
+    </div>
+    
+    <%# Puedes incluir tu barra lateral aquí si es un parcial %>
+    <div class="sidebar-column">
+         <div class="post-form-container">
+            <h3 class="form-title">Reglas de Creación</h3>
+            <p style="font-size: 14px; color: #d1d5db;">
+                - El nombre no puede cambiarse.<br>
+                - Debe ser único.<br>
+                - No uses espacios en el nombre.
+            </p>
+        </div>
+    </div>
+</main>
