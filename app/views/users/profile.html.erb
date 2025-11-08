@@ -43,7 +43,7 @@
                 <h3 class="post-title"><%= post.title %></h3>
                 
                 <p class="post-meta">
-                    Posted by <%= post.author %> in /c/<%= post.community %>
+                    Posted by <%= @user.username %> in <%= link_to post.community.name, community_path(post.community), class: "post-community-link" %>
                 </p>
                 
                 <% if post.content.present? %>
