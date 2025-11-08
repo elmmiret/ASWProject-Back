@@ -3,6 +3,11 @@ source "https://rubygems.org"
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.0.3"
 
+# Usa PostgreSQL en producción
+group :production do
+  gem "pg"
+end
+
 # Use sqlite3 as the database for Active Record
 gem "sqlite3", ">= 2.1"
 
