@@ -1,13 +1,16 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  name: MyString
-  title: MyString
-  description: MyText
+  name: MyString1
+  title: MyString1
   user: one
 
 two:
-  name: MyString
-  title: MyString
-  description: MyText
+  name: MyString2
+  title: MyString2
   user: two
+
+valid:
+  name: ValidCommunityName
+  title: A community for testing
+  user: one

@@ -1,4 +1,6 @@
 class CommunitiesController < ApplicationController
+  before_action :authenticate_user!, only: [ :new, :create ]
+
   # GET /communities
   def index
     @communities = Community.includes(:posts).order(name: :asc)
