@@ -13,12 +13,21 @@ Rails.application.routes.draw do
   root "home#index"
 
   resources :posts, only: [ :index, :new, :create, :show, :destroy ], controller: "posts" do
+    member do
+      post "upvote"
+      post "downvote"
+    end
     # NEW CUSTOM ROUTE: Maps /posts/:post_id/comments to PostsController#comments_index
     # This generates the helper post_comments_path(post)
     get "comments", to: "posts#comments_index", as: "comments"
 
     # We keep this for the actual comment creation (new/create) and deletion (destroy) logic,
     # which is handled by the CommentsController.
-    resources :comments, only: [ :new, :create, :destroy ]
+    resources :comments, only: [ :create, :destroy ] do
+      member do
+        post "upvote"
+        post "downvote"
+      end
+    end
   end
 end

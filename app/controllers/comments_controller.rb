@@ -4,21 +4,27 @@ class CommentsController < ApplicationController
   before_action :authenticate_user!, only: [ :new, :create, :destroy ]
 
   before_action :set_post
-  before_action :set_comment, only: [ :destroy ]
+  before_action :set_comment, only: [ :destroy, :upvote, :downvote ]
 
-  def new
-    # @post is already set. We initialize a new comment belonging to this post.
-    @comment = @post.comments.new
-  end
+  # def new
+  # @post is already set. We initialize a new comment belonging to this post.
+  # @comment = @post.comments.new
+  # end
 
   def create
     @comment = @post.comments.new(comment_params.merge(user_id: current_user.id))
 
     if @comment.save
-      # Redirect back to the list of comments for this post
+      # SUCCESS: Redirect back to the post's comment index page
       redirect_to post_comments_path(@post), notice: "Comment was successfully created."
     else
-      render :new, status: :unprocessable_entity
+      # FAILURE: Must reload all variables needed by the posts/comments_index view to show the form/errors
+
+      # Reload the comments list for the view
+      @comments = @post.comments.all.order(created_at: :desc)
+
+      # Explicitly render the comments list template
+      render "posts/comments_index", status: :unprocessable_entity
     end
   end
 
@@ -31,6 +37,14 @@ class CommentsController < ApplicationController
       # 403 Forbidden or simply redirect with an error message
       redirect_to return_path, alert: "You are not authorized to delete this comment."
     end
+  end
+
+  def upvote
+    handle_vote(@comment, 1)
+  end
+
+  def downvote
+    handle_vote(@comment, -1)
   end
 
   private
@@ -53,6 +67,31 @@ class CommentsController < ApplicationController
   def set_comments
     # Fetch all comments for the current post, ordered newest first
     @comments = @post.comments.all.order(created_at: :desc)
+  end
+
+  def handle_vote(votable, new_value)
+    vote = votable.votes.find_by(user: current_user)
+
+    if vote
+      if vote.value == new_value # Case 1: Already voted in this direction (UNDO)
+        vote.destroy
+        votable.decrement!(:score, new_value)
+        flash[:notice] = "Vote removed."
+      else # Case 2: Voted in the opposite direction (FLIP)
+        votable.increment!(:score, new_value - vote.value)
+        vote.update!(value: new_value)
+        flash[:notice] = "Vote successfully flipped."
+      end
+    else # Case 3: No previous vote (CREATE)
+      votable.votes.create!(user: current_user, value: new_value)
+      votable.increment!(:score, new_value)
+      flash[:notice] = "Vote successfully cast."
+    end
+
+    # REDIRECT: Redirect explicitly to the post's comments index page
+    redirect_to post_comments_path(@post), notice: flash[:notice]
+  rescue StandardError => e
+    redirect_to post_comments_path(@post), alert: "Voting failed: #{e.message}"
   end
 
   def comment_params

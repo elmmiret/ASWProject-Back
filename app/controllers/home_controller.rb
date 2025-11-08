@@ -7,6 +7,7 @@ class HomeController < ApplicationController
   # Renders the main feed: app/views/home/index.html.erb
   def index
     # @posts is now set by set_posts, which fetches from the database.
+    @posts = Post.all.order(score: :desc)
   end
 
   private
