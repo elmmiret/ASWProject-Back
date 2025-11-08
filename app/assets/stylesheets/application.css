@@ -12,6 +12,17 @@ body {
     min-height: 100vh;
 }
 
+.post-community-link {
+    color: #9CA3AF;  /* Un gris claro, como el resto del post-meta */
+    font-weight: 500;
+    text-decoration: none; /* Quita el subrayado */
+  }
+  
+  .post-community-link:hover {
+    color: #d1d5db; /* Un poco más claro al pasar el ratón */
+    text-decoration: underline; /* Subraya al pasar el ratón */
+  }
+
 a {
     color: #4da6ff; /* A lighter blue for links */
     text-decoration: none;
@@ -713,6 +724,95 @@ body {
     opacity: 0.9;
 }
 
+
+.community-header-container {
+    position: relative; /* Necesario para el avatar absoluto */
+    width: 100%;
+    margin-top: 66px;
+}
+
+.community-content-wrapper {
+    position: relative; /* Necesario para el avatar absoluto */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    /* Espacio para el avatar que se superpone */
+    padding-top: 66px; 
+    padding-bottom: 20px;
+    padding-left: 20px;
+    padding-right: 20px;
+
+    /* CSS para el Banner (que ahora es el fondo) */
+    background-size: cover;
+    background-position: center;
+
+}
+
+.community-avatar-container {
+    /* Posicionado absolutamente relativo al wrapper */
+    position: absolute; 
+    z-index: 2;
+
+    /* Lo subimos la mitad de su altura (120px / 2 = 60px) */
+    top: -66px; 
+
+    /* Lo centramos horizontalmente */
+    left: 50%;
+    transform: translateX(-50%);
+
+    /* Estilos del círculo */       
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 6px solid #111827; /* Borde oscuro para el avatar */
+    background-color: #4b5563;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.community-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.community-avatar-placeholder {
+    font-size: 3em;
+    color: white;
+    font-weight: bold;
+}
+
+/* El resto de estilos (texto y botón) no cambian */
+.community-title-overlay {
+    font-size: 2.5em;
+    color: white;
+    margin: 0 0 5px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.community-name-overlay {
+    font-size: 1.2em;
+    color: #d1d5db;
+    margin: 0 0 20px 0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.community-actions-overlay .nav-button.primary-button {
+    padding: 10px 25px;
+    font-size: 1em;
+    font-weight: bold;
+    border-radius: 9999px;
+    background-color: #6366f1;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-decoration: none;
+}
+/* para que funcione */
 /* -------------------- USER PROFILE -------------------- */
 .banner {
     height: 250px;
