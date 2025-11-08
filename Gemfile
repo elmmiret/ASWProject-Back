@@ -64,3 +64,4 @@ gem "omniauth-google-oauth2"
 gem "omniauth-rails_csrf_protection", "~> 1.0.2"
 
 gem "image_processing", "~> 1.14"
+gem "aws-sdk-s3", require: false
