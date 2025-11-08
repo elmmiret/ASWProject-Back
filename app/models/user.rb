@@ -9,6 +9,13 @@ class User < ApplicationRecord
 
   has_one_attached :avatar
   has_one_attached :banner
+  has_many :posts
+  has_many :comments
+
+  has_many :communities
+
+  has_many :subscriptions
+  has_many :subscribed_communities, through: :subscriptions, source: :community
 
   def self.from_omniauth(auth)
     where(provider: auth.provider, uid: auth.uid).first_or_create do |user|

@@ -4,8 +4,24 @@
 # model remove the "{}" from the fixture names and add the columns immediately
 # below each fixture, per the syntax in the comments below
 #
-one: {}
-# column: value
+one: 
+  full_name: Jane Doe
+  email: jane.doe@example.com
+  encrypted_password: <%= User.new.send(:password_digest, 'password') %> 
+  avatar_url: https://example.com/default-avatar.png
+  username: jane_doe_123
+  bio: A test user bio.
+  posts_count: 0
+  comments_count: 0
+  views: 0
 #
-two: {}
-# column: value
+two: 
+  full_name: Jane Doe1
+  email: jane.doe1@example.com
+  encrypted_password: <%= User.new.send(:password_digest, 'password') %> 
+  avatar_url: https://example.com/default-avatar.png
+  username: jane_doe_1
+  bio: A test user bio.
+  posts_count: 0
+  comments_count: 0
+  views: 0

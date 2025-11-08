@@ -1,6 +1,8 @@
 # app/controllers/home_controller.rb
 
 class CommentsController < ApplicationController
+  before_action :authenticate_user!, only: [ :new, :create, :destroy ]
+
   before_action :set_post
   before_action :set_comment, only: [ :destroy ]
 
@@ -10,7 +12,7 @@ class CommentsController < ApplicationController
   end
 
   def create
-    @comment = @post.comments.new(comment_params)
+    @comment = @post.comments.new(comment_params.merge(user_id: current_user.id))
 
     if @comment.save
       # Redirect back to the list of comments for this post
@@ -21,13 +23,18 @@ class CommentsController < ApplicationController
   end
 
   def destroy
-    @comment.destroy!
-    redirect_to post_comments_path(@post), notice: "Comment was successfully deleted."
+    return_path = params[:return_to].presence || post_comments_path(@post)
+    if @comment.user == current_user
+      @comment.destroy!
+      redirect_to return_path, notice: "Comment was successfully deleted."
+    else
+      # 403 Forbidden or simply redirect with an error message
+      redirect_to return_path, alert: "You are not authorized to delete this comment."
+    end
   end
 
   private
 
-  # Find the Post associated with the current URL parameter
   def set_post
     # Finds the post using the :post_id from the nested route params
     @post = Post.find(params[:post_id])
@@ -50,6 +57,6 @@ class CommentsController < ApplicationController
 
   def comment_params
     # Ensure you permit the content and user_id fields
-    params.require(:comment).permit(:content, :user_id)
+    params.require(:comment).permit(:content)
   end
 end
