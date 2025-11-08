@@ -467,7 +467,6 @@ input[type="email"][disabled] {
     color: #d1d5db;
 }
 
-
 .post-actions {
     display: flex;
     align-items: center;
@@ -605,6 +604,43 @@ input[type="email"][disabled] {
     background-color: #2563eb;
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
 }
+
+/* New Comment line form */
+
+.fixed-comment-input-container {
+    /* Make it stick to the bottom of the viewport */
+    position: fixed; 
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    /* Styling for visibility */
+    background-color: #1f2937; 
+    border-top: 1px solid #374151;
+    padding: 10px 0;
+    z-index: 1000; /* Ensure it stays above other content */
+}
+
+/* Limit the width of the content inside the container */
+.fixed-comment-input-content {
+    /* Use the same max-width as your main content area */
+    max-width: 800px; 
+    margin: 0 auto; /* Center the content */
+    padding: 0 15px;
+}
+
+/* Adjust the bottom padding/margin of the body to prevent content from being hidden */
+/* You would need to add this to your main stylesheet */
+body {
+    padding-bottom: 80px; /* Needs to be slightly taller than the fixed container's height */
+}
+
+/* Ensure the form items align horizontally */
+.fixed-form div {
+    display: flex;
+    align-items: center;
+}
+
+/* End of new comment line form */
 
 /* Responsive adjustments for smaller screens */
 @media (max-width: 768px) {

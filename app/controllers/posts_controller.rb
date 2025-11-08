@@ -1,6 +1,6 @@
 # app/controllers/posts_controller.rb
 class PostsController < ApplicationController
-  before_action :set_post, only: [ :show, :destroy ]
+  before_action :set_post, only: [ :show, :destroy, :upvote, :downvote ]
   before_action :authenticate_user!, except: %i[show comments_index]
 
   def new
@@ -49,9 +49,46 @@ class PostsController < ApplicationController
     redirect_to return_path, notice: "Post was successfully deleted."
   end
 
+  def upvote
+    handle_vote(@post, 1)
+  end
+
+  def downvote
+    handle_vote(@post, -1)
+  end
+
   private
   def set_post
     @post = Post.find(params[:id])
+  end
+
+  # Generic voting logic for any votable item
+  def handle_vote(votable, new_value)
+    vote = votable.votes.find_by(user: current_user)
+
+    if vote
+      if vote.value == new_value # Case 1: Already voted in this direction (UNDO)
+        vote.destroy
+        # Update score manually: subtract the removed value (e.g., 1 or -1)
+        votable.decrement!(:score, new_value)
+        flash[:notice] = "Vote removed."
+      else # Case 2: Voted in the opposite direction (FLIP)
+        # Update score: calculate difference (e.g., 1 - (-1) = 2) or (-1 - 1 = -2)
+        votable.increment!(:score, new_value - vote.value)
+        vote.update!(value: new_value)
+        flash[:notice] = "Vote successfully flipped."
+      end
+    else # Case 3: No previous vote (CREATE)
+      votable.votes.create!(user: current_user, value: new_value)
+      # Update score manually: add the new value
+      votable.increment!(:score, new_value)
+      flash[:notice] = "Vote successfully cast."
+    end
+
+    # Redirect back to the page the user came from
+    redirect_back fallback_location: root_path, notice: flash[:notice]
+  rescue StandardError => e
+    redirect_back fallback_location: root_path, alert: "Voting failed: #{e.message}"
   end
 
   def post_params

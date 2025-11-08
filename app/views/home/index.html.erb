@@ -8,8 +8,7 @@
 <main class="main-layout">
     
     <div class="feed-column">
-        <h2 style="color: #d1d5db; font-size: 20px; margin-bottom: 20px;">
-            Posts Recientes
+        <h2 style="color: #d1d5db; font-size: 20px; margin-bottom: 20px;">Feed (New & Active)</h2>
         
         <% if @posts.nil? || @posts.empty? %>
             <div class="post-card" style="text-align: center; padding: 40px; display: block;">
@@ -22,13 +21,18 @@
                     
                     <%# LEFT SECTION: Voting Box %>
                     <div class="voting-box">
-                        <button class="vote-button upvote-button">
+    
+                        <%# UPVOTE BUTTON: Uses POST request to upvote_post_path %>
+                        <% vote_value = user_vote_value(post) %>
+                        <%= button_to upvote_post_path(post), method: :post, class: "vote-button upvote-button", remote: true, style: "background: none; border: none; padding: 0; color: #{vote_value == 1 ? '#4da6ff' : '#9ca3af'};" do %>
                             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
-                        </button>
+                        <% end %>
                         <span class="vote-score"><%= post.score %></span>
-                        <button class="vote-button downvote-button">
+                        <%# DOWNVOTE BUTTON: Uses POST request to downvote_post_path %>
+                        <% vote_value = user_vote_value(post) %>
+                        <%= button_to downvote_post_path(post), method: :post, class: "vote-button downvote-button", remote: true, style: "background: none; border: none; padding: 0; color: #{vote_value == -1 ? '#dc2626' : '#9ca3af'};" do %>
                             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
-                        </button>
+                        <% end %>
                     </div>
 
                     <%# MIDDLE SECTION: Image/Link %>
@@ -41,21 +45,7 @@
                         <h3 class="post-title"><%= post.title %></h3>
                         
                         <p class="post-meta">
-                            Posted by <%= post.user.username %> in
-                            
-                            <%# Comprobamos que el post tenga una comunidad asignada %>
-                            <% if post.community %>
-                                <%# 
-                                Usamos community_path(post.community) para generar la URL (ej. /communities/ruby)
-                                y post.community.name para el texto.
-                                %>
-                                <%= link_to post.community.name, 
-                                            community_path(post.community), 
-                                            class: "post-community-link" %>
-                            <% else %>
-                                <%# Si por alguna razón un post no tiene comunidad %>
-                                <span style="color: #9CA3AF;">/c/unknown</span>
-                            <% end %>
+                            Posted by <%= post.author %> in /c/<%= post.community %>
                         </p>
                         
                         <% if post.content.present? %>
@@ -77,12 +67,14 @@
                                 </a>
                             <% end %>
                             
+                            <% if current_user.present? && post.user == current_user %>
                             <%= button_to "Delete", post_path(post), 
                                 method: :delete, 
                                 form_class: "inline-form", 
                                 data: { confirm: "Are you sure you want to delete this post?" },
                                 class: "nav-button", 
                                 style: "font-size: 0.75em; padding: 4px 8px; background-color: #dc2626; color: white; border: none; border-radius: 4px; cursor: pointer;" %>
+                            <% end %>
                         </div>
                     </div>
                 </div>
@@ -93,7 +85,18 @@
 
     <%# SIDEBAR COLUMN (33% width, sticky) %>
     <div class="sidebar-column">
-        <div class="post-form-container" style="margin-top: 20px;">
+        <div class="post-form-container">
             <h3 class="form-title" style="font-size: 18px;">Sidebar Information</h3>
+            <p style="font-size: 14px; color: #d1d5db;">This area can be used for community rules, trending topics, or user profiles.</p>
+        </div>
+        
+        <div class="post-form-container" style="margin-top: 20px;">
+            <h3 class="form-title" style="font-size: 18px;">Trending</h3>
+            <ul style="font-size: 14px; list-style: none; padding: 0;">
+                <li style="margin-bottom: 8px;">1. New Ruby 4.0 Features</li>
+                <li style="margin-bottom: 8px;">2. Latest CSS Grid Tricks</li>
+                <li>3. Database Design War</li>
+            </ul>
+        </div>
     </div>
 </main>
