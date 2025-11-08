@@ -22,7 +22,6 @@ class PostsController < ApplicationController
     # Setting temporary mock values
     @post.score = 0
     @post.comments_count = 0
-    @post.author = current_user.username
 
     if @post.save
       redirect_to root_path, notice: "Post '#{@post.title}' successfully created!"

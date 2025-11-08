@@ -41,7 +41,7 @@
                         <h3 class="post-title"><%= post.title %></h3>
                         
                         <p class="post-meta">
-                            Posted by <%= post.author %> in
+                            Posted by <%= post.user.username %> in
                             
                             <%# Comprobamos que el post tenga una comunidad asignada %>
                             <% if post.community %>
@@ -49,7 +49,7 @@
                                 Usamos community_path(post.community) para generar la URL (ej. /communities/ruby)
                                 y post.community.name para el texto.
                                 %>
-                                <%= link_to "#{post.community.name}", 
+                                <%= link_to post.community.name, 
                                             community_path(post.community), 
                                             class: "post-community-link" %>
                             <% else %>
