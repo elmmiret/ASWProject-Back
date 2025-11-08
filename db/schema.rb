@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_07_225630) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_08_184141) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -49,16 +49,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_07_225630) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
-  create_table "communities", force: :cascade do |t|
-    t.string "name"
-    t.string "title"
-    t.integer "user_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["name"], name: "index_communities_on_name", unique: true
-    t.index ["user_id"], name: "index_communities_on_user_id"
-  end 
-   
   create_table "comments", force: :cascade do |t|
     t.text "content"
     t.datetime "created_at", null: false
@@ -69,18 +59,28 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_07_225630) do
     t.index ["user_id"], name: "index_comments_on_user_id"
   end
 
+  create_table "communities", force: :cascade do |t|
+    t.string "name"
+    t.string "title"
+    t.integer "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_communities_on_name", unique: true
+    t.index ["user_id"], name: "index_communities_on_user_id"
+  end
+
   create_table "posts", force: :cascade do |t|
     t.string "title"
-    t.string "community"
     t.text "content"
     t.integer "score"
     t.integer "comments_count"
-    t.string "author"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "url"
     t.integer "community_id"
+    t.integer "user_id", null: false
     t.index ["community_id"], name: "index_posts_on_community_id"
+    t.index ["user_id"], name: "index_posts_on_user_id"
   end
 
   create_table "subscriptions", force: :cascade do |t|
@@ -116,11 +116,11 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_07_225630) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "communities", "users"
-  add_foreign_key "posts", "communities"
-  add_foreign_key "subscriptions", "communities"
-  add_foreign_key "subscriptions", "users"
   add_foreign_key "comments", "posts"
   add_foreign_key "comments", "users"
+  add_foreign_key "communities", "users"
+  add_foreign_key "posts", "communities"
   add_foreign_key "posts", "users"
+  add_foreign_key "subscriptions", "communities"
+  add_foreign_key "subscriptions", "users"
 end

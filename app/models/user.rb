@@ -14,8 +14,6 @@ class User < ApplicationRecord
 
   has_many :communities
 
-  has_many :posts, foreign_key: :author
-
   has_many :subscriptions
   has_many :subscribed_communities, through: :subscriptions, source: :community
 
