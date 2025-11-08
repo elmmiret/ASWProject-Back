@@ -4,11 +4,13 @@ Rails.application.routes.draw do
   get "communities/show"
   get "communities/new"
   get "communities/create"
+  get "users/profile"
   devise_for :users, controllers: {
     registrations: "users/registrations",
     sessions: "users/sessions",
     omniauth_callbacks: "users/omniauth_callbacks"
   }
+  get "/u/:id", to: "users#profile", as: "user"
 
   get "up" => "rails/health#show", as: :rails_health_check
 

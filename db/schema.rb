@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_08_145342) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_07_225630) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -57,6 +57,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_08_145342) do
     t.datetime "updated_at", null: false
     t.index ["name"], name: "index_communities_on_name", unique: true
     t.index ["user_id"], name: "index_communities_on_user_id"
+  end 
+   
+  create_table "comments", force: :cascade do |t|
+    t.text "content"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id"
+    t.integer "post_id"
+    t.index ["post_id"], name: "index_comments_on_post_id"
+    t.index ["user_id"], name: "index_comments_on_user_id"
   end
 
   create_table "posts", force: :cascade do |t|
@@ -98,6 +108,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_08_145342) do
     t.text "bio"
     t.integer "posts_count", default: 0
     t.integer "comments_count", default: 0
+    t.integer "views", default: 0
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["username"], name: "index_users_on_username", unique: true
@@ -109,4 +120,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_08_145342) do
   add_foreign_key "posts", "communities"
   add_foreign_key "subscriptions", "communities"
   add_foreign_key "subscriptions", "users"
+  add_foreign_key "comments", "posts"
+  add_foreign_key "comments", "users"
+  add_foreign_key "posts", "users"
 end
