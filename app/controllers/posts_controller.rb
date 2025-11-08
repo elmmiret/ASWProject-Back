@@ -1,9 +1,10 @@
 # app/controllers/posts_controller.rb
 class PostsController < ApplicationController
   before_action :set_post, only: [ :show, :destroy ]
+  before_action :authenticate_user!, except: %i[show comments_index]
 
   def new
-    @post = Post.new
+    @post = current_user.posts.new
   end
 
   def show
@@ -16,12 +17,12 @@ class PostsController < ApplicationController
   end
 
   def create
-    @post = Post.new(post_params)
+    @post = current_user.posts.new(post_params)
 
     # Setting temporary mock values
     @post.score = 0
     @post.comments_count = 0
-    @post.author = "User_#{SecureRandom.hex(4)}"
+    @post.author = current_user.username
 
     if @post.save
       redirect_to root_path, notice: "Post '#{@post.title}' successfully created!"
@@ -44,8 +45,9 @@ class PostsController < ApplicationController
   end
 
   def destroy
-    @post.destroy!
-    redirect_to root_path, notice: "Post was successfully deleted."
+    return_path = params[:return_to].presence || root_path
+    @post.destroy
+    redirect_to return_path, notice: "Post was successfully deleted."
   end
 
   private

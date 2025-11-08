@@ -1,6 +1,6 @@
 <%#
   File: app/views/posts/comments_index.html.erb
-  This view renders the list of comments fetched by PostsController#comments_index.
+  FIXED: Corrected misplaced <div> and <p> tags inside the @comments.each loop.
 %>
 <div class="main-layout">
   <div class="feed-column">
@@ -17,26 +17,31 @@
     <% if @comments.any? %>
       <% @comments.each do |comment| %>
         <div class="comment-card" style="background-color: #1f2937; padding: 15px; border-radius: 6px; border: 1px solid #374151; margin-bottom: 15px;">
+          
           <div class="comment-meta" style="font-size: 0.8em; color: #9ca3af; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;">
-            <div class="meta-info">
-              Comment by 
-              <strong style="color: #ffffff;"><%= comment.user_id.present? ? comment.user_id : 'Anonymous' %></strong>
-              <span style="margin-left: 10px;">
-                <%= time_ago_in_words(comment.created_at) %> ago
-              </span>
+            
+            <div class="comment-item">
+              <%# Display the user's username %>
+              <p>Comment by: <strong><%= comment.user&.username || 'Anonymous User' %></strong></p> 
+              <%# Display the content (Content moved out of comment-item div) %>
             </div>
             
             <%# DELETE BUTTON (Still routes to CommentsController#destroy) %>
-            <%= button_to "Delete", post_comment_path(@post, comment), 
-                          method: :delete, 
-                          data: { confirm: "Are you sure you want to delete this comment?" },
-                          class: "nav-button", 
-                          style: "font-size: 0.75em; padding: 4px 8px; background-color: #dc2626; color: white; border: none; border-radius: 4px; cursor: pointer;" %>
-          </div>
+            <% if current_user.present? && comment.user == current_user %>
+              <%= button_to "Delete", post_comment_path(@post, comment), 
+                method: :delete, 
+                data: { confirm: "Are you sure you want to delete this comment?" },
+                class: "nav-button", 
+                style: "font-size: 0.75em; padding: 4px 8px; background-color: #dc2626; color: white; border: none; border-radius: 4px; cursor: pointer;" %>
+            <% end %>
+          
+          </div> <%# CORRECT CLOSURE for .comment-meta %>
+          
           <p style="color: #d1d5db; margin: 0 0 10px 0;">
             <%= comment.content %>
           </p>
-        </div>
+        
+        </div> <%# CORRECT CLOSURE for .comment-card %>
       <% end %>
     <% else %>
       <p style="color: #9ca3af;">No comments yet. Be the first to add one!</p>
@@ -49,7 +54,7 @@
       <h3 style="color: #ffffff; margin-top: 0;">Original Post</h3>
       <h2 style="font-size: 1.2em; color: #4da6ff; margin-bottom: 5px;"><%= @post.title %></h2>
       <p style="font-size: 0.9em; color: #d1d5db;"><%= @post.content.truncate(100) %></p>
-      <small style="color: #9ca3af;">Posted by <%= @post.author.present? ? @post.author: 'Unknown' %> in <%= @post.community %></small>
+      <small style="color: #9ca3af;">Posted by <%= link_to @post.author, user_path(@post.user) %> in <%= @post.community %></small>
     </div>
   </div>
 </div>
