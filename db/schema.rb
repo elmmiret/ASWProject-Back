@@ -78,8 +78,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_08_184141) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "url"
-    t.integer "community_id"
     t.integer "user_id", null: false
+    t.integer "community_id"
     t.index ["community_id"], name: "index_posts_on_community_id"
     t.index ["user_id"], name: "index_posts_on_user_id"
   end
@@ -134,5 +134,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_08_184141) do
   add_foreign_key "communities", "users"
   add_foreign_key "posts", "communities"
   add_foreign_key "posts", "users"
+  add_foreign_key "subscriptions", "communities"
+  add_foreign_key "subscriptions", "users"
   add_foreign_key "votes", "users"
 end

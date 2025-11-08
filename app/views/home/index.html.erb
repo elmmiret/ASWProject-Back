@@ -45,7 +45,7 @@
                         <h3 class="post-title"><%= post.title %></h3>
                         
                         <p class="post-meta">
-                            Posted by <%= post.user.username %> in /c/<%= post.community %>
+                            Posted by <%= post.user.username %> in /c/<%= post.community.name %>
                         </p>
                         
                         <% if post.content.present? %>
