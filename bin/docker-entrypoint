@@ -10,4 +10,4 @@ echo "--- [ENTRYPOINT] Ejecutando migraciones de base de datos... ---"
 bundle exec rails db:migrate
 echo "--- [ENTRYPOINT] Migraciones completadas. ---"
 
-exec "${@}"
+exec "${@}" -p "${PORT}"
