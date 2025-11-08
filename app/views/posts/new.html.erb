@@ -44,9 +44,9 @@
       <!-- Image Selection -->
       <div class="form-field">
         <%= form.label :image, "Image:", class: "form-label" %>
-        <%# NOTE: Standard file input looks different across browsers but is functional. %>
         <%= form.file_field :image, 
-            class: "form-input form-file-input" %>
+            class: "form-input form-file-input",
+            accept: "image/png, image/jpeg, image/gif" %>
       </div>
 
       <!-- Content Field -->

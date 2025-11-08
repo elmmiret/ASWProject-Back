@@ -35,6 +35,6 @@ class CommunitiesController < ApplicationController
   private 
 
   def community_params
-    params.require(:community).permit(:name, :title, :description)
+    params.require(:community).permit(:name, :title, :avatar, :banner)
   end
 end

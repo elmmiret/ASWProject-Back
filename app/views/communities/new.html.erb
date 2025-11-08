@@ -18,19 +18,28 @@
                     </div>
                 <% end %>
 
+                <%# CAMPO 1: Nombre %>
                 <div class="form-field">
-                    <%= form.label :name, "Nombre (ej. 'ruby_on_rails', sin espacios)" %>
+                    <%= form.label :name, "Identificador (sin espacios)" %>
                     <p style="font-size: 12px; color: #9CA3AF; margin-bottom: 5px;">/c/<%= form.text_field :name, class: "form-input", placeholder: "nombre_comunidad" %></p>
                 </div>
 
+                <%# CAMPO 2: Título %>
                 <div class="form-field">
-                    <%= form.label :title, "Título (ej. 'Comunidad de Ruby on Rails')" %>
+                    <%= form.label :title, "Título" %>
                     <%= form.text_field :title, class: "form-input", placeholder: "El título visible de tu comunidad" %>
                 </div>
 
+                <%# CAMPO 3: Avatar %>
                 <div class="form-field">
-                    <%= form.label :description, "Descripción (para la barra lateral)" %>
-                    <%= form.text_area :content, rows: 4, class: "form-input", placeholder: "Reglas, tema, etc." %>
+                    <%= form.label :avatar, "Avatar (Foto de perfil de la comunidad)" %>
+                    <%= form.file_field :avatar, class: "form-input", accept: "image/png,image/jpeg,image/gif" %>
+                </div>
+
+                <%# CAMPO 4: Banner %>
+                <div class="form-field">
+                    <%= form.label :banner, "Banner (Imagen de cabecera)" %>
+                    <%= form.file_field :banner, class: "form-input", accept: "image/png,image/jpeg,image/gif" %>
                 </div>
 
                 <div class="form-actions">

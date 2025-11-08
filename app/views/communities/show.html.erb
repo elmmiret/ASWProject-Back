@@ -1,26 +1,57 @@
-<main class="main-layout">
+<%# --- CONTENEDOR PRINCIPAL DEL HEADER DE LA COMUNIDAD --- %>
+<div class="community-header-container">
+
+    <% if @community.banner.attached? %>
+        <div class="community-banner-background" style="background-image: url(<%= url_for(@community.banner) %>);"></div>
+    <% else %>
+        <div class="community-banner-background" style="background-color: #374151;"></div>
+    <% end %>
+
+    <div class="community-content-wrapper" style="<%= community_banner_style(@community) %>">
+        
+        <div class="community-avatar-container">
+            <% if @community.avatar.attached? %>
+                <%= image_tag @community.avatar, class: "community-avatar" %>
+            <% else %>
+                <div class="community-avatar-placeholder">
+                    <%= @community.title.first.upcase %>
+                </div>
+            <% end %>
+        </div>
+
+        <h1 class="community-title-overlay">
+            <%= @community.title %>
+        </h1>
+        <p class="community-name-overlay">
+            <%= @community.name %>
+        </p>
+
+        <div class="community-actions-overlay">
+            <%= link_to "Crear una publicación", new_post_path, class: "nav-button primary-button" %>
+        </div>
+
+    </div>
+</div>
+
+
+<%# --- CONTENIDO PRINCIPAL DE LA PÁGINA --- %>
+<main class="main-layout" style="margin-top: 20px;">
     
     <%# ------------------ COLUMNA DE POSTS (70%) ------------------ %>
     <div class="feed-column">
         <h2 style="color: #d1d5db; font-size: 20px; margin-bottom: 20px;">
-            Posts en <%= @community.title %>
+            Posts en <%= @community.name %>
         </h2>
         
         <% if @posts.empty? %>
             <div class="post-card" style="text-align: center; padding: 40px; display: block;">
-                <p style="font-weight: bold; font-size: 16px;">No hay posts en esta comunidad</p>
-                <p style="font-size: 14px;">¡Sé el primero en publicar!</p>
+                <p>No hay posts en esta comunidad todavía.</p>
             </div>
         <% else %>
-            <%# Bucle para mostrar cada post %>
             <% @posts.each do |post| %>
-                <%#
-                  Recomiendo mover este bloque a un parcial: app/views/posts/_post.html.erb
-                  Y luego simplemente llamar: <%= render 'posts/post', post: post %>
-                %>
-                
-                <%# --- INICIO POST CARD --- %>
                 <div class="post-card">
+                    
+                    <%# LEFT SECTION: Voting Box %>
                     <div class="voting-box">
                         <button class="vote-button upvote-button">
                             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
@@ -30,21 +61,62 @@
                             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
                         </button>
                     </div>
-                    
+
+                    <%# MIDDLE SECTION: Image/Link %>
+                    <a href="<%= post.url.present? ? post.url : '#' %>" class="post-image-link" target="<%= post.url.present? ? '_blank' : '_self' %>">
+                        <svg class="placeholder-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-12 0h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    </a>
+
+                    <%# RIGHT SECTION: Content and Actions %>
                     <div class="post-content-section">
                         <h3 class="post-title"><%= post.title %></h3>
+                        
                         <p class="post-meta">
-                            Posted by <%= post.author %>
+                            Posted by <%= post.author %> in
+                            
+                            <%# Comprobamos que el post tenga una comunidad asignada %>
+                            <% if post.community %>
+                                <%# 
+                                Usamos community_path(post.community) para generar la URL (ej. /communities/ruby)
+                                y post.community.name para el texto.
+                                %>
+                                <%= link_to "#{post.community.name}", 
+                                            community_path(post.community), 
+                                            class: "post-community-link" %>
+                            <% else %>
+                                <%# Si por alguna razón un post no tiene comunidad %>
+                                <span style="color: #9CA3AF;">/c/unknown</span>
+                            <% end %>
                         </p>
+                        
+                        <% if post.content.present? %>
+                            <p style="font-size: 14px;"><%= post.content.truncate(120) %></p>
+                        <% end %>
+
+                        <%# Post Actions (Includes functional comment link and delete button) %>
                         <div class="post-actions">
+                            <%# FIXED LINK: Uses the post_comments_path helper %>
                             <a href="<%= post_comments_path(post) %>" class="action-button">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 5px;" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
                                 <%= post.comments_count %> Comments
                             </a>
+                            
+                            <% if post.url.present? %>
+                                <a href="<%= post.url %>" class="action-button">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 5px;" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.815l-1.554 1.553m0 0L5.63 18.064m1.102-1.101a4 4 0 005.656 0l4-4a4 4 0 10-5.656-5.656l-1.102 1.101z"></path></svg>
+                                    View Link
+                                </a>
+                            <% end %>
+                            
+                            <%= button_to "Delete", post_path(post), 
+                                method: :delete, 
+                                form_class: "inline-form", 
+                                data: { confirm: "Are you sure you want to delete this post?" },
+                                class: "nav-button", 
+                                style: "font-size: 0.75em; padding: 4px 8px; background-color: #dc2626; color: white; border: none; border-radius: 4px; cursor: pointer;" %>
                         </div>
                     </div>
                 </div>
-                <%# --- FIN POST CARD --- %>
-                
             <% end %>
         <% end %>
 
@@ -53,42 +125,22 @@
     <%# ------------------ COLUMNA LATERAL (30%) ------------------ %>
     <div class="sidebar-column">
         <div class="post-form-container">
-            <h3 class="form-title" style="font-size: 18px;"><%= @community.title %></h3>
             
-            <p style="font-size: 14px; color: #d1d5db; margin-bottom: 15px;">
-                <%= @community.description %>
-            </p>
+            <h3 class="form-title" style="font-size: 18px; margin-bottom: 10px;">Información de la Comunidad</h3>
             
-            <p style="font-size: 12px; color: #9CA3AF; margin-bottom: 20px;">
-                Creada por: <%= @community.user.username %> <%# Asumiendo que User tiene 'username' %>
+            <p style="font-size: 14px; color: #d1d5db; text-align: left; margin-bottom: 15px;">
+                Creada por: <%= @community.user.username %>
             </p>
-
-            <%#
-              AQUÍ IRÁN LOS BOTONES DE UNIRSE/SALIR
-              (Ver la siguiente pregunta)
-            %>
 
             <hr style="border-color: #374151; margin: 20px 0;">
 
-            <%# --- INICIO: SECCIÓN DE MIEMBROS --- %>
+            <%# --- SECCIÓN DE MIEMBROS --- %>
             <h4 style="font-size: 16px; margin-top: 20px; border-bottom: 1px solid #4B5563; padding-bottom: 5px;">
                 Miembros (<%= @community.members.count %>)
             </h4>
             
-            <ul style="list-style: none; padding: 0; margin-top: 10px; font-size: 14px; color: #d1d5db;">
-                <% if @community.members.empty? %>
-                    <li style="color: #9CA3AF;">Sé el primero en unirte.</li>
-                <% else %>
-                    <% @community.members.each do |member| %>
-                        <li style="margin-bottom: 8px;">
-                            <%# TODO: Enlazar al perfil del usuario si existe %>
-                            <%= member.username %>
-                        </li>
-                    <% end %>
-                <% end %>
-            </ul>
-            <%# --- FIN: SECCIÓN DE MIEMBROS --- %>
-            
+            <%# ... (Tu lista de miembros) ... %>
+
         </div>
     </div>
 </main>
