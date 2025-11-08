@@ -54,7 +54,8 @@
       <h3 style="color: #ffffff; margin-top: 0;">Original Post</h3>
       <h2 style="font-size: 1.2em; color: #4da6ff; margin-bottom: 5px;"><%= @post.title %></h2>
       <p style="font-size: 0.9em; color: #d1d5db;"><%= @post.content.truncate(100) %></p>
-      <small style="color: #9ca3af;">Posted by <%= link_to @post.author, user_path(@post.user) %> in <%= @post.community %></small>
+      <small style="color: #9ca3af;">Posted by <%= link_to @post.user.username, user_path(@post.user) %> in 
+        <%= link_to @post.community.name, community_path(@post.community), class: "post-community-link" %></small>
     </div>
   </div>
 </div>

@@ -13,7 +13,8 @@ class HomeController < ApplicationController
 
   def set_posts
     # Assuming 'created_at' and 'score' columns exist in the database now.
-    @posts = Post.all.order(created_at: :desc)
+    # @posts = Post.all.order(created_at: :desc)
+    @posts =  Post.includes(:community).all.order(created_at: :desc)
 
     # Safety Check: If the table is empty, initialize to an empty array.
     # We only do this if the Post model loaded successfully.

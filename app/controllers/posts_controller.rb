@@ -22,7 +22,6 @@ class PostsController < ApplicationController
     # Setting temporary mock values
     @post.score = 0
     @post.comments_count = 0
-    @post.author = current_user.username
 
     if @post.save
       redirect_to root_path, notice: "Post '#{@post.title}' successfully created!"
@@ -56,6 +55,6 @@ class PostsController < ApplicationController
   end
 
   def post_params
-    params.require(:post).permit(:title, :community, :content, :url)
+    params.require(:post).permit(:title, :community_id, :content, :url, :image)
   end
 end
