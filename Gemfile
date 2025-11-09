@@ -9,9 +9,7 @@ group :production do
 end
 
 # Use sqlite3 as the database for Active Record
-group :development, :test do
-  gem "sqlite3", ">= 2.1"
-end
+gem "sqlite3", ">= 2.1"
 
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
@@ -71,3 +69,4 @@ gem "omniauth-google-oauth2"
 gem "omniauth-rails_csrf_protection", "~> 1.0.2"
 
 gem "image_processing", "~> 1.14"
+gem "aws-sdk-s3", require: false
