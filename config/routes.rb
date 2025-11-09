@@ -13,9 +13,9 @@ Rails.application.routes.draw do
 
   root "home#index"
 
-  resources :communities, path: 'communities', param: :name, only: [:index, :show, :new, :create] do
-    post 'subscribe', to: 'subscriptions#create', as: 'subscribe'
-    delete 'unsubscribe', to: 'subscriptions#destroy', as: 'unsubscribe'
+  resources :communities, path: "communities", param: :name, only: [ :index, :show, :new, :create ] do
+    post "subscribe", to: "subscriptions#create", as: "subscribe"
+    delete "unsubscribe", to: "subscriptions#destroy", as: "unsubscribe"
   end
 
   resources :posts, only: [ :index, :new, :create, :show, :destroy ], controller: "posts" do

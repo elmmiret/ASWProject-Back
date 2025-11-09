@@ -3,12 +3,12 @@ class CommunitiesController < ApplicationController
 
   # GET /communities
   def index
-    @filtro_activo = 'todas'
+    @filtro_activo = "todas"
 
     # ver si el usuario quiere el filtro 'suscritas' y si ha iniciado sesion
-    if params[:filtro] == 'suscritas' && current_user
+    if params[:filtro] == "suscritas" && current_user
       @communities = current_user.subscribed_communities.includes(:posts, :members).order(name: :asc)
-      @filtro_activo = 'suscritas'
+      @filtro_activo = "suscritas"
     else
       @communities = Community.includes(:posts, :members).order(name: :asc)
     end
