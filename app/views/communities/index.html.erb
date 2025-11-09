@@ -1,12 +1,30 @@
-<h1>Communities</h1>
-
 <main class="main-layout">
     
     <%# Columna principal para la lista %>
     <div class="feed-column">
-        <h2 style="color: #d1d5db; font-size: 20px; margin-bottom: 20px;">
-            Todas las Comunidades
-        </h2>
+        <div class="feed-header-filters">
+            <h2 style="color: #d1d5db; font-size: 20px; margin: 0;">
+                <% if @filtro_activo == 'suscritas' %>
+                    Mis Comunidades
+                <% else %>
+                    Todas las Comunidades
+                <% end %>
+            </h2>
+            
+            <%# Botones de filtro %>
+            <div class="filter-buttons">
+                <%= link_to "Todas", communities_path(filtro: 'todas'), 
+                            class: "nav-button #{'active' if @filtro_activo == 'todas'}" %>
+
+                <% if current_user %>
+                    <%= link_to "Suscritas", communities_path(filtro: 'suscritas'), 
+                                class: "nav-button #{'active' if @filtro_activo == 'suscritas'}" %>
+                <% end %>
+
+                <%= link_to "Crear Comunidad", new_community_path,
+                            class: "nav-button primary-button" %>
+            </div>
+        </div>
 
         <% if @communities.empty? %>
             <div class="post-card" style="text-align: center; padding: 40px;">
@@ -29,24 +47,25 @@
                         </p>
                     </div>
 
-                    <%# Sección de Botón %>
-                    <div>
-                        <%= link_to "Ver", community_path(community.name), class: "nav-button primary-button" %>
+                    <%# Sección de Botones %>
+                    <div style="display: flex; gap: 10px; align-items: center; flex-shrink: 0;">
+                        
+                        <% if current_user %>
+                            <% if current_user.subscribed_communities.include?(community) %>
+                                <%= button_to "Salir", community_unsubscribe_path(community_name: community.name), 
+                                              method: :delete, class: "nav-button" %>
+                            <% else %>
+                                <%= button_to "Suscribirse", community_subscribe_path(community_name: community.name), 
+                                              method: :post, class: "nav-button primary-button" %>
+                            <% end %>
+                            
+                        <% end %>
+
+                        <%= link_to "Ver", community_path(community.name), class: "nav-button" %>
                     </div>
 
                 </div>
             <% end %>
         <% end %>
-    </div>
-
-    <%# Barra lateral (puedes dejarla vacía o con la info estándar) %>
-    <div class="sidebar-column">
-        <div class="post-form-container">
-            <h3 class="form-title">Comunidades</h3>
-            <p style="font-size: 14px; color: #d1d5db;">
-                Explora todas las comunidades activas.
-            </p>
-             <%= link_to "Crear Nueva Comunidad", new_community_path, class: "nav-button primary-button", style: "margin-top: 15px; display: block; text-align: center;" %>
-        </div>
     </div>
 </main>

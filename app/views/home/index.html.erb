@@ -8,7 +8,7 @@
 <main class="main-layout">
     
     <div class="feed-column">
-        <h2 style="color: #d1d5db; font-size: 20px; margin-bottom: 20px;">Feed (New & Active)</h2>
+        <h2 style="color: #d1d5db; font-size: 20px; margin-bottom: 20px;">Publicaciones / Comentarios</h2>
         
         <% if @posts.nil? || @posts.empty? %>
             <div class="post-card" style="text-align: center; padding: 40px; display: block;">
@@ -45,7 +45,15 @@
                         <h3 class="post-title"><%= post.title %></h3>
                         
                         <p class="post-meta">
-                            Posted by <%= post.user.username %> in /c/<%= post.community %>
+                            Posted by
+                            <%= link_to post.user.username, 
+                                    user_path(post.user_id), 
+                                    class: "post-author-link" %>
+                        
+                        in 
+                           <%= link_to "#{post.community.name}", 
+                                    community_path(post.community), 
+                                    class: "post-community-link" %>
                         </p>
                         
                         <% if post.content.present? %>
@@ -81,22 +89,5 @@
             <% end %>
         <% end %>
 
-    </div>
-
-    <%# SIDEBAR COLUMN (33% width, sticky) %>
-    <div class="sidebar-column">
-        <div class="post-form-container">
-            <h3 class="form-title" style="font-size: 18px;">Sidebar Information</h3>
-            <p style="font-size: 14px; color: #d1d5db;">This area can be used for community rules, trending topics, or user profiles.</p>
-        </div>
-        
-        <div class="post-form-container" style="margin-top: 20px;">
-            <h3 class="form-title" style="font-size: 18px;">Trending</h3>
-            <ul style="font-size: 14px; list-style: none; padding: 0;">
-                <li style="margin-bottom: 8px;">1. New Ruby 4.0 Features</li>
-                <li style="margin-bottom: 8px;">2. Latest CSS Grid Tricks</li>
-                <li>3. Database Design War</li>
-            </ul>
-        </div>
     </div>
 </main>

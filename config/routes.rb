@@ -1,10 +1,7 @@
 # config/routes.rb
 Rails.application.routes.draw do
-  get "communities/index"
-  get "communities/show"
-  get "communities/new"
-  get "communities/create"
   get "users/profile"
+
   devise_for :users, controllers: {
     registrations: "users/registrations",
     sessions: "users/sessions",
@@ -15,6 +12,11 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
   root "home#index"
+
+  resources :communities, path: 'communities', param: :name, only: [:index, :show, :new, :create] do
+    post 'subscribe', to: 'subscriptions#create', as: 'subscribe'
+    delete 'unsubscribe', to: 'subscriptions#destroy', as: 'unsubscribe'
+  end
 
   resources :posts, only: [ :index, :new, :create, :show, :destroy ], controller: "posts" do
     member do

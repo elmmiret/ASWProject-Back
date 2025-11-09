@@ -72,7 +72,13 @@
                         <h3 class="post-title"><%= post.title %></h3>
                         
                         <p class="post-meta">
-                            Posted by <%= post.user.username %> in
+                            Posted by
+                            
+                            <%= link_to post.user.username, 
+                                    user_path(post.user_id), 
+                                    class: "post-author-link" %>
+
+                            in
                             
                             <%# Comprobamos que el post tenga una comunidad asignada %>
                             <% if post.community %>
@@ -120,27 +126,5 @@
             <% end %>
         <% end %>
 
-    </div>
-
-    <%# ------------------ COLUMNA LATERAL (30%) ------------------ %>
-    <div class="sidebar-column">
-        <div class="post-form-container">
-            
-            <h3 class="form-title" style="font-size: 18px; margin-bottom: 10px;">Información de la Comunidad</h3>
-            
-            <p style="font-size: 14px; color: #d1d5db; text-align: left; margin-bottom: 15px;">
-                Creada por: <%= @community.user.username %>
-            </p>
-
-            <hr style="border-color: #374151; margin: 20px 0;">
-
-            <%# --- SECCIÓN DE MIEMBROS --- %>
-            <h4 style="font-size: 16px; margin-top: 20px; border-bottom: 1px solid #4B5563; padding-bottom: 5px;">
-                Miembros (<%= @community.members.count %>)
-            </h4>
-            
-            <%# ... (Tu lista de miembros) ... %>
-
-        </div>
     </div>
 </main>
