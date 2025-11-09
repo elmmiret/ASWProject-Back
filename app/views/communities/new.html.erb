@@ -1,5 +1,3 @@
-<h1>Communities</h1>
-
 <main class="main-layout">
     <div class="feed-column">
         <div class="post-form-container">
@@ -20,44 +18,32 @@
 
                 <%# CAMPO 1: Nombre %>
                 <div class="form-field">
-                    <%= form.label :name, "Identificador (sin espacios)" %>
-                    <p style="font-size: 12px; color: #9CA3AF; margin-bottom: 5px;">/c/<%= form.text_field :name, class: "form-input", placeholder: "nombre_comunidad" %></p>
+                    <%= form.label :name, "Identificador (sin espacios): " %>
+                    <p style="font-size: 12px; color: #9CA3AF; margin-bottom: 1px;"><%= form.text_field :name, class: "form-input", placeholder: "nombre_comunidad" %></p>
                 </div>
 
                 <%# CAMPO 2: Título %>
                 <div class="form-field">
-                    <%= form.label :title, "Título" %>
+                    <%= form.label :title, "Título: " %>
                     <%= form.text_field :title, class: "form-input", placeholder: "El título visible de tu comunidad" %>
                 </div>
 
                 <%# CAMPO 3: Avatar %>
                 <div class="form-field">
-                    <%= form.label :avatar, "Avatar (Foto de perfil de la comunidad)" %>
+                    <%= form.label :avatar, "Avatar: " %>
                     <%= form.file_field :avatar, class: "form-input", accept: "image/png,image/jpeg,image/gif" %>
                 </div>
 
                 <%# CAMPO 4: Banner %>
                 <div class="form-field">
-                    <%= form.label :banner, "Banner (Imagen de cabecera)" %>
+                    <%= form.label :banner, "Banner: " %>
                     <%= form.file_field :banner, class: "form-input", accept: "image/png,image/jpeg,image/gif" %>
                 </div>
 
-                <div class="form-actions">
+                <div class="form-actions" style="margin-top: 20px;">
                     <%= form.submit "Crear Comunidad", class: "nav-button primary-button" %>
                 </div>
             <% end %>
-        </div>
-    </div>
-    
-    <%# Puedes incluir tu barra lateral aquí si es un parcial %>
-    <div class="sidebar-column">
-         <div class="post-form-container">
-            <h3 class="form-title">Reglas de Creación</h3>
-            <p style="font-size: 14px; color: #d1d5db;">
-                - El nombre no puede cambiarse.<br>
-                - Debe ser único.<br>
-                - No uses espacios en el nombre.
-            </p>
         </div>
     </div>
 </main>

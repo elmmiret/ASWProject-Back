@@ -10,7 +10,7 @@ class CommunitiesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should get index" do
-    get communities_index_url
+    get communities_url
     assert_response :success
   end
 
@@ -20,7 +20,7 @@ class CommunitiesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should get new" do
-    get communities_new_url
+    get new_community_url
     assert_response :success
   end
 

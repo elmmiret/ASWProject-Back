@@ -14,7 +14,7 @@ class User < ApplicationRecord
 
   has_many :communities
 
-  has_many :subscriptions
+  has_many :subscriptions, dependent: :destroy
   has_many :subscribed_communities, through: :subscriptions, source: :community
 
   def self.from_omniauth(auth)

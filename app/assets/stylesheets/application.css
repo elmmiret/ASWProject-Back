@@ -340,15 +340,16 @@ input[type="email"][disabled] {
 
 .main-layout {
     max-width: 1200px;
-    margin: 0 auto;
+    margin: 20px auto 0 auto;
     padding: 20px 20px; /* Reduced padding */
     display: flex;
     gap: 20px; /* Reduced gap */
+    justify-content: center;
 }
 
 /* Off-center layout: Feed takes 2/3, Sidebar takes 1/3 */
 .feed-column {
-    flex: 2;
+    flex: 1;
     min-width: 0;
 }
 
@@ -501,6 +502,7 @@ input[type="email"][disabled] {
     max-width: 900px; /* Consistent narrower width for the form */
     margin: 0 auto;
     padding-top: 150px; /* Adjusted padding from the top */
+    padding: 20px;
 }
 
 .post-form-container {
@@ -509,6 +511,9 @@ input[type="email"][disabled] {
     border-radius: 8px; /* Slightly less rounded */
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4); /* Lighter shadow */
     border: 1px solid #374151; /* Consistent border */
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .form-title {
@@ -521,12 +526,14 @@ input[type="email"][disabled] {
 }
 
 .form-field {
-    margin-bottom: 15px; /* Reduced margin */
+    margin: 20px; /* Reduced margin */
     /* *** START: CHANGES FOR SIDE-BY-SIDE LAYOUT *** */
     display: flex;
     align-items: center; /* Vertically align items */
     gap: 15px; /* Space between label and input */
-    /* *** END: CHANGES FOR SIDE-BY-SIDE LAYOUT *** */
+    font-weight: bold;
+    font-size: 13px;
+    color: rgb(179, 172, 172);
 }
 
 .form-label {
@@ -801,16 +808,19 @@ body {
 }
 
 .community-actions-overlay .nav-button.primary-button {
-    padding: 10px 25px;
+    display: block;
+    width: 100%;
+    padding: 12px;
     font-size: 1em;
     font-weight: bold;
-    border-radius: 9999px;
-    background-color: #6366f1;
+    border-radius: 6px;
+    background-color: #4f46e5;
     color: white;
     border: none;
     cursor: pointer;
     transition: background-color 0.2s;
     text-decoration: none;
+    text-align: center;
 }
 /* para que funcione */
 /* -------------------- USER PROFILE -------------------- */
@@ -949,3 +959,78 @@ body {
 .user-posts, .user-comments {
     padding: 30px 90px;
 }
+
+/* --- Estilos para los Filtros de Comunidades --- */
+
+.feed-header-filters {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #374151;
+    padding-bottom: 15px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-buttons .nav-button {
+    background-color: #374151;
+    color: #d1d5db;
+    font-weight: normal;
+    padding: 6px 12px;
+    font-size: 0.9em;
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.filter-buttons .nav-button.active {
+    background-color: #6366f1;
+    color: white;
+    font-weight: bold;
+}
+
+.filter-buttons .nav-button.primary-button {
+    background-color: #2528ac;
+    color: white;
+    font-weight: bold;
+}
+
+.filter-buttons .nav-button:hover {
+    background-color: #4f46e5;
+}
+
+.filter-buttons .nav-button.active:hover {
+    background-color: #4f46e5;
+}
+
+.form-actions {
+    margin-top: 20px; /* Espacio antes del botón */
+}
+
+input[type="submit"].nav-button.primary-button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #2528ac; /* Color azul/morado */
+    color: white; /* Texto blanco */
+    border: none;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    
+    /* Esto asegura que se vea como el resto de la fuente */
+    font-family: inherit; 
+  }
+  
+  /* Estilo hover */
+  input[type="submit"].nav-button.primary-button:hover {
+    background-color: #4338ca;
+  }
