@@ -95,7 +95,6 @@ class CommentsController < ApplicationController
   end
 
   def comment_params
-    # Ensure you permit the content and user_id fields
-    params.require(:comment).permit(:content)
+    params.require(:comment).permit(:content, :parent_id)
   end
 end

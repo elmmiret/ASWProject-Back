@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_08_184141) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_10_093431) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -56,6 +56,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_08_184141) do
     t.integer "user_id"
     t.integer "post_id"
     t.integer "score", default: 0
+    t.integer "parent_id"
+    t.index ["parent_id"], name: "index_comments_on_parent_id"
     t.index ["post_id"], name: "index_comments_on_post_id"
     t.index ["user_id"], name: "index_comments_on_user_id"
   end
@@ -78,8 +80,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_08_184141) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "url"
-    t.integer "community_id"
     t.integer "user_id", null: false
+    t.integer "community_id"
     t.index ["community_id"], name: "index_posts_on_community_id"
     t.index ["user_id"], name: "index_posts_on_user_id"
   end
