@@ -18,7 +18,7 @@ Rails.application.routes.draw do
     delete "unsubscribe", to: "subscriptions#destroy", as: "unsubscribe"
   end
 
-  resources :posts, only: [ :index, :new, :create, :show, :destroy ], controller: "posts" do
+  resources :posts, only: [ :index, :new, :create, :show, :destroy, :edit, :update ], controller: "posts" do
     member do
       post "upvote"
       post "downvote"
@@ -29,7 +29,7 @@ Rails.application.routes.draw do
 
     # We keep this for the actual comment creation (new/create) and deletion (destroy) logic,
     # which is handled by the CommentsController.
-    resources :comments, only: [ :create, :destroy ] do
+    resources :comments, only: [ :create, :destroy, :edit, :update ] do
       member do
         post "upvote"
         post "downvote"

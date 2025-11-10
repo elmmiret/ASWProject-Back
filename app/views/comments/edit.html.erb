@@ -1,0 +1,41 @@
+<div class="main-layout" style="justify-content: center;">
+    <div class="feed-column" 
+         style="max-width: 600px; 
+                background-color: #1f2937; /* Dark Background */
+                padding: 20px; 
+                border-radius: 8px; 
+                border: 1px solid #374151; /* Border Outline */
+                margin-bottom: 20px;">
+        
+        <h1 style="color: #ffffff; margin-top: 0; margin-bottom: 20px;">Edit Your Comment</h1>
+        
+        <%# The form targets the nested update action (PATCH/PUT) %>
+        <%= form_with model: [@comment.post, @comment], local: true, class: "post-form" do |f| %>
+            
+            <% if @comment.errors.any? %>
+                <div id="error_explanation" style="color: #f87171; margin-bottom: 15px; padding: 10px; border: 1px solid #f87171; border-radius: 4px;">
+                    <h2 style="font-size: 1em; color: inherit; margin: 0 0 5px 0;">
+                        <%= pluralize(@comment.errors.count, "error") %> prohibited this comment from being saved:
+                    </h2>
+                    <ul style="list-style: disc; margin-left: 20px;">
+                        <% @comment.errors.full_messages.each do |message| %>
+                            <li><%= message %></li>
+                        <% end %>
+                    </ul>
+                </div>
+            <% end %>
+
+            <div class="form-group">
+                <%= f.label :content, style: "color: #9ca3af;" %>
+                <%= f.text_area :content, class: "text-area-input", placeholder: "Your updated comment...", 
+                                style: "min-height: 100px; width: 100%;" %>
+            </div>
+
+            <div class="form-actions" style="margin-top: 20px;">
+                <%= f.submit "Update Comment", class: "submit-button" %>
+                <%= link_to "Cancel", post_comments_path(@comment.post), class: "nav-button", 
+                            style: "background-color: #374151; margin-left: 10px;" %>
+            </div>
+        <% end %>
+    </div>
+</div>

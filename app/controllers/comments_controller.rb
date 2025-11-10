@@ -1,10 +1,10 @@
 # app/controllers/home_controller.rb
 
 class CommentsController < ApplicationController
-  before_action :authenticate_user!, only: [ :new, :create, :destroy ]
-
-  before_action :set_post
-  before_action :set_comment, only: [ :destroy, :upvote, :downvote ]
+  before_action :authenticate_user!, only: [ :create, :destroy, :edit, :update, :upvote, :downvote ]
+  before_action :set_post, only: [ :create, :upvote, :downvote ]
+  before_action :set_comment, only: [ :destroy, :upvote, :downvote, :edit, :update ]
+  before_action :authorize_user!, only: [ :destroy, :edit, :update ]
 
   # def new
   # @post is already set. We initialize a new comment belonging to this post.
@@ -25,6 +25,19 @@ class CommentsController < ApplicationController
 
       # Explicitly render the comments list template
       render "posts/comments_index", status: :unprocessable_entity
+    end
+  end
+
+  def edit
+  end
+
+  def update
+    if @comment.update(comment_params)
+      # Redirect to the post's comment page
+      redirect_to post_comments_path(@comment.post), notice: "Comment was successfully updated."
+    else
+      # Show the edit form again with validation errors
+      render :edit, status: :unprocessable_entity
     end
   end
 
@@ -58,15 +71,25 @@ class CommentsController < ApplicationController
   end
 
   def set_comment
-    # Finds the comment using the :id parameter, scoped to the current @post
-    @comment = @post.comments.find(params[:id])
+    # Finds the comment globally using only the ID from the route
+    @comment = Comment.find(params[:id])
+
+  # We rely on @comment.post later for redirects/context
   rescue ActiveRecord::RecordNotFound
-    redirect_to post_comments_path(@post), alert: "Comment not found."
+    # If the comment isn't found, we can't redirect to its post, so redirect to root
+    redirect_to root_path, alert: "Comment not found."
   end
 
   def set_comments
     # Fetch all comments for the current post, ordered newest first
     @comments = @post.comments.all.order(created_at: :desc)
+  end
+
+  def authorize_user!
+    unless @comment.user == current_user
+      # Ensure you use @comment.post for redirection
+      redirect_to post_comments_path(@comment.post), alert: "You are not authorized to edit this comment."
+    end
   end
 
   def handle_vote(votable, new_value)

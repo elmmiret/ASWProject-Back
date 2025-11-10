@@ -76,6 +76,11 @@
                             <% end %>
                             
                             <% if current_user.present? && post.user == current_user %>
+                                <%# 🚨 CRITICAL FIX: Add the Edit Button here %>
+                                <%= link_to "Edit", edit_post_path(post), 
+                                    class: "nav-button", 
+                                    style: "font-size: 0.75em; padding: 4px 8px; background-color: #4da6ff; color: white; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; margin-right: 0px;" %>
+                                
                             <%= button_to "Delete", post_path(post), 
                                 method: :delete, 
                                 form_class: "inline-form", 

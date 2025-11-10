@@ -1,0 +1,55 @@
+<div class="main-layout" style="justify-content: center;">
+    <div class="feed-column" 
+         style="max-width: 600px; 
+                background-color: #1f2937; /* Dark Background */
+                padding: 20px; 
+                border-radius: 8px; 
+                border: 1px solid #374151; /* Border Outline */
+                margin-bottom: 20px;">
+        
+        <h1 style="color: #ffffff; margin-top: 0; margin-bottom: 20px;">Edit Post</h1>
+        
+        <%= form_with model: @post, local: true, class: "post-form" do |f| %>
+            
+            <% if @post.errors.any? %>
+                <div id="error_explanation" style="color: #f87171; margin-bottom: 15px; padding: 10px; border: 1px solid #f87171; border-radius: 4px;">
+                    <h2 style="font-size: 1em; color: inherit; margin: 0 0 5px 0;">
+                        <%= pluralize(@post.errors.count, "error") %> prohibited this post from being saved:
+                    </h2>
+                    <ul style="list-style: disc; margin-left: 20px;">
+                        <% @post.errors.full_messages.each do |message| %>
+                            <li><%= message %></li>
+                        <% end %>
+                    </ul>
+                </div>
+            <% end %>
+
+            <div class="form-group">
+                <%= f.label :title, style: "color: #9ca3af;" %>
+                <%= f.text_field :title, class: "text-input", placeholder: "A compelling title...", style: "width: 100%;" %>
+            </div>
+            
+            <div class="form-group">
+                <%= f.label :community_id, "Community", style: "color: #9ca3af;" %>
+                <%# NOTE: If you have a dedicated 'Community' model, use a select tag %>
+                <%# Assuming you are still using a simple string field for community: %>
+                <%= f.text_field :community_id, class: "text-input", placeholder: "e.g., ruby, general", style: "width: 100%;" %>
+            </div>
+
+            <div class="form-group">
+                <%= f.label :content, style: "color: #9ca3af;" %>
+                <%= f.text_area :content, class: "text-area-input", placeholder: "Post content (optional)...", style: "min-height: 150px; width: 100%;" %>
+            </div>
+
+            <div class="form-group">
+                <%= f.label :url, "Link URL (optional)", style: "color: #9ca3af;" %>
+                <%= f.text_field :url, class: "text-input", placeholder: "e.g., https://example.com/article", style: "width: 100%;" %>
+            </div>
+
+            <div class="form-actions" style="margin-top: 20px;">
+                <%= f.submit "Update Post", class: "submit-button" %>
+                <%= link_to "Cancel", post_comments_path(@post), class: "nav-button", style: "background-color: #374151; margin-left: 10px;" %>
+            </div>
+        <% end %>
+    </div>
+</div>
