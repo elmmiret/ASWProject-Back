@@ -32,11 +32,13 @@ class PostsController < ApplicationController
 
   # NEW ACTION: Handles the comments list view
   def comments_index
-    # Finds the post using the :post_id from the URL (provided by the nested route)
     @post = Post.find(params[:post_id])
 
-    # Fetch all comments for that post
-    @comments = @post.comments.all.order(created_at: :desc)
+    # Fetch only top-level comments
+    @comments = @post.comments.top_level.order(created_at: :desc)
+
+    # 🚨 CRITICAL FIX: Initialize the new comment with the parent_id if present
+    @new_comment = @post.comments.new(parent_id: params[:parent_id])
 
     # Renders the app/views/posts/comments_index.html.erb view
   rescue ActiveRecord::RecordNotFound
