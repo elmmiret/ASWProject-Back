@@ -80,8 +80,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_10_093431) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "url"
-    t.integer "user_id", null: false
     t.integer "community_id"
+    t.integer "user_id", null: false
     t.index ["community_id"], name: "index_posts_on_community_id"
     t.index ["user_id"], name: "index_posts_on_user_id"
   end
