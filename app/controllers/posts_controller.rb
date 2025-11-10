@@ -1,7 +1,8 @@
 # app/controllers/posts_controller.rb
 class PostsController < ApplicationController
-  before_action :set_post, only: [ :show, :destroy, :upvote, :downvote ]
-  before_action :authenticate_user!, except: %i[show comments_index]
+  before_action :set_post, only: [ :show, :destroy, :upvote, :downvote, :edit, :update ]
+  before_action :authenticate_user!, except: %i[ show comments_index ]
+  before_action :authorize_user!, only: [ :edit, :update, :destroy ]
 
   def new
     @post = current_user.posts.new
@@ -28,6 +29,21 @@ class PostsController < ApplicationController
     else
       render "posts/new", status: :unprocessable_entity
     end
+  end
+
+  def edit
+    # @post is already set by set_post and authorized by authorize_user!
+    # Renders app/views/posts/edit.html.erb
+  end
+
+  def update
+  if @post.update(post_params)
+    # Redirect to the post's comment page or the home page
+    redirect_to post_comments_path(@post), notice: "Post was successfully updated."
+  else
+    # Show the edit form again with validation errors
+    render :edit, status: :unprocessable_entity
+  end
   end
 
   # NEW ACTION: Handles the comments list view
@@ -62,6 +78,13 @@ class PostsController < ApplicationController
   private
   def set_post
     @post = Post.find(params[:id])
+  end
+
+  def authorize_user!
+    unless @post.user == current_user
+      # Redirect to the post page or root path with an error
+      redirect_to post_comments_path(@post), alert: "You are not authorized to edit this post."
+    end
   end
 
   # Generic voting logic for any votable item
