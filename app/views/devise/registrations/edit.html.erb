@@ -3,7 +3,7 @@
   <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
     <%= render "devise/shared/error_messages", resource: resource %>
       <div class="field">
-        <%= f.label :email %><br />
+        <%= f.label :email, style: "color: #1e1f1fff;" %><br />
         <%= f.email_field :email, autofocus: true, autocomplete: "email", disabled: true %>
       </div>
 
@@ -12,22 +12,22 @@
       <% end %>
 
       <div class="field">
-        <%= f.label :full_name %> <br />
+        <%= f.label :full_name, style: "color: #1e1f1fff;" %> <br />
         <%= f.text_field :full_name %>
       </div>
 
       <div class="field">
-        <%= f.label :username %> <br />
+        <%= f.label :username, style: "color: #1e1f1fff;" %> <br />
         <%= f.text_field :username %>
       </div>
 
       <div class="field">
-        <%= f.label :biography %> <br />
+        <%= f.label :biography, style: "color: #1e1f1fff;" %> <br />
         <%= f.text_area :bio %>
       </div>
 
       <div class="field">
-        <%= f.label :avatar %>
+        <%= f.label :avatar, style: "color: #1e1f1fff;" %>
         <%= image_tag resource.profile_avatar, size: "100x100" %> <br />
         <%= f.file_field :avatar %>
       </div>
