@@ -1,26 +1,15 @@
-<%# Local variable 'comment' is passed in when rendering %>
-
-<div class="comment-card" style="background-color: #1f2937; padding: 15px; border-radius: 6px; border: 1px solid #374151; margin-bottom: 15px; display: flex;"> 
-    
-    <%# --- VOTING BOX --- (Copy from your original comments_index.html.erb) %>
-    <div class="voting-box" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; margin-right: 15px;">
-        <% vote_value = user_vote_value(comment) %>
-        <%= button_to upvote_post_comment_path(comment.post, comment), method: :post, class: "vote-button upvote-button", remote: true, style: "background: none; border: none; padding: 0; color: #{vote_value == 1 ? '#4da6ff' : '#9ca3af'};" do %>
-            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
-        <% end %>
-        <span class="vote-score" style="color: #ffffff; font-weight: bold; margin: 5px 0;"><%= comment.score %></span>
-        <% vote_value = user_vote_value(comment) %>
-        <%= button_to downvote_post_comment_path(comment.post, comment), method: :post, class: "vote-button downvote-button", remote: true, style: "background: none; border: none; padding: 0; color: #{vote_value == -1 ? '#dc2626' : '#9ca3af'};" do %>
-            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
-        <% end %>
-    </div>
-    
-    <div class="comment-content-wrapper" style="flex-grow: 1;">
-        <div class="comment-meta" style="font-size: 0.8em; color: #9ca3af; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;">
+<div class="comment-card" style="background-color: #1f2937; padding: 15px; border-radius: 6px; border: 1px solid #374151; margin-bottom: 15px;">
+            
+            <div class="comment-meta" style="font-size: 0.8em; color: #9ca3af; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;">
+            
             <div class="comment-item">
-                <p>Comment by: <strong><%= link_to comment.user.username, user_path(comment.user_id) %></strong></p>
+                <%# Display the user's username %>
+                <p>Comment by: <strong><%= comment.user.username || 'Anonymous User' %></strong>
+                    on the post <strong><%= link_to comment.post.title, post_comments_path(comment.post) %></strong></p> 
+                <%# Display the content (Content moved out of comment-item div) %>
             </div>
             
+            <%# DELETE BUTTON (Still routes to CommentsController#destroy) %>
             <% if current_user.present? && comment.user == current_user %>
                 <div style="display: flex; gap: 10px;">
                     <%# 🚨 Ensure this link is present and uses the correct helper %>
@@ -35,30 +24,10 @@
                       style: "font-size: 0.9em; padding: 6px 10px; background-color: #dc2626; color: white; border: none; border-radius: 4px; cursor: pointer;" %>
                 </div>
             <% end %>
+            
+            </div>
+            
+            <p style="color: #d1d5db; margin: 0 0 10px 0;">
+                <%= comment.content %>
+            </p>
         </div>
-        
-        <p style="color: #d1d5db; margin: 0 0 10px 0;">
-            <%= comment.content %>
-        </p>
-
-        <% if current_user %>
-            <div style="margin-top: 5px; font-size: 0.8em;">
-                <%# 🚨 NEW: Link to the comments page, passing the parent_id as a parameter %>
-                <%= link_to "Reply", 
-                    post_comments_path(comment.post, parent_id: comment.id, anchor: 'reply_form'), 
-                    class: "reply-link-no-js",
-                    style: "color: #4da6ff; text-decoration: none;" %>
-            </div>
-        <% end %>
-        
-        <%# --- REPLIES RECURSION --- %>
-        <% if comment.replies.any? %>
-            <div class="replies" style="margin-top: 15px; padding-left: 15px; border-left: 2px solid #374151;">
-                <% comment.replies.order(created_at: :asc).each do |reply| %>
-                    <%= render partial: 'comments/comment', locals: { comment: reply } %>
-                <% end %>
-            </div>
-        <% end %>
-    
-    </div>
-</div>

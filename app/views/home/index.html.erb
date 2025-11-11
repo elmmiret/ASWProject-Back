@@ -8,91 +8,60 @@
 <main class="main-layout">
     
     <div class="feed-column">
-        <h2 style="color: #d1d5db; font-size: 20px; margin-bottom: 20px;">Publicaciones / Comentarios</h2>
-        
-        <% if @posts.nil? || @posts.empty? %>
-            <div class="post-card" style="text-align: center; padding: 40px; display: block;">
-                <p style="font-weight: bold; font-size: 16px;">No Posts Available Yet</p>
-                <p style="font-size: 14px;">Use the "Create Post" button to start.</p>
-            </div>
-        <% else %>
-            <% @posts.each do |post| %>
-                <div class="post-card">
-                    
-                    <%# LEFT SECTION: Voting Box %>
-                    <div class="voting-box">
-    
-                        <%# UPVOTE BUTTON: Uses POST request to upvote_post_path %>
-                        <% vote_value = user_vote_value(post) %>
-                        <%= button_to upvote_post_path(post), method: :post, class: "vote-button upvote-button", remote: true, style: "background: none; border: none; padding: 0; color: #{vote_value == 1 ? '#4da6ff' : '#9ca3af'};" do %>
-                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
-                        <% end %>
-                        <span class="vote-score"><%= post.score %></span>
-                        <%# DOWNVOTE BUTTON: Uses POST request to downvote_post_path %>
-                        <% vote_value = user_vote_value(post) %>
-                        <%= button_to downvote_post_path(post), method: :post, class: "vote-button downvote-button", remote: true, style: "background: none; border: none; padding: 0; color: #{vote_value == -1 ? '#dc2626' : '#9ca3af'};" do %>
-                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
-                        <% end %>
-                    </div>
-
-                    <%# MIDDLE SECTION: Image/Link %>
-                    <a href="<%= post.url.present? ? post.url : '#' %>" class="post-image-link" target="<%= post.url.present? ? '_blank' : '_self' %>">
-                        <svg class="placeholder-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-12 0h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                    </a>
-
-                    <%# RIGHT SECTION: Content and Actions %>
-                    <div class="post-content-section">
-                        <h3 class="post-title"><%= post.title %></h3>
-                        
-                        <p class="post-meta">
-                            Posted by
-                            <%= link_to post.user.username, 
-                                    user_path(post.user_id), 
-                                    class: "post-author-link" %>
-                        
-                        in 
-                           <%= link_to "#{post.community.name}", 
-                                    community_path(post.community), 
-                                    class: "post-community-link" %>
-                        </p>
-                        
-                        <% if post.content.present? %>
-                            <p style="font-size: 14px;"><%= post.content.truncate(120) %></p>
-                        <% end %>
-
-                        <%# Post Actions (Includes functional comment link and delete button) %>
-                        <div class="post-actions">
-                            <%# FIXED LINK: Uses the post_comments_path helper %>
-                            <a href="<%= post_comments_path(post) %>" class="action-button">
-                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 5px;" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
-                                <%= post.comments_count %> Comments
-                            </a>
-                            
-                            <% if post.url.present? %>
-                                <a href="<%= post.url %>" class="action-button">
-                                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 5px;" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.815l-1.554 1.553m0 0L5.63 18.064m1.102-1.101a4 4 0 005.656 0l4-4a4 4 0 10-5.656-5.656l-1.102 1.101z"></path></svg>
-                                    View Link
-                                </a>
-                            <% end %>
-                            
-                            <% if current_user.present? && post.user == current_user %>
-                                <%# 🚨 CRITICAL FIX: Add the Edit Button here %>
-                                <%= link_to "Edit", edit_post_path(post), 
-                                    class: "nav-button", 
-                                    style: "font-size: 0.75em; padding: 4px 8px; background-color: #4da6ff; color: white; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; margin-right: 0px;" %>
-                                
-                            <%= button_to "Delete", post_path(post), 
-                                method: :delete, 
-                                form_class: "inline-form", 
-                                data: { confirm: "Are you sure you want to delete this post?" },
-                                class: "nav-button", 
-                                style: "font-size: 0.75em; padding: 4px 8px; background-color: #dc2626; color: white; border: none; border-radius: 4px; cursor: pointer;" %>
-                            <% end %>
-                        </div>
-                    </div>
+        <div class="feed-header-search">
+            <h2 style="color: #d1d5db; font-size: 20px; margin: 0;">
+                <%# Si hay una búsqueda, muestra "Resultados". Si no, el título normal. %>
+                <% if @query.present? %>
+                    Resultados para "<%= @query %>"
+                <% else %>
+                    Publicaciones / Comentarios
+                <% end %>
+            </h2>
+            
+            <%= form_with(url: root_path, method: :get, class: "search-form") do |form| %>
+                <div class="search-input-wrapper">
+                    <%= form.text_field :query, 
+                                        placeholder: "Buscar publicacion i/o comentario . . .", 
+                                        class: "search-input",
+                                        value: @query %>
                 </div>
             <% end %>
-        <% end %>
+        </div>
 
+        <% if @query.present? %>
+        
+            <h3 class="search-results-header">Publicaciones</h3>
+            <% if @posts.empty? %>
+                <div class="post-card" style="text-align: center; padding: 40px;">
+                    <p>No se encontraron publicaciones.</p>
+                </div>
+            <% else %>
+                <% @posts.each do |post| %>
+                    <%= render 'posts/post', post: post %>
+                <% end %>
+            <% end %>
+
+            <h3 class="search-results-header" style="margin-top: 30px;">Comentarios</h3>
+            <% if @comments.empty? %>
+                <div class="post-card" style="text-align: center; padding: 40px;">
+                    <p>No se encontraron comentarios.</p>
+                </div>
+            <% else %>
+                <% @comments.each do |comment| %>
+                    <%= render 'comments/comment', comment: comment %>
+                <% end %>
+            <% end %>
+
+        <% else %>
+            <% if @posts.empty? %>
+                <div class="post-card" style="text-align: center; padding: 40px;">
+                    <p>No hay publicaciones. ¡Crea la primera!</p>
+                </div>
+            <% else %>
+                <% @posts.each do |post| %>
+                    <%= render 'posts/post', post: post %>
+                <% end %>
+            <% end %>
+        <% end %>
     </div>
 </main>
