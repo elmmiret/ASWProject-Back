@@ -39,6 +39,18 @@
                 <%= f.text_field :url, class: "text-input", placeholder: "e.g., https://example.com/article", style: "background-color: #c9d1e7ff; width: 100%;" %>
             </div>
 
+            <div class="form-group">
+                <%= f.label :image, "Image:", style: "color: #9ca3af;" %>
+                <% if @post.image.attached? %>
+                    <div class="post-image-container">
+                        <%= image_tag @post.image_as_thumnail, class: "post-image" %>
+                    </div>
+                <% end %>
+                <%= f.file_field :image, 
+                    class: "form-input form-file-input",
+                    accept: "image/png, image/jpeg, image/gif" %>
+            </div>
+
             <div class="form-actions" style="margin-top: 20px;">
                 <%= f.submit "Update Post", class: "submit-button", style: "background-color: #ffffffff; margin-left: 10px;" %>
                 <%= link_to "Cancel", post_comments_path(@post), class: "nav-button", style: "background-color: #d61919ff; margin-left: 10px;" %>

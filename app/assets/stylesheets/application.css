@@ -469,6 +469,13 @@ input[type="email"][disabled] {
     color: #28292b;
 }
 
+.post-image-container {
+    /* This property centers the image horizontally */
+    text-align: center;
+    margin-bottom: 15px;
+    /* Spacing below the image */
+}
+
 .post-actions {
     display: flex;
     align-items: center;
