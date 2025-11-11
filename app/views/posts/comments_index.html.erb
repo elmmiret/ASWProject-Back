@@ -8,6 +8,7 @@
     <%# --- ORIGINAL POST MOVED TO THE TOP --- %>
     <div class="original-post-card" style="background-color: #1f2937; padding: 20px; border-radius: 8px; border: 1px solid #374151; margin-bottom: 20px;">
       <h3 style="color: #ffffff; margin-top: 0;">Original Post</h3>
+    
       
       <%# This div handles TITLE (left) vs. ACTION BUTTONS (right) %>
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
@@ -28,6 +29,12 @@
                       style: "font-size: 0.75em; padding: 6px 12px; background-color: #dc2626; color: white; border: none; border-radius: 4px; cursor: pointer;" %>
               </div>
           <% end %>
+      </div>
+
+      <div class="post-image-container">
+        <% if @post.image.attached? %>
+          <%= image_tag @post.image, class: "post-image" %>
+        <% end %>
       </div>
       
       <p style="font-size: 0.9em; color: #d1d5db;"><%= @post.content %></p>
