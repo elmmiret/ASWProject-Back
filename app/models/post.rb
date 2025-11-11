@@ -8,4 +8,18 @@ class Post < ApplicationRecord
   def image_as_thumnail
     image.variant(resize_to_limit: [ 120, 120 ]).processed
   end
+
+  MAX_WIDTH = 800
+
+  def display_image
+    # Check if the image is attached.
+    return unless image.attached?
+
+    # Active Storage Variant definition:
+    # 1. Resize the image.
+    # 2. Add 'resize_to_limit' which performs the check:
+    #    - If the original width is > 800, it resizes it down.
+    #    - If the original width is <= 800, it does nothing.
+    image.variant(resize_to_limit: [ MAX_WIDTH, nil ]).processed
+  end
 end
