@@ -5,12 +5,23 @@ class CommunitiesController < ApplicationController
   def index
     @filtro_activo = "todas"
 
+    query_logic = ->(relation) {
+      relation.left_joins(:posts)
+              .left_joins(:subscriptions)
+              .select("communities.*,
+                       COUNT(DISTINCT posts.id) AS posts_size,
+                       SUM(COALESCE(posts.comments_count, 0)) AS total_comments_count,
+                       COUNT(DISTINCT subscriptions.id) AS members_size")
+              .group("communities.id")
+              .order(name: :asc)
+    }
+
     # ver si el usuario quiere el filtro 'suscritas' y si ha iniciado sesion
     if params[:filtro] == "suscritas" && current_user
-      @communities = current_user.subscribed_communities.includes(:posts, :members).order(name: :asc)
+      @communities = query_logic.call(current_user.subscribed_communities)
       @filtro_activo = "suscritas"
     else
-      @communities = Community.includes(:posts, :members).order(name: :asc)
+      @communities = query_logic.call(Community)
     end
   end
 
