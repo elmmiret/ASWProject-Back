@@ -36,7 +36,7 @@
       <% @sort_options.each do |key, text| %>
         <li>
           <%= link_to text, 
-                      url_for(params.permit!.merge(sort: key)), 
+                      url_for(request.query_parameters.merge(request.path_parameters).merge(sort: key)), 
                       class: "dropdown-item #{@sort_order == key ? 'active-sort' : ''}" %>
         </li>
       <% end %>

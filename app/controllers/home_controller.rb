@@ -8,10 +8,10 @@ class HomeController < ApplicationController
   def index
     if params[:query].present?
       @query = params[:query]
-      
+
       search_scope = Post.includes(:user, :community).where("title LIKE ? OR content LIKE ?", "%#{@query}%", "%#{@query}%")
       @posts = apply_post_sorting(search_scope)
-      
+
       @comments = Comment.includes(:user, :post, :replies).where(parent_id: nil).where("content LIKE ?", "%#{@query}%").order(created_at: :desc)
     else
       @comments = []

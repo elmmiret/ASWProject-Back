@@ -32,7 +32,7 @@ class CommunitiesController < ApplicationController
 
   rescue ActiveRecord::RecordNotFound
     redirect_to root_path, alert: "Comunidad no encontrada."
-  end
+end
 
   # GET /communities/new
   def new
@@ -56,4 +56,3 @@ class CommunitiesController < ApplicationController
   def community_params
     params.require(:community).permit(:name, :title, :avatar, :banner)
   end
-
