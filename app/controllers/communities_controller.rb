@@ -27,9 +27,8 @@ class CommunitiesController < ApplicationController
 
   # GET /communities/ruby
   def show
-    @community = Community.find_by_name!(params[:name])
-
-    @posts = @community.posts.order(created_at: :desc)
+    @posts = apply_post_sorting(@community.posts.includes(:user), default_sort: "new")
+  end
 
   rescue ActiveRecord::RecordNotFound
     redirect_to root_path, alert: "Comunidad no encontrada."
@@ -57,4 +56,4 @@ class CommunitiesController < ApplicationController
   def community_params
     params.require(:community).permit(:name, :title, :avatar, :banner)
   end
-end
+

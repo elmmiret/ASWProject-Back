@@ -42,7 +42,7 @@
         <h2 style="color: #d1d5db; font-size: 20px; margin-bottom: 20px;">
             Posts en <%= @community.name %>
         </h2>
-        
+        <%= render 'shared/sorter' %>
         <% if @posts.empty? %>
             <div class="post-card" style="text-align: center; padding: 40px; display: block;">
                 <p>No hay posts en esta comunidad todavía.</p>
