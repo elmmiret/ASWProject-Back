@@ -1,0 +1,8 @@
+<%# --- REPLIES RECURSION --- %>
+<% if comment.replies.any? %>
+    <div class="replies" style="margin-top: 15px; padding-left: 15px; border-left: 2px solid #374151;">
+        <% comment.replies.order(created_at: :asc).each do |reply| %>
+            <%= render partial: 'comments/comment', locals: { comment: reply } %>
+        <% end %>
+    </div>
+<% end %>
