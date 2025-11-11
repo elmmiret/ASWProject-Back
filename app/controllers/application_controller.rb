@@ -7,10 +7,10 @@ class ApplicationController < ActionController::Base
     def apply_post_sorting(scope, default_sort: "new")
       # Define las etiquetas para el desplegable
       @sort_options = {
-        "new" => "De más nuevo a más antiguo",
-        "old" => "De más antiguo a más nuevo",
-        "top" => "De más votado a menos",
-        "comments" => "De más comentado a menos"
+        "new" => "Más nuevos primero",
+        "old" => "Más antiguos primero",
+        "top" => "Más votados",
+        "comments" => "Más comentados"
       }
 
       # Coge el parámetro 'sort' de la URL, o usa el valor por defecto
@@ -35,9 +35,9 @@ class ApplicationController < ActionController::Base
 
     def apply_comment_sorting(scope, default_sort: "top")
       @sort_options = {
-        "top" => "De más votado a menos",
-        "new" => "De más nuevo a más antiguo",
-        "old" => "De más antiguo a más nuevo"
+        "top" => "Más votados",
+        "new" => "Más nuevos primero",
+        "old" => "Más antiguos primero"
       }
 
       @sort_order = params.fetch(:sort, default_sort)

@@ -3,21 +3,44 @@
     background-color: #00bc8c;
     color: white;
   }
+
+  .sorter-container {
+    width: 200px;
+    background-color: #1f2937; 
+    border: 1px solid #374151;  
+    border-radius: 8px;        
+    padding: 10px 10px;        
+    margin-bottom: 15px;        
+  }
+
+  .sorter-container .dropdown-menu {
+    width: 190px;  
+    left: 0;      
+    right: auto;  
+  }
+
+  .sorter-container .dropdown-item {
+    font-size: 14px;
+  }
 </style>
 
-<div class="user-menu-container" style="margin-bottom: 15px;">
-  
-  <button class="btn-dropdown-toggle" type="button">
-    Ordenar por: <%= @sort_options[@sort_order] %>
-  </button>
-  
-  <ul class="dropdown-menu">
-    <% @sort_options.each do |key, text| %>
-      <li>
-        <%= link_to text, 
-                    url_for(params.permit!.merge(sort: key)), 
-                    class: "dropdown-item #{@sort_order == key ? 'active-sort' : ''}" %>
-      </li>
-    <% end %>
-  </ul>
+<div class="sorter-container">
+
+  <div class="user-menu-container" style="margin-bottom: 0;">
+    
+    <button class="btn-dropdown-toggle" type="button">
+      Ordenar: <%= @sort_options[@sort_order] %>
+    </button>
+    
+    <ul class="dropdown-menu">
+      <% @sort_options.each do |key, text| %>
+        <li>
+          <%= link_to text, 
+                      url_for(params.permit!.merge(sort: key)), 
+                      class: "dropdown-item #{@sort_order == key ? 'active-sort' : ''}" %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+
 </div>
