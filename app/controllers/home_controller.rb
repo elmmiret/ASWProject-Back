@@ -6,20 +6,21 @@ class HomeController < ApplicationController
 
   # Renders the main feed: app/views/home/index.html.erb
   def index
-    # @posts is now set by set_posts, which fetches from the database.
-    @posts = Post.all.order(score: :desc)
+    if params[:query].present?
+      @query = params[:query]
+
+      @posts = Post.includes(:user, :community).where("title LIKE ? OR content LIKE ?", "%#{@query}%", "%#{@query}%").order(created_at: :desc)
+      @comments = Comment.includes(:user, :post, :replies).where(parent_id: nil).where("content LIKE ?", "%#{@query}%").order(created_at: :desc)
+    else
+      @comments = []
+    end
   end
 
   private
 
   def set_posts
-    # Assuming 'created_at' and 'score' columns exist in the database now.
-    @posts = Post.all.order(created_at: :desc)
-
-    # Safety Check: If the table is empty, initialize to an empty array.
-    # We only do this if the Post model loaded successfully.
-    if @posts.nil?
-        @posts = []
+    unless params[:query].present?
+      @posts = Post.includes(:user, :community).all.order(created_at: :desc)
     end
   end
 

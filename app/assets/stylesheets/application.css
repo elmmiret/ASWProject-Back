@@ -1034,3 +1034,54 @@ input[type="submit"].nav-button.primary-button {
   input[type="submit"].nav-button.primary-button:hover {
     background-color: #4338ca;
   }
+
+  /* --- Estilos para la Cabecera de Búsqueda --- */
+.feed-header-search {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #374151;
+    padding-bottom: 15px;
+}
+
+.search-form {
+    width: 40%;
+    max-width: 400px;
+}
+
+.search-input-wrapper {
+    position: relative;
+}
+
+.search-input {
+    width: 100%;
+    background-color: #1f2937; /* Fondo de caja */
+    border: 1px solid #374151; /* Borde */
+    color: #d1d5db; /* Texto */
+    border-radius: 6px;
+    padding: 8px 10px 8px 40px; /* Padding izquierdo para el icono */
+    font-size: 14px;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #4f46e5; /* Borde morado/azul al hacer foco */
+    box-shadow: 0 0 0 1px #4f46e5;
+}
+
+/* --- Estilos para los Resultados de Búsqueda --- */
+.search-results-header {
+    color: #9CA3AF;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #374151;
+    padding-bottom: 5px;
+}
+
+.comment-result-card .post-content-section {
+    padding: 15px; /* Los comentarios no tienen votos, así que usa todo el espacio */   
+}
