@@ -28,13 +28,6 @@
                 <%= f.label :title, style: "color: #9ca3af;" %>
                 <%= f.text_field :title, class: "text-input", placeholder: "A compelling title...", style: "width: 100%;" %>
             </div>
-            
-            <div class="form-group">
-                <%= f.label :community_id, "Community", style: "color: #9ca3af;" %>
-                <%# NOTE: If you have a dedicated 'Community' model, use a select tag %>
-                <%# Assuming you are still using a simple string field for community: %>
-                <%= f.text_field :community_id, class: "text-input", placeholder: "e.g., ruby, general", style: "width: 100%;" %>
-            </div>
 
             <div class="form-group">
                 <%= f.label :content, style: "color: #9ca3af;" %>
