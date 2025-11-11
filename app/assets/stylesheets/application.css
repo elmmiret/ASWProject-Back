@@ -4,7 +4,7 @@
 
 /* Base Styles: Black Background, White Text */
 body {
-    background-color: #111827; /* Very dark gray/black */
+    background-color: #d8d8d8; /* Very dark gray/black */
     color: #ffffff; /* White text for contrast */
     font-family: Arial, sans-serif;
     margin: 0;
@@ -13,13 +13,13 @@ body {
 }
 
 .post-community-link {
-    color: #9CA3AF;  /* Un gris claro, como el resto del post-meta */
+    color: #576e9b;  /* Un gris claro, como el resto del post-meta */
     font-weight: 500;
     text-decoration: none; /* Quita el subrayado */
   }
   
   .post-community-link:hover {
-    color: #d1d5db; /* Un poco más claro al pasar el ratón */
+    color: #3d3f42; /* Un poco más claro al pasar el ratón */
     text-decoration: underline; /* Subraya al pasar el ratón */
   }
 
@@ -32,19 +32,19 @@ a {
     max-width: 600px;
     margin: 20px auto;
     padding: 30px;
-    border: 1px solid #444;
+    border: 1px solid #cecece;
     border-radius: 8px;
-    background-color: #303030;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    background-color: #d6d6d6;
+    box-shadow: 0 4px 6px rgba(255, 255, 255, 0.05);
 }
 
 /* Style the main heading */
 .edit-form h2 {
     text-align: center;
-    color: #eee;
+    color: #000000;
     margin-bottom: 25px;
     font-size: 1.8em;
-    border-bottom: 2px solid #eee;
+    border-bottom: 2px solid #000000;
     padding-bottom: 10px;
 }
 
@@ -59,7 +59,7 @@ a {
     /* Make label take its own line */
     margin-bottom: 5px;
     font-weight: bold;
-    color: #555;
+    color: #b1b1b1;
 }
 
 /* Style all text inputs, textareas, and file inputs */
@@ -69,27 +69,27 @@ input[type="file"],
 textarea {
     width: 100%;
     padding: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid #c5c5c5;
     border-radius: 4px;
     box-sizing: border-box;
     margin-top: 3px;
     font-size: 1em;
-    background-color: #adb5bd;
+    background-color: #c9c9c9;
 }
 
 /* Highlight input when focused */
 input[type="email"]:focus,
 input[type="text"]:focus,
 textarea:focus {
-    border-color: #66d7ba;
+    border-color: #17302a;
     outline: none;
     box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
 }
 
 /* Style the disabled email field */
 input[type="email"][disabled] {
-    background-color: #00261c;
-    color: #eee;
+    background-color: #01ce97;
+    color: #222222;
     cursor: not-allowed;
 }
 
@@ -104,7 +104,7 @@ input[type="email"][disabled] {
 .edit-form img {
     display: block;
     margin: 10px 0;
-    border: 1px solid #ddd;
+    border: 1px solid #252525;
     border-radius: 4px;
     object-fit: cover;
     /* Ensures images maintain aspect ratio */
@@ -113,7 +113,7 @@ input[type="email"][disabled] {
 /* --- Action Buttons --- */
 .actions {
     padding-top: 15px;
-    border-top: 1px solid #eee;
+    border-top: 1px solid #272727;
 
     display: flex;
     justify-content: space-between;
@@ -122,9 +122,9 @@ input[type="email"][disabled] {
 
 /* Style the Update button (submit) */
 .actions input[type="submit"] {
-    background-color: #4CAF50;
+    background-color: #04940b;
     /* Green */
-    color: white;
+    color: rgb(0, 0, 0);
     padding: 10px 20px;
     border: none;
     border-radius: 4px;
@@ -134,7 +134,7 @@ input[type="email"][disabled] {
 }
 
 .back-link {
-    color: #007bff;
+    color: #001831;
     text-decoration: none;
     padding: 10px 0;
     font-size: 1.1em;
@@ -142,25 +142,26 @@ input[type="email"][disabled] {
 }
 
 .back-link:hover {
-    color: #0056b3;
+    color: #002a57;
     text-decoration: underline;
 }
 
 .actions input[type="submit"]:hover {
-    background-color: #45a049;
+    background-color: #1f4921;
 }
 
 /* Style the container for the cancel button */
 .delete-account {
     text-align: center;
     margin-bottom: 20px;
+    color: rgb(32, 32, 32);
 }
 
 /* Style the Cancel button (button_to) */
 .delete-account button[type="submit"] {
-    background-color: #ff4d4f;
+    background-color: #ff5454;
     /* Red */
-    color: white;
+    color: rgb(255, 255, 255);
     padding: 8px 15px;
     border: none;
     border-radius: 4px;
@@ -171,15 +172,15 @@ input[type="email"][disabled] {
 }
 
 .delete-account button[type="submit"]:hover {
-    background-color: #e60000;
+    background-color: #ce0000;
 }
 
 /* --- Devise Error Messages (Optional, but helpful) --- */
 #error_explanation {
-    background-color: #f2dede;
-    color: #a94442;
+    background-color: #272424;
+    color: #471c1c;
     padding: 15px;
-    border: 1px solid #ebccd1;
+    border: 1px solid #292424;
     border-radius: 4px;
     margin-bottom: 20px;
 }
@@ -195,8 +196,8 @@ input[type="email"][disabled] {
 /* -------------------- GENERAL LAYOUT & HEADER -------------------- */
 
 .app-header {
-    background-color: #1f2937; /* Slightly lighter gray than body for header */
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    background-color: #799cce; /* Slightly lighter gray than body for header */
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.4);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -221,7 +222,7 @@ input[type="email"][disabled] {
 .app-logo {
     font-size: 1.4em; /* Slightly smaller */
     font-weight: bold;
-    color: #ffffff;
+    color: #000000;
     padding-right: 20px; /* Reduced spacing */
     text-decoration: none;
 }
@@ -241,21 +242,21 @@ input[type="email"][disabled] {
 }
 
 .nav-button {
-    color: #d1d5db;
+    color: #2a2b2c;
     background-color: transparent;
 }
 
 .nav-button:hover {
-    background-color: #374151;
+    background-color: #272d36;
 }
 
 .create-post-button {
     background-color: #3b82f6; /* Blue primary action */
-    color: #ffffff;
+    color: #000000;
 }
 
 .create-post-button:hover {
-    background-color: #2563eb;
+    background-color: #192c55;
 }
 
 .auth-group {
@@ -264,17 +265,17 @@ input[type="email"][disabled] {
 }
 
 .auth-button.sign-in {
-    background-color: #1f2937;
-    border-color: #4b5563;
+    background-color: #88b0e9;
+    border-color: #9eb1cc;
 }
 
 .auth-button.log-in {
-    background-color: #3b82f6;
-    border-color: #3b82f6;
-    color: #ffffff;
+    background-color: #0a172c;
+    border-color: #0a172c;
+    color: #000000;
 }
 .auth-button.log-in:hover {
-    background-color: #2563eb;
+    background-color: #081736;
 }
 
 .user-menu-container {
@@ -284,7 +285,7 @@ input[type="email"][disabled] {
 
 .btn-dropdown-toggle {
     background-color: transparent;
-    color: #ffffff;
+    color: #000000;
     border: 0;
 }
 
@@ -298,14 +299,14 @@ input[type="email"][disabled] {
     list-style: none;
     text-align: left;
     margin-top: 0;
-    background-color: #374151;
-    border: 1px solid #444;
+    background-color: #9cb7e2;
+    border: 1px solid #d4d4d4;
     border-radius: 0.375rem;
     padding: 0.25rem 0;
 }
 
 .dropdown-item {
-    color: #ffffff;
+    color: #000000;
     display: block;
     width: 100%;
     clear: both;
@@ -320,15 +321,15 @@ input[type="email"][disabled] {
 }
 
 .dropdown-item:hover {
-    background-color: #00bc8c;
+    background-color: #004433;
 }
 
 .dropdown-item:active {
-    background-color: #00bc8c;
+    background-color: #017054;
 }
 
 .dropdown-divider {
-    background-color: #444;
+    background-color: #bbbbbb;
     margin: 0.5em 0;
 }
 
@@ -362,12 +363,12 @@ input[type="email"][disabled] {
 
 /* -------------------- POST CARD STYLES (Detailed) -------------------- */
 .post-card {
-    background-color: #1f2937;
+    background-color: #e1f1ff;
     padding: 0;
     border-radius: 8px;
-    border: 1px solid #374151;
+    border: 1px solid #7698db;
     margin-bottom: 10px; /* Reduced margin between cards */
-    color: #d1d5db;
+    color: #000000;
     display: flex;
     align-items: center; /* Align items center for tighter row */
 }
@@ -379,8 +380,8 @@ input[type="email"][disabled] {
     align-items: center;
     justify-content: center; /* Center votes vertically */
     padding: 8px 6px; /* Reduced padding */
-    background-color: #374151;
-    border-radius: 8px 0 0 8px;
+    background-color: #b4b4b4;
+    border-radius: 20px 0 0 20px;
     height: 100%; /* Take full height of post-card */
     min-width: 40px; /* Narrower width */
     flex-shrink: 0;
@@ -389,7 +390,7 @@ input[type="email"][disabled] {
 .vote-button {
     background: none;
     border: none;
-    color: #9ca3af; /* More subdued than d1d5db */
+    color: #0b1c3b; /* More subdued than d1d5db */
     cursor: pointer;
     padding: 2px;
     transition: color 0.2s;
@@ -397,14 +398,14 @@ input[type="email"][disabled] {
 }
 
 .vote-button:hover {
-    color: #3b82f6;
+    color: #0f54c4;
 }
 
 .vote-score {
     font-weight: bold;
     font-size: 0.9em; /* Smaller score font */
     margin: 2px 0; /* Reduced margin */
-    color: #ffffff;
+    color: #000000;
 }
 
 /* 2. Post Image/Thumbnail (Now resembling a comment icon more closely) */
@@ -414,19 +415,19 @@ input[type="email"][disabled] {
     flex-shrink: 0;
     margin: 0 10px; /* Centered between voting and content */
     border-radius: 4px;
-    background-color: #374151; /* Darker placeholder */
+    background-color: #7c9bd1; /* Darker placeholder */
     display: flex;
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    color: #ffffff;
+    color: #252525;
     align-self: center; /* Align to center of the card */
 }
 
 .post-image-link .placeholder-icon {
     width: 20px; /* Smaller icon */
     height: 20px;
-    color: #9ca3af; /* More subdued */
+    color: #3d4046; /* More subdued */
 }
 
 /* 3. Post Content Group (Title, Details, Actions) */
@@ -442,7 +443,7 @@ input[type="email"][disabled] {
 .post-title {
     font-weight: bold;
     font-size: 1.4em; /* Smaller title font */
-    color: #ffffff;
+    color: #000000;
     margin-bottom: 2px; /* Very tight spacing */
     white-space: nowrap;
     overflow: hidden;
@@ -451,21 +452,21 @@ input[type="email"][disabled] {
 
 .post-meta {
     font-size: 0.75em; /* Smaller meta font */
-    color: #9ca3af;
+    color: #27292c;
     margin-bottom: 0px; /* Tight spacing below meta */
     display: flex;
     align-items: center;
     gap: 5px; /* Gap between meta elements like author, community, time */
 }
 .post-meta .community-link {
-    color: #4da6ff; /* Specific link color for community */
+    color: #01458a; /* Specific link color for community */
 }
 .post-meta .meta-tag {
-    background-color: #374151;
+    background-color: #1a2331;
     padding: 2px 6px;
     border-radius: 4px;
     font-size: 0.7em;
-    color: #d1d5db;
+    color: #28292b;
 }
 
 .post-image-container {
@@ -481,13 +482,13 @@ input[type="email"][disabled] {
     gap: 10px; /* Tighter gap between action buttons */
     margin-top: 5px; /* Reduced margin from content */
     padding-top: 5px; /* Reduced padding */
-    border-top: 1px solid #374151; /* Lighter border */
+    border-top: 1px solid #8da6ce; /* Lighter border */
 }
 
 .action-button {
     display: flex;
     align-items: center;
-    color: #9ca3af; /* Subdued color */
+    color: #313336; /* Subdued color */
     font-size: 0.8em; /* Smaller font */
     text-decoration: none;
     transition: color 0.2s;
@@ -499,7 +500,7 @@ input[type="email"][disabled] {
 }
 
 .action-button:hover {
-    color: #3b82f6;
+    color: #102546;
 }
 
 /* -------------------- FORM STYLES (Inherited) -------------------- */
@@ -513,11 +514,11 @@ input[type="email"][disabled] {
 }
 
 .post-form-container {
-    background-color: #1f2937; /* Consistent dark gray */
+    background-color: #7ea2d4; /* Consistent dark gray */
     padding: 25px; /* Slightly reduced padding */
     border-radius: 8px; /* Slightly less rounded */
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4); /* Lighter shadow */
-    border: 1px solid #374151; /* Consistent border */
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 1); /* Lighter shadow */
+    border: 1px solid #849bc0; /* Consistent border */
     max-width: 750px;
     margin-left: auto;
     margin-right: auto;
@@ -525,11 +526,11 @@ input[type="email"][disabled] {
 
 .form-title {
     font-size: 1.6em; /* Slightly smaller title */
-    color: #ffffff;
+    color: #1a1a1a;
     margin-top: 0;
     margin-bottom: 20px;
     padding-bottom: 10px;
-    border-bottom: 1px solid #374151; /* Consistent border */
+    border-bottom: 1px solid #7f94b6; /* Consistent border */
 }
 
 .form-field {
@@ -540,14 +541,14 @@ input[type="email"][disabled] {
     gap: 15px; /* Space between label and input */
     font-weight: bold;
     font-size: 13px;
-    color: rgb(179, 172, 172);
+    color: rgb(65, 62, 62);
 }
 
 .form-label {
     display: block;
     margin-bottom: 4px; /* Reduced margin */
     font-weight: bold;
-    color: #d1d5db;
+    color: #2d2e30;
     font-size: 0.9em; /* Smaller label font */
     /* *** START: CHANGES FOR SIDE-BY-SIDE LAYOUT *** */
     flex-basis: 120px; /* Give the label a fixed width */
@@ -564,19 +565,19 @@ input[type="email"][disabled] {
     /* *** START: CHANGES FOR SIDE-BY-SIDE LAYOUT *** */
     flex-grow: 1; /* Allow input to take up the rest of the space */
     /* *** END: CHANGES FOR SIDE-BY-SIDE LAYOUT *** */
-    border: 1px solid #374151; /* Consistent border */
-    background-color: #111827; /* Darker background for inputs */
-    color: #ffffff;
+    border: 1px solid #7c91b4; /* Consistent border */
+    background-color: #6690e9; /* Darker background for inputs */
+    color: #000000;
     border-radius: 4px; /* Slightly less rounded */
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2); /* Lighter inset shadow */
+    box-shadow: inset 0 1px 2px rgba(235, 234, 234, 0.2); /* Lighter inset shadow */
 }
 
 .form-input:focus,
 .form-select:focus,
 .form-textarea:focus {
-    border-color: #3b82f6;
+    border-color: #00122e;
     outline: 0;
-    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4); /* Smaller focus ring */
+    box-shadow: 0 0 0 2px rgba(0, 28, 71, 0.4); /* Smaller focus ring */
 }
 
 .form-textarea {
@@ -609,14 +610,14 @@ input[type="email"][disabled] {
     padding: 10px 20px; /* Reduced padding */
     border-radius: 4px;
     font-size: 1em; /* Smaller font */
-    background-color: #3b82f6;
-    color: #ffffff;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3); /* Lighter shadow */
+    background-color: #001331;
+    color: #000000;
+    box-shadow: 0 2px 5px rgba(255, 255, 255, 0.3); /* Lighter shadow */
 }
 
 .form-submit-button:hover {
-    background-color: #2563eb;
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+    background-color: #031742;
+    box-shadow: 0 3px 6px rgba(255, 255, 255, 0.4);
 }
 
 /* New Comment line form */
@@ -628,8 +629,8 @@ input[type="email"][disabled] {
     left: 0;
     width: 100%;
     /* Styling for visibility */
-    background-color: #1f2937; 
-    border-top: 1px solid #374151;
+    background-color: #7499ce; 
+    border-top: 1px solid #869dc4;
     padding: 10px 0;
     z-index: 1000; /* Ensure it stays above other content */
 }
@@ -706,15 +707,15 @@ body {
     max-width: 400px;
     margin: 50px auto;
     border-radius: 8px;
-    border: 1px solid #ddd;
-    background-color: #374151;
-    color: #e9f1fa;
+    border: 1px solid #1d1d1d;
+    background-color: #92a9cf;
+    color: #36393b;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     text-align: center;
 }
 
 .login-container h2 {
-    color: #eee;
+    color: #1b1b1b;
     margin-bottom: 25px;
 }
 
@@ -779,8 +780,8 @@ body {
     width: 120px;
     height: 120px;
     border-radius: 50%;
-    border: 6px solid #111827; /* Borde oscuro para el avatar */
-    background-color: #4b5563;
+    border: 6px solid #4d7ce0; /* Borde oscuro para el avatar */
+    background-color: #7c8ba0;
     overflow: hidden;
     display: flex;
     justify-content: center;
@@ -795,23 +796,23 @@ body {
 
 .community-avatar-placeholder {
     font-size: 3em;
-    color: white;
+    color: rgb(0, 0, 0);
     font-weight: bold;
 }
 
 /* El resto de estilos (texto y botón) no cambian */
 .community-title-overlay {
     font-size: 2.5em;
-    color: white;
+    color: rgb(0, 0, 0);
     margin: 0 0 5px 0;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
 }
 
 .community-name-overlay {
     font-size: 1.2em;
-    color: #d1d5db;
+    color: #000000;
     margin: 0 0 20px 0;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
 }
 
 .community-actions-overlay .nav-button.primary-button {
@@ -821,8 +822,8 @@ body {
     font-size: 1em;
     font-weight: bold;
     border-radius: 6px;
-    background-color: #4f46e5;
-    color: white;
+    background-color: #716dbe;
+    color: rgb(0, 0, 0);
     border: none;
     cursor: pointer;
     transition: background-color 0.2s;
@@ -867,16 +868,16 @@ body {
 
 /* --- Success/Notice Message Styling --- */
 .notice {
-    background-color: #c7f5d2;
-    color: #155724;
-    border-color: #c3e6cb;
+    background-color: #263028;
+    color: #3bf867;
+    border-color: #233126;
 }
 
 /* --- Error/Alert Message Styling --- */
 .alert {
-    background-color: #f8d7da;
-    color: #721c24;
-    border-color: #f5c6cb;
+    background-color: #412a2c;
+    color: #f14253;
+    border-color: #3a2224;
 }
 
 /* --- Profile Container Styling --- */
@@ -884,14 +885,14 @@ body {
     max-width: 600px;
     margin: 40px auto;
     padding: 30px;
-    background-color: #183d66;
+    background-color: #69a4e7;
     border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.4);
 }
 
 /* --- Username and Header --- */
 .profile-container h1 {
-    color: #e0e0e0;
+    color: #363636;
     /* A contrasting color for the username (e.g., green) */
     font-size: 2.5em;
     margin-bottom: 10px;
@@ -904,7 +905,7 @@ body {
     /* Make image a block element */
     margin: 0 auto 20px auto;
     /* Center the image and add space below */
-    border: 3px solid #467cbb;
+    border: 3px solid #142436;
     /* Border color matching the username */
     border-radius: 50%;
     /* Makes the image circular */
@@ -916,7 +917,7 @@ body {
 .profile-container div {
     text-align: center;
     padding-top: 15px;
-    border-top: 1px solid #333;
+    border-top: 1px solid #d6d6d6;
     /* Separator line */
 }
 
@@ -927,7 +928,7 @@ body {
     margin: 0 10px;
     /* Spacing between the stats */
     font-size: 0.9em;
-    color: #b0b0b0;
+    color: #505050;
     /* Slightly muted color for secondary info */
 }
 
@@ -936,7 +937,7 @@ body {
     margin-top: 15px;
     margin-bottom: 5px;
     font-size: 1.1em;
-    color: #e0e0e0;
+    color: #3f3f3f;
 }
 
 /* --- Bold Text within Headers --- */
@@ -974,7 +975,7 @@ body {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
-    border-bottom: 1px solid #374151;
+    border-bottom: 1px solid #7f96b9;
     padding-bottom: 15px;
 }
 
@@ -984,34 +985,36 @@ body {
 }
 
 .filter-buttons .nav-button {
-    background-color: #374151;
-    color: #d1d5db;
+    background-color: #3b82f6;
+    color: #000000;
     font-weight: normal;
     padding: 6px 12px;
     font-size: 0.9em;
     border: none;
     border-radius: 4px;
     text-decoration: none;
+    font-weight: bold;
+
 }
 
 .filter-buttons .nav-button.active {
-    background-color: #6366f1;
-    color: white;
+    background-color: #3b82f6;
+    color: #000000;
     font-weight: bold;
 }
 
 .filter-buttons .nav-button.primary-button {
-    background-color: #2528ac;
-    color: white;
+    background-color: #3b82f6;
+    color: #000000;
     font-weight: bold;
 }
 
 .filter-buttons .nav-button:hover {
-    background-color: #4f46e5;
+    background-color: #0d0a3b;
 }
 
 .filter-buttons .nav-button.active:hover {
-    background-color: #4f46e5;
+    background-color: #110f30;
 }
 
 .form-actions {
@@ -1022,8 +1025,8 @@ input[type="submit"].nav-button.primary-button {
     display: block;
     width: 100%;
     padding: 12px;
-    background-color: #2528ac; /* Color azul/morado */
-    color: white; /* Texto blanco */
+    background-color: #0d0f96; /* Color azul/morado */
+    color: rgb(0, 0, 0); /* Texto blanco */
     border: none;
     border-radius: 6px;
     font-size: 1em;
@@ -1039,7 +1042,7 @@ input[type="submit"].nav-button.primary-button {
   
   /* Estilo hover */
   input[type="submit"].nav-button.primary-button:hover {
-    background-color: #4338ca;
+    background-color: #0f0a4d;
   }
 
   /* --- Estilos para la Cabecera de Búsqueda --- */
@@ -1048,7 +1051,7 @@ input[type="submit"].nav-button.primary-button {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
-    border-bottom: 1px solid #374151;
+    border-bottom: 1px solid #a6bfe7;
     padding-bottom: 15px;
 }
 
@@ -1063,9 +1066,9 @@ input[type="submit"].nav-button.primary-button {
 
 .search-input {
     width: 100%;
-    background-color: #1f2937; /* Fondo de caja */
-    border: 1px solid #374151; /* Borde */
-    color: #d1d5db; /* Texto */
+    background-color: #799fd3; /* Fondo de caja */
+    border: 1px solid #97b1da; /* Borde */
+    color: #313335; /* Texto */
     border-radius: 6px;
     padding: 8px 10px 8px 40px; /* Padding izquierdo para el icono */
     font-size: 14px;
@@ -1073,19 +1076,19 @@ input[type="submit"].nav-button.primary-button {
 
 .search-input:focus {
     outline: none;
-    border-color: #4f46e5; /* Borde morado/azul al hacer foco */
-    box-shadow: 0 0 0 1px #4f46e5;
+    border-color: #131135; /* Borde morado/azul al hacer foco */
+    box-shadow: 0 0 0 1px #131138;
 }
 
 /* --- Estilos para los Resultados de Búsqueda --- */
 .search-results-header {
-    color: #9CA3AF;
+    color: #202224;
     font-size: 14px;
     font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-bottom: 10px;
-    border-bottom: 1px solid #374151;
+    border-bottom: 1px solid #99b0d6;
     padding-bottom: 5px;
 }
 

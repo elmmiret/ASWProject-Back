@@ -1,4 +1,4 @@
-<div class="comment-card" style="background-color: #1f2937; padding: 15px; border-radius: 6px; border: 1px solid #374151; margin-bottom: 15px; display: flex;"> 
+<div class="comment-card" style="background-color: #b7cbe7ff; padding: 15px; border-radius: 6px; border: 1px solid #6f82a0ff; margin-bottom: 15px; display: flex;"> 
     
     <%# --- VOTING BOX --- (Copy from your original comments_index.html.erb) %>
     <div class="voting-box" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; margin-right: 15px;">
@@ -6,7 +6,7 @@
         <%= button_to upvote_post_comment_path(comment.post, comment), method: :post, class: "vote-button upvote-button", remote: true, style: "background: none; border: none; padding: 0; color: #{vote_value == 1 ? '#4da6ff' : '#9ca3af'};" do %>
             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
         <% end %>
-        <span class="vote-score" style="color: #ffffff; font-weight: bold; margin: 5px 0;"><%= comment.score %></span>
+        <span class="vote-score" style="color: #000000ff; font-weight: bold; margin: 5px 0;"><%= comment.score %></span>
         <% vote_value = user_vote_value(comment) %>
         <%= button_to downvote_post_comment_path(comment.post, comment), method: :post, class: "vote-button downvote-button", remote: true, style: "background: none; border: none; padding: 0; color: #{vote_value == -1 ? '#dc2626' : '#9ca3af'};" do %>
             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
@@ -14,7 +14,7 @@
     </div>
     
     <div class="comment-content-wrapper" style="flex-grow: 1;">
-        <div class="comment-meta" style="font-size: 0.8em; color: #9ca3af; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;">
+        <div class="comment-meta" style="font-size: 0.8em; color: #292c30ff; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;">
             <div class="comment-item">
                 <p>Comment by: <strong><%= comment.user&.username || 'Anonymous User' %></strong></p>
             </div>
@@ -35,7 +35,7 @@
                 <% end %>
         </div>
         
-        <p style="color: #d1d5db; margin: 0 0 10px 0;">
+        <p style="color: #2a2b2cff; margin: 0 0 10px 0;">
             <%= comment.content %>
         </p>
 
@@ -45,7 +45,7 @@
                 <%= link_to "Reply", 
                     post_comments_path(comment.post, parent_id: comment.id, anchor: 'reply_form'), 
                     class: "reply-link-no-js",
-                    style: "color: #4da6ff; text-decoration: none;" %>
+                    style: "color: #054b91ff; text-decoration: none;" %>
             </div>
         <% end %>
         
