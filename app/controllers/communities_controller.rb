@@ -21,12 +21,13 @@ class CommunitiesController < ApplicationController
       @communities = query_logic.call(current_user.subscribed_communities)
       @filtro_activo = "suscritas"
     else
-      @communities = query_logic.call(Community)
+      @communities = query_logic.call(Community.all) 
     end
   end
 
   # GET /communities/ruby
   def show
+    set_community 
     @posts = apply_post_sorting(@community.posts.includes(:user), default_sort: "new")
   end
 
@@ -59,4 +60,5 @@ class CommunitiesController < ApplicationController
   def community_params
     params.require(:community).permit(:name, :title, :avatar, :banner)
   end
+
 end
