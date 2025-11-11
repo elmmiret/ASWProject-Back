@@ -30,10 +30,6 @@ class CommunitiesController < ApplicationController
     @posts = apply_post_sorting(@community.posts.includes(:user), default_sort: "new")
   end
 
-  rescue ActiveRecord::RecordNotFound
-    redirect_to root_path, alert: "Comunidad no encontrada."
-end
-
   # GET /communities/new
   def new
     @community = Community.new
@@ -52,6 +48,13 @@ end
   end
 
   private
+
+  def set_community
+    # Busca per 'name' (que és el teu 'id' a la ruta)
+    @community = Community.find_by_name!(params[:id])
+  rescue ActiveRecord::RecordNotFound
+    redirect_to root_path, alert: "Comunidad no encontrada."
+  end
 
   def community_params
     params.require(:community).permit(:name, :title, :avatar, :banner)
