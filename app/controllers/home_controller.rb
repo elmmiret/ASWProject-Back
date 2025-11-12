@@ -7,6 +7,7 @@ class HomeController < ApplicationController
   # Renders the main feed: app/views/home/index.html.erb
   def index
     @subscribed_status = (params[:subscribed] != "false")
+    @comments = []
 
     if params[:query].present?
       @query = params[:query]
@@ -15,13 +16,10 @@ class HomeController < ApplicationController
       @posts = apply_post_sorting(search_scope)
 
       @comments = Comment.includes(:user, :post, :replies).where(parent_id: nil).where("content LIKE ?", "%#{@query}%").order(created_at: :desc)
-    elsif @subscribed_status
+    elsif current_user && @subscribed_status
       subscribed_community_ids = current_user.subscribed_communities.pluck(:id)
       subscribed_posts_scope = Post.includes(:user, :community).where(community_id: subscribed_community_ids)
       @posts = apply_post_sorting(subscribed_posts_scope)
-      @comments = []
-    else
-      @comments = []
     end
   end
 
