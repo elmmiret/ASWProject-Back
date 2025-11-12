@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_10_093431) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_12_214414) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -86,6 +86,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_10_093431) do
     t.index ["user_id"], name: "index_posts_on_user_id"
   end
 
+  create_table "saves", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "post_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["post_id"], name: "index_saves_on_post_id"
+    t.index ["user_id", "post_id"], name: "index_saves_on_user_id_and_post_id", unique: true
+    t.index ["user_id"], name: "index_saves_on_user_id"
+  end
+
   create_table "subscriptions", force: :cascade do |t|
     t.integer "user_id", null: false
     t.integer "community_id", null: false
@@ -136,6 +146,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_10_093431) do
   add_foreign_key "communities", "users"
   add_foreign_key "posts", "communities"
   add_foreign_key "posts", "users"
+  add_foreign_key "saves", "posts"
+  add_foreign_key "saves", "users"
   add_foreign_key "subscriptions", "communities"
   add_foreign_key "subscriptions", "users"
   add_foreign_key "votes", "users"

@@ -1096,3 +1096,32 @@ input[type="submit"].nav-button.primary-button {
 .comment-result-card .post-content-section {
     padding: 15px; /* Los comentarios no tienen votos, así que usa todo el espacio */   
 }
+
+/* --- Estilos para el Botón de Guardar (Estrella) --- */
+.post-card {
+    position: relative;
+}
+
+.save-button-wrapper {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+}
+
+.save-button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.save-button .star-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.save-button.not-saved .star-icon { color: #9CA3AF; }
+.save-button.not-saved:hover .star-icon { color: #FACC15; }
+.save-button.saved .star-icon { color: #FACC15; }
+.save-button.saved:hover .star-icon { color: #eab308; }
