@@ -9,9 +9,9 @@
     <%# Center: Main Navigation Buttons (Centered) %>
     <div class="nav-center-group">
         <%# [Button called Create post connected which goes to the create post page when clicked] %>
-        <a href="<%= new_post_path %>" class="nav-button create-post-button">Create Post</a>
+        <a href="<%= new_post_path %>" class="nav-button create-post-button">Crear Publicación</a>
 
-        <%= link_to "Communities", 
+        <%= link_to "Comunidades", 
             communities_path, 
             class: "nav-button create-post-button", 
             style: "margin-left: 10px;" %>
@@ -25,15 +25,15 @@
                 <%= current_user.email %>
             </button>
             <ul class="dropdown-menu">
-                <li><%= link_to "Profile", user_path(current_user), class: "dropdown-item" %></li>
-                <li><%= link_to "Edit profile", edit_user_registration_path, class: "dropdown-item" %></li>
+                <li><%= link_to "Perfil", user_path(current_user), class: "dropdown-item" %></li>
+                <li><%= link_to "Editar perfil", edit_user_registration_path, class: "dropdown-item" %></li>
                 <li><hr class="dropdown-divider"></li>
-                <li><%= button_to "Logout", destroy_user_session_path, data: {turbo: "false"}, method: :delete, class: "dropdown-item"%></li>
+                <li><%= button_to "Cerrar sesión", destroy_user_session_path, data: {turbo: "false"}, method: :delete, class: "dropdown-item"%></li>
             </ul>
         </div>
         <% else %>
         <%# [Log In / Sign Up] %>
-        <%= link_to "Log In / Sign Up", new_user_session_path, class: "auth-button log-in" %>
+        <%= link_to "Iniciar sesión / Registrarse", new_user_session_path, class: "auth-button log-in" %>
         <% end %>
     </div>
 </div>
