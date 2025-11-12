@@ -24,6 +24,22 @@
     <% end %>
 </div>
 
+<div class="user-saved-posts" style="margin-left: 88px; margin-right: 88px;">
+    <h3 style="color: #000000ff">Favoritos</h3>
+    
+    <%# Comprueba la nueva variable @saved_posts %>
+    <% if @saved_posts.empty? %>
+        <div class="post-card" style="text-align: center; padding: 40px; display: block;">
+            <p><%= @user.username %> no ha guardado ninguna publicación.</p>
+        </div>
+    <% else %>
+        <% @saved_posts.each do |post| %>
+            <%# Reutilizamos el mismo parcial para mantener el estilo %>
+            <%= render 'posts/post', post: post %>
+        <% end %>
+    <% end %>
+</div>
+
 <div class="user-comments">
     <h3 style="color: #000000ff">Comments</h3>
     <% @user.comments.each do |comment| %>
