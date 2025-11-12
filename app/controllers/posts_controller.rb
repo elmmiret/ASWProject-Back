@@ -50,13 +50,11 @@ class PostsController < ApplicationController
   def comments_index
     @post = Post.find(params[:post_id])
 
-    # Fetch only top-level comments
-    @comments = @post.comments.top_level.order(created_at: :desc)
+    base_scope = @post.comments.top_level.includes(:user, :replies)
+    @comments = apply_comment_sorting(base_scope, default_sort: "top")
 
-    # 🚨 CRITICAL FIX: Initialize the new comment with the parent_id if present
     @new_comment = @post.comments.new(parent_id: params[:parent_id])
 
-    # Renders the app/views/posts/comments_index.html.erb view
   rescue ActiveRecord::RecordNotFound
     redirect_to root_path, alert: "Post not found."
   end

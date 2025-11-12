@@ -1,6 +1,9 @@
 class CommunitiesController < ApplicationController
   before_action :authenticate_user!, only: [ :new, :create ]
 
+  # Afegim el 'before_action' per carregar @community abans de 'show'
+  before_action :set_community, only: [ :show ]
+
   # GET /communities
   def index
     @filtro_activo = "todas"
@@ -21,18 +24,14 @@ class CommunitiesController < ApplicationController
       @communities = query_logic.call(current_user.subscribed_communities)
       @filtro_activo = "suscritas"
     else
-      @communities = query_logic.call(Community)
+      @communities = query_logic.call(Community.all) # <-- ARREGLAT (era Community)
     end
   end
 
-  # GET /communities/ruby
+  # GET /c/ruby
   def show
-    @community = Community.find_by_name!(params[:name])
-
-    @posts = @community.posts.order(created_at: :desc)
-
-  rescue ActiveRecord::RecordNotFound
-    redirect_to root_path, alert: "Comunidad no encontrada."
+    # @community és definit pel before_action 'set_community'
+    @posts = apply_post_sorting(@community.posts.includes(:user), default_sort: "new")
   end
 
   # GET /communities/new
@@ -53,6 +52,14 @@ class CommunitiesController < ApplicationController
   end
 
   private
+
+  def set_community
+    # ARREGLAT: Les teves rutes (param: :name) passen 'params[:name]', no 'params[:id]'
+    @community = Community.find_by_name!(params[:name])
+  rescue ActiveRecord::RecordNotFound
+    redirect_to root_path, alert: "Comunidad no encontrada."
+    nil
+  end
 
   def community_params
     params.require(:community).permit(:name, :title, :avatar, :banner)

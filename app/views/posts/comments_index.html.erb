@@ -6,7 +6,29 @@
   <div class="feed-column">
     
     <%# --- ORIGINAL POST MOVED TO THE TOP --- %>
-    <div class="original-post-card" style="background-color: #b7cbe7ff; padding: 20px; border-radius: 8px; border: 1px solid #9ab1d4ff; margin-bottom: 20px;">
+    <div class="original-post-card" style="background-color: #b7cbe7ff; padding: 20px; border-radius: 8px; border: 1px solid #374151; margin-bottom: 20px;">
+      <h3 style="color: #ffffff; margin-top: 0;">Original Post</h3>
+      <%= render 'shared/sorter' %>
+      
+      <%# This div handles TITLE (left) vs. ACTION BUTTONS (right) %>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+          <h2 style="font-size: 1.2em; color: #4da6ff; margin: 0;"><%= @post.title %></h2>
+          
+          <%# 🚨 CRITICAL FIX: Wrap buttons here to group them on the right %>
+          <% if current_user.present? && @post.user == current_user %>
+              <div style="display: flex; gap: 10px;"> <%# Flex container for buttons %>
+                  <%= link_to "Edit", edit_post_path(@post), 
+                      class: "nav-button", 
+                      style: "font-size: 0.9em; padding: 6px 12px; background-color: #4da6ff; color: white; border-radius: 4px; text-decoration: none;" %>
+                  
+                  <%= button_to "Delete", post_path(@post), 
+                      method: :delete, 
+                      form_class: "inline-form", 
+                      data: { confirm: "Are you sure you want to delete this post?" },
+                      class: "nav-button", 
+                      style: "font-size: 0.75em; padding: 6px 12px; background-color: #dc2626; color: white; border: none; border-radius: 4px; cursor: pointer;" %>
+              </div>
+          <% end %>
       <div class="user-posts">
         <h3>Original Post</h3>
         <%= render 'posts/post', post: @post %>
