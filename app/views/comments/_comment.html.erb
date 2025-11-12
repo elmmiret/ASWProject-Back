@@ -6,12 +6,12 @@
     <%# --- VOTING BOX --- (Copy from your original comments_index.html.erb) %>
     <div class="voting-box" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; margin-right: 15px;">
         <% vote_value = user_vote_value(comment) %>
-        <%= button_to upvote_post_comment_path(comment.post, comment), method: :post, class: "vote-button upvote-button", remote: true, style: "background: none; border: none; padding: 0; color: #{vote_value == 1 ? '#4da6ff' : '#9ca3af'};" do %>
+        <%= button_to upvote_post_comment_path(comment.post, comment), method: :post, class: "vote-button upvote-button", remote: true, style: "background: none; border: none; padding: 0; color: #{vote_value == 1 ? '#0455a7ff' : '#30353fff'};" do %>
             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
         <% end %>
         <span class="vote-score" style="color: #000000ff; font-weight: bold; margin: 5px 0;"><%= comment.score %></span>
         <% vote_value = user_vote_value(comment) %>
-        <%= button_to downvote_post_comment_path(comment.post, comment), method: :post, class: "vote-button downvote-button", remote: true, style: "background: none; border: none; padding: 0; color: #{vote_value == -1 ? '#dc2626' : '#9ca3af'};" do %>
+        <%= button_to downvote_post_comment_path(comment.post, comment), method: :post, class: "vote-button downvote-button", remote: true, style: "background: none; border: none; padding: 0; color: #{vote_value == -1 ? '#7e0000ff' : '#30353fff'};" do %>
             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
         <% end %>
     </div>

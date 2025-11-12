@@ -24,7 +24,7 @@ body {
   }
 
 a {
-    color: #4da6ff; /* A lighter blue for links */
+    color: #054b91ff; /* A lighter blue for links */
     text-decoration: none;
 }
 
@@ -242,12 +242,12 @@ input[type="email"][disabled] {
 }
 
 .nav-button {
-    color: #2a2b2c;
+    color: #000000;
     background-color: transparent;
 }
 
 .nav-button:hover {
-    background-color: #272d36;
+    background-color: #99bbe7;
 }
 
 .create-post-button {
@@ -256,7 +256,7 @@ input[type="email"][disabled] {
 }
 
 .create-post-button:hover {
-    background-color: #192c55;
+    background-color: #4e4a92;
 }
 
 .auth-group {
@@ -986,7 +986,7 @@ body {
 }
 
 .filter-buttons .nav-button {
-    background-color: #3b82f6;
+    background-color: #799cce;
     color: #000000;
     font-weight: normal;
     padding: 6px 12px;
@@ -1005,17 +1005,17 @@ body {
 }
 
 .filter-buttons .nav-button.primary-button {
-    background-color: #3b82f6;
+    background-color: #799cce;
     color: #000000;
     font-weight: bold;
 }
 
 .filter-buttons .nav-button:hover {
-    background-color: #0d0a3b;
+    background-color: #99bbe7;
 }
 
 .filter-buttons .nav-button.active:hover {
-    background-color: #110f30;
+    background-color: #4e4a92;
 }
 
 .form-actions {
