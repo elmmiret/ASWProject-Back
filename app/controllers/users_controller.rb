@@ -7,6 +7,10 @@ class UsersController < ApplicationController
     if @user != current_user
       User.increment_counter(:views, @user.id)
     end
+
+    @saved_posts = @user.saved_posts
+                        .includes(:community, :user, :votes, image_attachment: :blob)
+                        .order("saves.created_at DESC")
   end
 
   private

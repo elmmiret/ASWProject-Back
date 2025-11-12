@@ -7,24 +7,25 @@
     
     <%# --- ORIGINAL POST MOVED TO THE TOP --- %>
     <div class="original-post-card" style="background-color: #b7cbe7ff; padding: 20px; border-radius: 8px; border: 1px solid #374151; margin-bottom: 20px;">
-    <h3 style="color: #000000; margin-top: 0;">Publicación original</h3>  
-    <%= render 'shared/sorter' %>
+    <h3 style="color: #000000; margin-top: 0;">Publicación original</h3>
       <div class="user-posts">
         <%= render 'posts/post', post: @post %>
-        <%= render 'shared/sorter' %>
       </div>
     </div>
     
-    <h1 style="font-size: 2em; color: #000000ff; border-bottom: 1px solid #91a8ceff; padding-bottom: 10px; margin-bottom: 20px;">
-      Comments (<%= @post.comments_count %>)
-    </h1>
+    <div class="comments-header-flex">
+      <h2 style="font-size: 2em; color: #000000ff; margin-bottom: 15px;">
+        Comentarios (<%= @post.comments_count %>)
+      </h2>
+      <%= render 'shared/sorter' %>
+    </div>
     
     <%# --- COMMENTS LIST (Normal Flow) --- %>
     <% if @comments.any? %>
       <%# Render the partial for each top-level comment %>
       <%= render partial: 'comments/comment', collection: @comments, as: :comment %>
     <% else %>
-      <p style="color: #9ca3af;">No comments yet. Be the first to add one!</p>
+      <p style="color: #393d42; margin-top: 30px; margin-left: 420px;">Aún no hay comentarios. Se el primero en añadir uno!</p>
     <% end %>
 
   </div> <%# END .feed-column %>

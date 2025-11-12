@@ -6,10 +6,11 @@
 <div class="profile-container">
     <h1><%= @user.username %></h1>
     <%= image_tag @user.profile_avatar, size: "100x100" %>
-    <h6><%= pluralize(@user.views, "View") %></h6>
-    <h6><%= pluralize(@user.posts_count, "Post") %>  <%= pluralize(@user.comments_count, "Comment") %></h6>
-    <h5><b>Joined <%= time_ago_in_words(@user.created_at)%> ago</b></h5>
-    <h5><b>Biography</b></h5>
+    <h6><%= pluralize(@user.views, "Vistas") %></h6>
+    <h6><%= pluralize(@user.posts_count, "Publicaciones") %></h6>
+    <h6><%= pluralize(@user.comments_count, "Comentarios") %></h6>
+    <h5><b>Unido hace <%= time_ago_in_words(@user.created_at)%></b></h5>
+    <h5><b>Biografía</b></h5>
     <% if @user.bio.present? %>
         <p class="user-bio"><%= @user.bio %></p>
     <% end %>
@@ -18,14 +19,30 @@
 <br />
 
 <div class="user-posts">
-    <h3 style="color: #000000ff">Posts</h3>
+    <h3 style="color: #000000ff">Publicaciones</h3>
     <% @user.posts.each do |post| %>
         <%= render 'posts/post', post: post %>
     <% end %>
 </div>
 
+<div class="user-saved-posts" style="margin-left: 88px; margin-right: 88px;">
+    <h3 style="color: #000000ff">Favoritos</h3>
+    
+    <%# Comprueba la nueva variable @saved_posts %>
+    <% if @saved_posts.empty? %>
+        <div class="post-card" style="text-align: center; padding: 40px; display: block;">
+            <p><%= @user.username %> no ha guardado ninguna publicación.</p>
+        </div>
+    <% else %>
+        <% @saved_posts.each do |post| %>
+            <%# Reutilizamos el mismo parcial para mantener el estilo %>
+            <%= render 'posts/post', post: post %>
+        <% end %>
+    <% end %>
+</div>
+
 <div class="user-comments">
-    <h3 style="color: #000000ff">Comments</h3>
+    <h3 style="color: #000000ff">Comentarios</h3>
     <% @user.comments.each do |comment| %>
         <%= render 'comments/comment', comment: comment, render_replies: false %>
     <% end %>
