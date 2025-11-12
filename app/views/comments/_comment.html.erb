@@ -1,3 +1,6 @@
+<%# Define default for optional local variable %>
+<% render_replies = local_assigns.fetch(:render_replies, true) %>
+
 <div class="comment-card" style="background-color: #b7cbe7ff; padding: 15px; border-radius: 6px; border: 1px solid #6f82a0ff; margin-bottom: 15px; display: flex;"> 
     
     <%# --- VOTING BOX --- (Copy from your original comments_index.html.erb) %>
@@ -16,7 +19,10 @@
     <div class="comment-content-wrapper" style="flex-grow: 1;">
         <div class="comment-meta" style="font-size: 0.8em; color: #292c30ff; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;">
             <div class="comment-item">
-                <p>Comment by: <strong><%= comment.user&.username || 'Anonymous User' %></strong></p>
+                <p>Comment by <strong><%= comment.user&.username || 'Anonymous User' %></strong>
+                   in <%= link_to "C/" + comment.post.community.to_param,  community_path(comment.post.community) %> 
+                   • <%= link_to comment.post.title, post_comments_path(comment.post) %>
+                </p>
             </div>
             
             <% if current_user.present? && comment.user == current_user %>
@@ -50,13 +56,8 @@
         <% end %>
         
         <%# --- REPLIES RECURSION --- %>
-        <% if comment.replies.any? %>
-            <div class="replies" style="margin-top: 15px; padding-left: 15px; border-left: 2px solid #374151;">
-                <% comment.replies.order(created_at: :asc).each do |reply| %>
-                    <%= render partial: 'comments/comment', locals: { comment: reply } %>
-                <% end %>
-            </div>
+        <% if render_replies %>
+            <%= render partial: 'comments/reply', locals: { comment: comment, render_replies: render_replies } %>
         <% end %>
-    
     </div>
 </div>
