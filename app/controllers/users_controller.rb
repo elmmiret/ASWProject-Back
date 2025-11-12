@@ -12,6 +12,6 @@ class UsersController < ApplicationController
   private
 
   def user_not_found
-    redirect_to root_path, alert: "User not found."
+    redirect_to root_path, alert: "Usuario no encontrado."
   end
 end

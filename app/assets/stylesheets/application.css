@@ -272,7 +272,7 @@ input[type="email"][disabled] {
 .auth-button.log-in {
     background-color: #0a172c;
     border-color: #0a172c;
-    color: #000000;
+    color: #ffffff;
 }
 .auth-button.log-in:hover {
     background-color: #081736;
@@ -286,6 +286,7 @@ input[type="email"][disabled] {
 .btn-dropdown-toggle {
     background-color: transparent;
     color: #000000;
+    font-weight: bold;
     border: 0;
 }
 
@@ -321,7 +322,7 @@ input[type="email"][disabled] {
 }
 
 .dropdown-item:hover {
-    background-color: #004433;
+    background-color: #3f526eff;
 }
 
 .dropdown-item:active {

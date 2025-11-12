@@ -25,7 +25,7 @@ class PostsController < ApplicationController
     @post.comments_count = 0
 
     if @post.save
-      redirect_to root_path, notice: "Post '#{@post.title}' successfully created!"
+      redirect_to root_path, notice: "Publicación '#{@post.title}' creada con éxito!"
     else
       render "posts/new", status: :unprocessable_entity
     end
@@ -39,7 +39,7 @@ class PostsController < ApplicationController
   def update
   if @post.update(post_params)
     # Redirect to the post's comment page or the home page
-    redirect_to post_comments_path(@post), notice: "Post was successfully updated."
+    redirect_to post_comments_path(@post), notice: "Publicación actualizada con éxito."
   else
     # Show the edit form again with validation errors
     render :edit, status: :unprocessable_entity
@@ -51,18 +51,18 @@ class PostsController < ApplicationController
     @post = Post.find(params[:post_id])
 
     base_scope = @post.comments.top_level.includes(:user, :replies)
-    @comments = apply_comment_sorting(base_scope, default_sort: "top")
+    @comments = apply_comment_sorting(base_scope, default_sort: "new")
 
     @new_comment = @post.comments.new(parent_id: params[:parent_id])
 
   rescue ActiveRecord::RecordNotFound
-    redirect_to root_path, alert: "Post not found."
+    redirect_to root_path, alert: "Publicación no encontrada."
   end
 
   def destroy
     return_path = params[:return_to].presence || root_path
     @post.destroy
-    redirect_to return_path, notice: "Post was successfully deleted."
+    redirect_to return_path, notice: "Publicación eliminada con éxito."
   end
 
   def upvote
@@ -81,7 +81,7 @@ class PostsController < ApplicationController
   def authorize_user!
     unless @post.user == current_user
       # Redirect to the post page or root path with an error
-      redirect_to post_comments_path(@post), alert: "You are not authorized to edit this post."
+      redirect_to post_comments_path(@post), alert: "No estás autorizado para editar esta publicación."
     end
   end
 
@@ -94,24 +94,24 @@ class PostsController < ApplicationController
         vote.destroy
         # Update score manually: subtract the removed value (e.g., 1 or -1)
         votable.decrement!(:score, new_value)
-        flash[:notice] = "Vote removed."
+        flash[:notice] = "Voto eliminado con éxito."
       else # Case 2: Voted in the opposite direction (FLIP)
         # Update score: calculate difference (e.g., 1 - (-1) = 2) or (-1 - 1 = -2)
         votable.increment!(:score, new_value - vote.value)
         vote.update!(value: new_value)
-        flash[:notice] = "Vote successfully flipped."
+        flash[:notice] = "Voto cambiado con éxito."
       end
     else # Case 3: No previous vote (CREATE)
       votable.votes.create!(user: current_user, value: new_value)
       # Update score manually: add the new value
       votable.increment!(:score, new_value)
-      flash[:notice] = "Vote successfully cast."
+      flash[:notice] = "Voto emitido con éxito."
     end
 
     # Redirect back to the page the user came from
     redirect_back fallback_location: root_path, notice: flash[:notice]
   rescue StandardError => e
-    redirect_back fallback_location: root_path, alert: "Voting failed: #{e.message}"
+    redirect_back fallback_location: root_path, alert: "Error al votar: #{e.message}"
   end
 
   def post_params
