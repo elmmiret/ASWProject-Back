@@ -9,7 +9,6 @@
     
     <div class="feed-column">
         <div class="feed-header-search">
-            <%= render 'shared/sorter' %>
             <h2 style="color: #252627ff; font-size: 20px; margin: 0;">
                 <%# Si hay una búsqueda, muestra "Resultados". Si no, el título normal. %>
                 <% if @query.present? %>
@@ -44,6 +43,8 @@
                 </div>
             <% end %>
         </div>
+
+        <%= render 'shared/sorter' %>
 
         <% if @query.present? %>
         

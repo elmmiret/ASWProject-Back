@@ -17,6 +17,9 @@ class User < ApplicationRecord
   has_many :subscriptions, dependent: :destroy
   has_many :subscribed_communities, through: :subscriptions, source: :community
 
+  has_many :saves, dependent: :destroy
+  has_many :saved_posts, through: :saves, source: :post
+
   def self.from_omniauth(auth)
     where(provider: auth.provider, uid: auth.uid).first_or_create do |user|
       user.email = auth.info.email

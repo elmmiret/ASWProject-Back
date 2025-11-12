@@ -16,9 +16,9 @@
 
       <!-- Post Title Field -->
       <div class="form-field">
-        <%= form.label :title, "Post Title:", class: "form-label" %>
+        <%= form.label :title, "Título del post:", class: "form-label" %>
         <%= form.text_field :title, 
-            placeholder: "Enter a title for your post", 
+            placeholder: "Introduce un título para tu publicación", 
             required: true, 
             class: "form-input" %>
       </div>
@@ -27,7 +27,7 @@
       <div class="form-field">
         <%= form.label :url, "URL:", class: "form-label" %>
         <%= form.text_field :url, 
-            placeholder: "Optional link (e.g., https://example.com)", 
+            placeholder: "Link opcional (e.g., https://example.com)", 
             class: "form-input" %>
       </div>
 
@@ -43,7 +43,7 @@
 
       <!-- Image Selection -->
       <div class="form-field">
-        <%= form.label :image, "Image:", class: "form-label" %>
+        <%= form.label :image, "Imagen:", class: "form-label" %>
         <%= form.file_field :image, 
             class: "form-input form-file-input",
             accept: "image/png, image/jpeg, image/gif" %>
@@ -51,10 +51,10 @@
 
       <!-- Content Field -->
       <div class="form-field form-field-stacked">
-        <%= form.label :content, "Content:", class: "form-label" %>
+        <%= form.label :content, "Contenido:", class: "form-label" %>
         <%= form.text_area :content, 
             rows: 6, 
-            placeholder: "Write your post content here...", 
+            placeholder: "Escribe el contenido de tu post aquí...", 
             required: true, 
             class: "form-input form-textarea" %>
       </div>

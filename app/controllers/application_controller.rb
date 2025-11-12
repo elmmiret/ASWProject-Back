@@ -1,8 +1,15 @@
 class ApplicationController < ActionController::Base
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
+  before_action :load_user_saves
 
   private
+
+    def load_user_saves
+      return unless current_user
+
+      @user_saved_post_ids = current_user.saves.pluck(:post_id)
+    end
 
     def apply_post_sorting(scope, default_sort: "new")
       # Define las etiquetas para el desplegable
