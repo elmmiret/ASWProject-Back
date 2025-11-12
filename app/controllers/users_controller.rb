@@ -10,7 +10,7 @@ class UsersController < ApplicationController
 
     @saved_posts = @user.saved_posts
                         .includes(:community, :user, :votes, image_attachment: :blob)
-                        .order('saves.created_at DESC')
+                        .order("saves.created_at DESC")
   end
 
   private

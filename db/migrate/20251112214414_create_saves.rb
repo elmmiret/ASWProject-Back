@@ -7,6 +7,6 @@ class CreateSaves < ActiveRecord::Migration[8.0]
       t.timestamps
     end
 
-    add_index :saves, [:user_id, :post_id], unique: true
+    add_index :saves, [ :user_id, :post_id ], unique: true
   end
 end

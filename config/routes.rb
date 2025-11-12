@@ -27,7 +27,7 @@ Rails.application.routes.draw do
     # This generates the helper post_comments_path(post)
     get "comments", to: "posts#comments_index", as: "comments"
 
-    resource :save, only: [:create, :destroy], controller: 'saves'
+    resource :save, only: [ :create, :destroy ], controller: "saves"
 
     # We keep this for the actual comment creation (new/create) and deletion (destroy) logic,
     # which is handled by the CommentsController.
@@ -38,5 +38,4 @@ Rails.application.routes.draw do
       end
     end
   end
-
 end

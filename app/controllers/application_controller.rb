@@ -7,7 +7,7 @@ class ApplicationController < ActionController::Base
 
     def load_user_saves
       return unless current_user
-      
+
       @user_saved_post_ids = current_user.saves.pluck(:post_id)
     end
 
