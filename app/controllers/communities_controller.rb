@@ -55,6 +55,7 @@ class CommunitiesController < ApplicationController
     @community = Community.find_by_name!(params[:id])
   rescue ActiveRecord::RecordNotFound
     redirect_to root_path, alert: "Comunidad no encontrada."
+    return
   end
 
   def community_params
