@@ -5,6 +5,8 @@ class Post < ApplicationRecord
   has_many :votes, as: :votable, dependent: :destroy
   belongs_to :community
 
+  has_many :saves, as: :savable, dependent: :destroy
+
   def image_as_thumnail
     image.variant(resize_to_limit: [ 120, 120 ]).processed
   end

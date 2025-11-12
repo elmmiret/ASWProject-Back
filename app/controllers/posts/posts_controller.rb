@@ -1,5 +1,5 @@
 # app/controllers/posts_controller.rb
-class PostsController < ApplicationController
+class Posts::PostsController < ApplicationController
   before_action :set_post, only: [ :show, :destroy, :upvote, :downvote, :edit, :update ]
   before_action :authenticate_user!, except: %i[ show comments_index ]
   before_action :authorize_user!, only: [ :edit, :update, :destroy ]
@@ -48,7 +48,7 @@ class PostsController < ApplicationController
 
   # NEW ACTION: Handles the comments list view
   def comments_index
-    @post = Post.find(params[:post_id])
+    @post = Post.find(params[:id])
 
     base_scope = @post.comments.top_level.includes(:user, :replies)
     @comments = apply_comment_sorting(base_scope, default_sort: "new")

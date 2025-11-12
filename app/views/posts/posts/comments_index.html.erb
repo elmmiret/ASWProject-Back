@@ -8,16 +8,19 @@
     <%# --- ORIGINAL POST MOVED TO THE TOP --- %>
     <div class="original-post-card" style="background-color: #b7cbe7ff; padding: 20px; border-radius: 8px; border: 1px solid #374151; margin-bottom: 20px;">
     <h3 style="color: #000000; margin-top: 0;">Publicación original</h3>  
-    <%= render 'shared/sorter' %>
       <div class="user-posts">
         <%= render 'posts/post', post: @post %>
-        <%= render 'shared/sorter' %>
       </div>
     </div>
-    
-    <h1 style="font-size: 2em; color: #000000ff; border-bottom: 1px solid #91a8ceff; padding-bottom: 10px; margin-bottom: 20px;">
-      Comments (<%= @post.comments_count %>)
-    </h1>
+  
+    <div class="comments-header-flex">
+      <h2 style="font-size: 2em; color: #000000;">
+          Comments (<%= @comments.count %>)
+      </h2>
+      
+      <%# Este es el nuevo formulario de filtro %>
+      <%= render 'shared/sorter' %>
+    </div>
     
     <%# --- COMMENTS LIST (Normal Flow) --- %>
     <% if @comments.any? %>

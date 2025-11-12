@@ -1,6 +1,6 @@
 # app/controllers/home_controller.rb
 
-class CommentsController < ApplicationController
+class Comments::CommentsController < ApplicationController
   before_action :authenticate_user!, only: [ :create, :destroy, :edit, :update, :upvote, :downvote ]
   before_action :set_post, only: [ :create, :upvote, :downvote ]
   before_action :set_comment, only: [ :destroy, :upvote, :downvote, :edit, :update ]
@@ -73,7 +73,7 @@ class CommentsController < ApplicationController
 
   def set_comment
     # Finds the comment globally using only the ID from the route
-    @comment = Comment.find(params[:id])
+    @comment = @post.comments.find(params[:id])
 
   # We rely on @comment.post later for redirects/context
   rescue ActiveRecord::RecordNotFound

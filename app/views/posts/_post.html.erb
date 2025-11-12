@@ -37,19 +37,25 @@
         <h3 class="post-title"><%= post.title %></h3>
         
         <p class="post-meta">
-            Posted by
+            Publicado por
             <%= link_to post.user.username, 
                         user_path(post.user_id), 
                         class: "post-author-link" %>
         
-            in 
+            en
             <%= link_to "#{post.community.name}", 
                         community_path(post.community), 
                         class: "post-community-link" %>
         </p>
-        
+
         <% if post.content.present? %>
             <p style="font-size: 14px;"><%= post.content.truncate(120) %></p>
+        <% end %>
+
+        <% if current_user %>
+            <div class="save-button-wrapper">
+                <%= render 'saves/save_button', savable: post %>
+            </div>
         <% end %>
 
         <div class="post-actions">
