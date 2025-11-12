@@ -9,7 +9,9 @@ class HomeController < ApplicationController
     if params[:query].present?
       @query = params[:query]
 
-      @posts = Post.includes(:user, :community).where("title LIKE ? OR content LIKE ?", "%#{@query}%", "%#{@query}%").order(created_at: :desc)
+      search_scope = Post.includes(:user, :community).where("title LIKE ? OR content LIKE ?", "%#{@query}%", "%#{@query}%")
+      @posts = apply_post_sorting(search_scope)
+
       @comments = Comment.includes(:user, :post, :replies).where(parent_id: nil).where("content LIKE ?", "%#{@query}%").order(created_at: :desc)
     else
       @comments = []
@@ -20,7 +22,7 @@ class HomeController < ApplicationController
 
   def set_posts
     unless params[:query].present?
-      @posts = Post.includes(:user, :community).all.order(created_at: :desc)
+      @posts = apply_post_sorting(Post.includes(:user, :community).all, default_sort: "new")
     end
   end
 
