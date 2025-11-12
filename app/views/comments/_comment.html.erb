@@ -19,7 +19,9 @@
     <div class="comment-content-wrapper" style="flex-grow: 1;">
         <div class="comment-meta" style="font-size: 0.8em; color: #292c30ff; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;">
             <div class="comment-item">
-                <p>Comment by <strong><%= comment.user&.username || 'Anonymous User' %></strong>
+                <p>Comment by <%= link_to comment.user.username, 
+                        user_path(comment.user_id), 
+                        class: "post-author-link" %>
                    in <%= link_to comment.post.community.to_param,  community_path(comment.post.community) %> 
                    • <%= link_to comment.post.title, post_comments_path(comment.post) %>
                 </p>
