@@ -42,6 +42,7 @@ class CommentsController < ApplicationController
   end
 
   def destroy
+    @post = @comment.post
     return_path = params[:return_to].presence || post_comments_path(@post)
     if @comment.user == current_user
       @comment.destroy!
