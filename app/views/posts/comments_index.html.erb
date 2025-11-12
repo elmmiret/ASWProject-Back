@@ -46,12 +46,12 @@
           
           <%# Optional: Show the user who they are replying to %>
           <% if @new_comment.parent_id %>
-             <p style="color: #9ca3af; margin-bottom: 5px;">Replying to <%= Comment.find(@new_comment.parent_id).user.username %>:</p>
+             <p style="color: #202124ff; margin-bottom: 5px;">Respondiendo a <%= Comment.find(@new_comment.parent_id).user.username %>:</p>
           <% end %>
 
           <div style="display: flex; gap: 10px; width: 100%;">
               <%# 🚨 CRITICAL FIX: Add these input fields back %>
-              <%= f.text_area :content, placeholder: "What are your thoughts?", 
+              <%= f.text_area :content, placeholder: "En que estas pensando?", 
                   style: "flex-grow: 1; min-height: 40px; max-height: 40px; padding: 10px; border: 1px solid #374151; border-radius: 4px; background-color: #b5bccaff; color: #000000ff;" %>
 
               <%= f.submit "Post", 
