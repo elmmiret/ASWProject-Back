@@ -7,8 +7,9 @@
     
     <%# --- ORIGINAL POST MOVED TO THE TOP --- %>
     <div class="original-post-card" style="background-color: #b7cbe7ff; padding: 20px; border-radius: 8px; border: 1px solid #374151; margin-bottom: 20px;">
+    <h3 style="color: #000000; margin-top: 0;">Publicación original</h3>  
+    <%= render 'shared/sorter' %>
       <div class="user-posts">
-        <h3>Original Post</h3>
         <%= render 'posts/post', post: @post %>
         <%= render 'shared/sorter' %>
       </div>

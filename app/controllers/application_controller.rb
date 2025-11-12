@@ -33,7 +33,7 @@ class ApplicationController < ActionController::Base
       end
     end
 
-    def apply_comment_sorting(scope, default_sort: "top")
+    def apply_comment_sorting(scope, default_sort: "new")
       @sort_options = {
         "top" => "Más votados",
         "new" => "Más nuevos primero",
