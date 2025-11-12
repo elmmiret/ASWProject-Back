@@ -4,7 +4,7 @@
     <% if @community.banner.attached? %>
         <div class="community-banner-background" style="background-image: url(<%= url_for(@community.banner) %>);"></div>
     <% else %>
-        <div class="community-banner-background" style="background-color: #374151;"></div>
+        <div class="community-banner-background" style="background-color: #3f526eff;"></div>
     <% end %>
 
     <div class="community-content-wrapper" style="<%= community_banner_style(@community) %>">

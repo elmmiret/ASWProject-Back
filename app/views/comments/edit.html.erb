@@ -1,13 +1,13 @@
 <div class="main-layout" style="justify-content: center;">
     <div class="feed-column" 
          style="max-width: 600px; 
-                background-color: #1f2937; /* Dark Background */
+                background-color: #b7cbe7ff; /* Dark Background */
                 padding: 20px; 
                 border-radius: 8px; 
-                border: 1px solid #374151; /* Border Outline */
+                border: 1px solid #5282cfff; /* Border Outline */
                 margin-bottom: 20px;">
         
-        <h1 style="color: #ffffff; margin-top: 0; margin-bottom: 20px;">Edit Your Comment</h1>
+        <h1 style="color: #000000ff; margin-top: 0; margin-bottom: 20px;">Edit Your Comment</h1>
         
         <%# The form targets the nested update action (PATCH/PUT) %>
         <%= form_with model: [@comment.post, @comment], local: true, class: "post-form" do |f| %>
@@ -26,15 +26,15 @@
             <% end %>
 
             <div class="form-group">
-                <%= f.label :content, style: "color: #9ca3af;" %>
+                <%= f.label :content, style: "color: #cad0dbff;" %>
                 <%= f.text_area :content, class: "text-area-input", placeholder: "Your updated comment...", 
-                                style: "min-height: 100px; width: 100%;" %>
+                                style: "background-color: #c9d1e7ff; min-height: 100px; width: 100%;" %>
             </div>
 
             <div class="form-actions" style="margin-top: 20px;">
-                <%= f.submit "Update Comment", class: "submit-button" %>
+                <%= f.submit "Update Post", class: "submit-button", style: "background-color: #ffffffff; margin-left: 10px;" %>
                 <%= link_to "Cancel", post_comments_path(@comment.post), class: "nav-button", 
-                            style: "background-color: #374151; margin-left: 10px;" %>
+                            style: "background-color: #d61919ff; margin-left: 10px;" %>
             </div>
         <% end %>
     </div>
