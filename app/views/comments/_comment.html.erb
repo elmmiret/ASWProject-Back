@@ -48,7 +48,7 @@
         <% if current_user %>
             <div style="margin-top: 5px; font-size: 0.8em;">
                 <%# 🚨 NEW: Link to the comments page, passing the parent_id as a parameter %>
-                <%= link_to "Reply", 
+                <%= link_to "Responder", 
                     post_comments_path(comment.post, parent_id: comment.id, anchor: 'reply_form'), 
                     class: "reply-link-no-js",
                     style: "color: #054b91ff; text-decoration: none;" %>

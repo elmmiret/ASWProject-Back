@@ -541,7 +541,7 @@ input[type="email"][disabled] {
     align-items: center; /* Vertically align items */
     gap: 15px; /* Space between label and input */
     font-weight: bold;
-    font-size: 13px;
+    font-size: 15px;
     color: rgb(65, 62, 62);
 }
 
