@@ -9,11 +9,11 @@ fi
 
 # --- ¡LÍNEAS AÑADIDAS! ---
 # 1. Ejecuta las migraciones de la base de datos
-# (RAILS_MASTER_KEY y DATABASE_URL están disponibles gracias a render.yaml)
+#    (Las variables de entorno vienen de render.yaml)
 echo "--- [ENTRYPOINT] Ejecutando migraciones de base de datos... ---"
 bundle exec rails db:migrate
 echo "--- [ENTRYPOINT] Migraciones completadas. ---"
 
-# 2. Ejecuta el comando principal (el CMD del Dockerfile)
+# 2. Ejecuta el CMD del Dockerfile ("./bin/thrust", "./bin/rails", "server")
 #    y le pasa el puerto de Render.
 exec "${@}" -p "${PORT}"
