@@ -111,7 +111,7 @@ class CommentsController < ApplicationController
       votable.increment!(:score, new_value)
       flash[:notice] = "Voto emitido con éxito."
     end
-    
+
     redirect_back fallback_location: root_path, notice: flash[:notice]
   rescue StandardError => e
     redirect_back fallback_location: root_path, alert: "Error al votar: #{e.message}"

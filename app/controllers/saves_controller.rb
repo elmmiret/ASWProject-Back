@@ -19,7 +19,7 @@ class SavesController < ApplicationController
     def create_comment
       # Saves a Comment. Assuming the model for comment saves is called 'CommentSave'.
       current_user.comment_saves.find_or_create_by(
-        comment: @comment, 
+        comment: @comment,
         post: @comment.post # Important: Associate with the comment's post if necessary
       )
       respond_with_turbo_comment
@@ -36,7 +36,7 @@ class SavesController < ApplicationController
 
     # Método simple para encontrar el Post
     def set_post
-      @post = Post.find(params[ :post_id ])
+      @post = Post.find(params[:post_id])
     end
 
     # Responde con el parcial de la estrella actualizado
@@ -53,19 +53,18 @@ class SavesController < ApplicationController
     end
 
     def set_comment
-      @comment = Comment.find(params[ :comment_id ])
+      @comment = Comment.find(params[:comment_id])
     end
 
     def respond_with_turbo_comment
         respond_to do |format|
             format.turbo_stream do
                 # You must create this new partial: /saves/save_comment_button.html.erb
-                render partial: "/saves/save_comment_button", 
-                       formats: [ :html ], 
+                render partial: "/saves/save_comment_button",
+                       formats: [ :html ],
                        locals: { comment: @comment } # Pass the comment object
             end
             format.html { redirect_back fallback_location: root_path }
         end
     end
 end
-

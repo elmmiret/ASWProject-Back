@@ -23,7 +23,7 @@ Rails.application.routes.draw do
       post "upvote"
       post "downvote"
     end
-    
+
     get "comments", to: "posts#comments_index", as: "comments"
 
     # POST SAVE/UNSAVE ROUTE (Maps to SavesController#create and #destroy)
@@ -35,10 +35,10 @@ Rails.application.routes.draw do
         post "upvote"
         post "downvote"
       end
-      get 'save', to: redirect('/'), status: 307 # Prevents accidental GET requests
-      
-      post 'save', to: 'saves#create_comment', as: :save_comment_toggle
-      delete 'save', to: 'saves#destroy_comment', as: :unsave_comment_toggle
+      get "save", to: redirect("/"), status: 307 # Prevents accidental GET requests
+
+      post "save", to: "saves#create_comment", as: :save_comment_toggle
+      delete "save", to: "saves#destroy_comment", as: :unsave_comment_toggle
     end
   end
 end
