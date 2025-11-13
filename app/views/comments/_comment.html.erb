@@ -26,10 +26,11 @@
                    • <%= link_to comment.post.title, post_comments_path(comment.post) %>
                 </p>
             </div>
-            
+            <div style="display: flex; gap: 10px;">
+            <%= render '/saves/saves_button_comment', comment: comment %>
             <% if current_user.present? && comment.user == current_user %>
                 <div style="display: flex; gap: 10px;">
-                    <%= render '/saves/saves_button_comment', comment: comment %>
+                    
                     <%# 🚨 Ensure this link is present and uses the correct helper %>
                     <%= link_to "Editar", edit_post_comment_path(comment.post, comment), 
                         class: "nav-button",
@@ -42,6 +43,7 @@
                       style: "font-size: 0.9em; padding: 6px 10px; background-color: #dc2626; color: white; border: none; border-radius: 4px; cursor: pointer;" %>
                 </div>            
                 <% end %>
+                </div> 
         </div>
         
         <p style="color: #2a2b2cff; margin: 0 0 10px 0;">
@@ -55,7 +57,6 @@
                     post_comments_path(comment.post, parent_id: comment.id, anchor: 'reply_form'), 
                     class: "reply-link-no-js",
                     style: "color: #054b91ff; text-decoration: none;" %>
-                <%= render '/saves/saves_button_comment', comment: comment %>
             </div>
                     
         <% end %>
