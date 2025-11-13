@@ -25,22 +25,22 @@
             <% end %>
 
             <div class="form-group">
-                <%= f.label :title, style: "color: #313233ff;" %>
+                <%= f.label :title, "Título:", style: "color: #313233ff;" %>
                 <%= f.text_field :title, class: "text-input", placeholder: "A compelling title...", style: "background-color: #c9d1e7ff; width: 100%;" %>
             </div>
 
             <div class="form-group">
-                <%= f.label :content, style: "color: #313233ff;" %>
+                <%= f.label :content, "Contenido:", style: "color: #313233ff;" %>
                 <%= f.text_area :content, class: "text-area-input", placeholder: "Post content (optional)...", style: "background-color: #c9d1e7ff; min-height: 150px; width: 100%;" %>
             </div>
 
             <div class="form-group">
-                <%= f.label :url, "Link URL (optional)", style: "color: #313233ff;" %>
+                <%= f.label :url, "Link URL (opcional):", style: "color: #313233ff;" %>
                 <%= f.text_field :url, class: "text-input", placeholder: "e.g., https://example.com/article", style: "background-color: #c9d1e7ff; width: 100%;" %>
             </div>
 
             <div class="form-group">
-                <%= f.label :image, "Image:", style: "color: #9ca3af;" %>
+                <%= f.label :image, "Imagen:", style: "color: #313233ff;" %>
                 <% if @post.image.attached? %>
                     <div class="post-image-container">
                         <%= image_tag @post.image_as_thumnail, class: "post-image" %>
@@ -52,8 +52,8 @@
             </div>
 
             <div class="form-actions" style="margin-top: 20px;">
-                <%= f.submit "Update Post", class: "submit-button", style: "background-color: #ffffffff; margin-left: 10px;" %>
-                <%= link_to "Cancel", post_comments_path(@post), class: "nav-button", style: "background-color: #d61919ff; margin-left: 10px;" %>
+                <%= f.submit "Actualizar Publicación", class: "submit-button", style: "background-color: #ffffffff; margin-left: 10px;" %>
+                <%= link_to "Cancelar", post_comments_path(@post), class: "nav-button", style: "background-color: #d61919ff; margin-left: 10px;" %>
             </div>
         <% end %>
     </div>
