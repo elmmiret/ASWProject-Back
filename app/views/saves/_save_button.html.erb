@@ -2,14 +2,15 @@
 <% saved = @user_saved_post_ids&.include?(post.id) %>
 <% dom_id = "save_toggle_post_#{post.id}" %>
 
-<%# 2. El Turbo Frame que se auto-actualiza %>
+<%# 2. The Turbo Frame that renders the button (this is fine, but the forms inside ignore it) %>
 <%= turbo_frame_tag dom_id do %>
 
     <% if saved %>
-        <%# 3. ESTADO GUARDADO (Estrella Amarilla) -> Botón de "des-guardar" %>
+        <%# 3. SAVED STATE (Yellow Star) -> "Un-save" button %>
         <%= button_to(post_save_path(post), 
               method: :delete, 
-              class: "save-button saved") do %>
+              class: "save-button saved", 
+              data: { turbo: false }) do %> <%# <-- CRITICAL CHANGE HERE %>
 
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon">
               <path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z" clip-rule="evenodd" />
@@ -17,10 +18,11 @@
         <% end %>
 
     <% else %>
-        <%# 4. ESTADO VACÍO (Estrella Gris) -> Botón de "guardar" %>
+        <%# 4. UNSAVED STATE (Grey Star) -> "Save" button %>
         <%= button_to(post_save_path(post), 
               method: :post, 
-              class: "save-button not-saved") do %>
+              class: "save-button not-saved", 
+              data: { turbo: false }) do %> <%# <-- CRITICAL CHANGE HERE %>
 
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="star-icon">
               <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.31h5.404c.498 0 .701.663.321.988l-4.384 3.18a.563.563 0 00-.196.619l1.498 4.45c.17.509-.423.928-.868.588L12 17.02l-4.404 2.59a.563.563 0 01-.868-.588l1.498-4.45a.563.563 0 00-.196-.619l-4.384-3.18a.563.563 0 01.321-.988h5.404a.563.563 0 00.475-.31l2.125-5.111z" />
