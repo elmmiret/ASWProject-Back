@@ -1,22 +1,23 @@
+# Aquest és el bloc per a les Bases de Dades
+databases:
+  - name: db_projecte_asw       # El nom que identifica el teu servei de BBDD
+    databaseName: projecte_db  # El nom de la BBDD interna (pots inventar-lo)
+    user: projecte_user        # El nom d'usuari (pots inventar-lo)
+    plan: free                 # El pla gratuït
+
+# Aquest és el bloc per als Serveis (la teva app web)
 services:
-  # 1. Tu Servicio Web (La aplicación Rails)
   - type: web
-    name: projecte-asw # (O el nombre que tengas en Render)
-    runtime: docker      # <--- Le decimos a Render que use tu Dockerfile
+    name: projecte-asw         # El nom del teu servei web
+    runtime: docker
     dockerfilePath: ./Dockerfile
     
-    # Variables de entorno
     envVars:
       - key: RAILS_MASTER_KEY
-        sync: false # Para pegarla a mano en la UI de Render
+        sync: false
       - key: DATABASE_URL
         fromDatabase:
-          name: db_projecte_asw # <--- ¡ESTE NOMBRE DEBE COINCIDIR CON EL DE TU DB!
+          name: db_projecte_asw # <--- Això enllaça amb el 'name' del bloc 'databases'
           property: connectionString
       - key: RAILS_SERVE_STATIC_FILES
         value: "true"
-
-  # 2. Tu Base de Datos PostgreSQL
-  - type: pserv
-    name: db_projecte_asw # <--- ¡ESTE NOMBRE DEBE COINCIDIR CON 'fromDatabase' arriba!
-    plan: free
