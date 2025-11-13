@@ -1,23 +1,26 @@
-databases:
-  - name: waslab04
-    databaseName: waslab04
-    user: waslab04
-    plan: free
-
 services:
+  # 1. Tu Servicio Web (La aplicación Rails)
   - type: web
-    name: waslab04
-    runtime: ruby
-    plan: free
-    buildCommand: "./bin/render-build.sh"
-    # preDeployCommand: "bundle exec rails db:migrate" # preDeployCommand only available on paid instance types
-    startCommand: "bundle exec rails server"
+    name: projecte-asw # (Puedes cambiarle el nombre si quieres)
+    runtime: docker # <--- ¡Importante! Le dice a Render que use tu Dockerfile
+    dockerfilePath: ./Dockerfile # <--- Ruta a tu Dockerfile
+    
+    # (Eliminamos 'buildCommand' y 'startCommand' porque ya están en el Dockerfile)
+
+    # Variables de entorno
     envVars:
+      - key: RAILS_MASTER_KEY
+        sync: false # <--- Para que la pegues manualmente en la UI de Render
       - key: DATABASE_URL
         fromDatabase:
-          name: waslab04
+          name: db_projecte_asw # <--- ¡IMPORTANTE! Este nombre debe coincidir EXACTAMENTE con el nombre de tu base de datos en Render
           property: connectionString
-      - key: RAILS_MASTER_KEY
-        sync: false
-      - key: WEB_CONCURRENCY
-        value: 2 # sensible default
+      - key: RAILS_SERVE_STATIC_FILES
+        value: "true" # <--- Necesario para que Rails sirva los assets en producción
+
+  # 2. Tu Base de Datos PostgreSQL
+  - type: pserv
+    name: db_projecte_asw # <--- ¡IMPORTANTE! Este nombre debe coincidir con 'fromDatabase' arriba
+    databaseName: projecte_db # (Nombre interno de la DB)
+    user: projecte_user # (Nombre del usuario)
+    plan: free # (O el plan que estés usando)
