@@ -30,12 +30,10 @@
 
         <div class="feed-sorter-bar">
             
-            <%# Pega el 'sorter' aquí %>
             <%= render 'shared/sorter' %>
 
-            <%# Pega el bloque del 'switch' aquí (y quita 'mb-4' de la clase) %>
             <% if current_user %>
-                <div class="d-flex align-items-center"> <%# <- 'mb-4' eliminado %>
+                <div class="d-flex align-items-center">
                     <span class="me-3 fw-bold" style="color: #252627ff;">Suscrito</span>
                     <%= link_to root_path(subscribed: !@subscribed_status), class: "btn p-0" do %>
                          <div class="form-check form-switch m-0">

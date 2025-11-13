@@ -6,7 +6,7 @@ class HomeController < ApplicationController
 
   # Renders the main feed: app/views/home/index.html.erb
   def index
-    @subscribed_status = (params[:subscribed] != "false")
+    @subscribed_status = (params[:subscribed] == "false")
     @comments = []
 
     if params[:query].present?
