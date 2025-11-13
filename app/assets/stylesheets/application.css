@@ -180,7 +180,7 @@ input[type="email"][disabled] {
 /* --- Devise Error Messages (Optional, but helpful) --- */
 #error_explanation {
     background-color: #272424;
-    color: #471c1c;
+    color: #b60a0a;
     padding: 15px;
     border: 1px solid #292424;
     border-radius: 4px;
@@ -188,7 +188,7 @@ input[type="email"][disabled] {
 }
 
 #error_explanation h2 {
-    color: #a94442;
+    color: #b60a0a;
     font-size: 1.2em;
     margin-top: 0;
     border-bottom: none;

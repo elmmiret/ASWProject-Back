@@ -33,7 +33,7 @@
       </div>
 
       <div class="field">
-        <%= f.label :banner %>
+        <%= f.label :banner, style: "color: #1e1f1fff;" %>
         <% if resource.banner.attached? %>
         <%= image_tag resource.profile_banner, size: "400x100" %> <br />
         <% end %>
@@ -50,7 +50,10 @@
 
   <div class="delete-account">
     Insatisfecho? 
-    <%= button_to "Delete my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %>
+    <%= button_to "Eliminar mi cuenta", registration_path(resource_name), 
+                  data: { confirm: "Estás seguro de eliminar tu cuenta?", 
+                          turbo_confirm: "Estás seguro de eliminar tu cuenta?" }, 
+                  method: :delete %>
   </div>
 </div>
 
