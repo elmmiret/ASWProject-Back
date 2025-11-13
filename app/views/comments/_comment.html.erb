@@ -29,6 +29,7 @@
             
             <% if current_user.present? && comment.user == current_user %>
                 <div style="display: flex; gap: 10px;">
+                    <%= render '/saves/saves_button_comment', comment: comment %>
                     <%# 🚨 Ensure this link is present and uses the correct helper %>
                     <%= link_to "Editar", edit_post_comment_path(comment.post, comment), 
                         class: "nav-button",
