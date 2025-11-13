@@ -1,24 +1,7 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+* Membres: Julen Guevara, Arnau Miret, Andreu Corden i Wei Xu. 
+* Gestor de projectes: [Github project management](https://github.com/orgs/asw2526q1-pd12a/projects/2/)
 
-Things you may want to cover:
+* Aplicació  desplegada a Render: https://projecte-asw.onrender.com
 
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ....
