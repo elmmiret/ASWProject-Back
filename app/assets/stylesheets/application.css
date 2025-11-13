@@ -1132,3 +1132,18 @@ input[type="submit"].nav-button.primary-button {
 .save-button.not-saved:hover .star-icon { color: #FACC15; }
 .save-button.saved .star-icon { color: #FACC15; }
 .save-button.saved:hover .star-icon { color: #eab308; }
+
+/* --- CSS para la nueva barra de filtros y switch --- */
+
+.feed-sorter-bar {
+    display: flex;
+    justify-content: space-between; /* Manda el sorter a la izq. y el switch a la der. */
+    align-items: center;
+    margin-top: 15px; /* Espacio después de la barra de búsqueda */
+    margin-bottom: 20px; /* Espacio antes de la lista de posts */
+}
+  
+.feed-sorter-bar > *,
+.feed-sorter-bar > form {
+    margin-bottom: 0 !important;
+}
