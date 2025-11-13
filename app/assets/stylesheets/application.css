@@ -410,19 +410,7 @@ input[type="email"][disabled] {
 }
 
 /* 2. Post Image/Thumbnail (Now resembling a comment icon more closely) */
-.post-link-wrapper {
-    display: flex;
-    flex-grow: 0; /* Take up remaining space */
-    text-decoration: none; /* Remove underline from the wrapper link */
-    color: inherit; /* Inherit text color from post-card */
-}
 
-/* Add a class to all interactive elements *inside* the wrapper link */
-.clickable-override {
-    /* Critical: Allows the element to receive click events instead of the parent link */
-    pointer-events: auto;
-    /* Optional: Style adjustments to reset the link appearance if needed */
-}
 
 /* Ensure post-content-section still expands */
 .post-card .post-content-section {
