@@ -64,3 +64,21 @@
 
     
 </div>
+
+<div class="user-saved-posts" style="margin-left: 88px; margin-right: 88px;">
+    <h3 style="color: #000000ff">Comentarios Guardados</h3>
+    
+    <% if @saved_comments.empty? %>
+        <div class="post-card" style="text-align: center; padding: 40px; display: block;">
+            <p><%= @user.username %> no ha guardado ningún comentario!</p>
+        </div>
+    <% else %>
+        <% @saved_comments.each do |saved_comment| %>
+            
+            <%# We assume 'saved_comment' is an object that has an accessible 'comment' association, %>
+            <%# which contains the actual comment object you want to display. %>
+            <%= render 'comments/comment', comment: saved_comment.comment %>
+            
+        <% end %>
+    <% end %>
+</div>

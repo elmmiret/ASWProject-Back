@@ -23,19 +23,22 @@ Rails.application.routes.draw do
       post "upvote"
       post "downvote"
     end
-    # NEW CUSTOM ROUTE: Maps /posts/:post_id/comments to PostsController#comments_index
-    # This generates the helper post_comments_path(post)
+
     get "comments", to: "posts#comments_index", as: "comments"
 
+    # POST SAVE/UNSAVE ROUTE (Maps to SavesController#create and #destroy)
+    # NOTE: I am removing the erroneous nested block from here.
     resource :save, only: [ :create, :destroy ], controller: "saves"
 
-    # We keep this for the actual comment creation (new/create) and deletion (destroy) logic,
-    # which is handled by the CommentsController.
     resources :comments, only: [ :create, :destroy, :edit, :update ] do
       member do
         post "upvote"
         post "downvote"
       end
+      get "save", to: redirect("/"), status: 307 # Prevents accidental GET requests
+
+      post "save", to: "saves#create_comment", as: :save_comment_toggle
+      delete "save", to: "saves#destroy_comment", as: :unsave_comment_toggle
     end
   end
 end

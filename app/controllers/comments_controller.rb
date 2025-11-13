@@ -112,10 +112,9 @@ class CommentsController < ApplicationController
       flash[:notice] = "Voto emitido con éxito."
     end
 
-    # REDIRECT: Redirect explicitly to the post's comments index page
-    redirect_to post_comments_path(@post), notice: flash[:notice]
+    redirect_back fallback_location: root_path, notice: flash[:notice]
   rescue StandardError => e
-    redirect_to post_comments_path(@post), alert: "Error al votar: #{e.message}"
+    redirect_back fallback_location: root_path, alert: "Error al votar: #{e.message}"
   end
 
   def comment_params

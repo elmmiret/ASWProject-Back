@@ -19,6 +19,8 @@ class User < ApplicationRecord
 
   has_many :saves, dependent: :destroy
   has_many :saved_posts, through: :saves, source: :post
+  has_many :comment_saves, dependent: :destroy # Links User to the join table
+  has_many :saved_comments, through: :comment_saves, source: :comment # Links User directly to the Comments
 
   def self.from_omniauth(auth)
     where(provider: auth.provider, uid: auth.uid).first_or_create do |user|
