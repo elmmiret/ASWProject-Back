@@ -12,9 +12,16 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
     user = User.from_omniauth(auth)
 
     if user.present?
-      sign_out_all_scopes
-      flash[:success] = t "devise.omniauth_callbacks.success", kind: "Google"
-      sign_in_and_redirect user, event: :authentication
+      if user.newly_created?
+        user.update_column(:newly_created, false)
+        sign_in user, event: :authentication
+        flash[:notice] = "¡Bienvenido! Por favor, complete los detalles de su perfil."
+        redirect_to edit_user_registration_path
+      else
+        sign_out_all_scopes
+        flash[:success] = t "devise.omniauth_callbacks.success", kind: "Google"
+        sign_in_and_redirect user, event: :authentication
+      end
     else
       flash[:alert] =
         t "devise.omniauth_callbacks.failure", kind: "Google", reason: "#{auth.info.email} is not authorized"

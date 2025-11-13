@@ -29,7 +29,12 @@ class User < ApplicationRecord
       user.avatar_url = auth.info.image
       user.posts_count = 0
       user.comments_count = 0
+      user.newly_created = true
     end
+  end
+
+  def newly_created?
+    newly_created
   end
 
   def profile_avatar
