@@ -34,7 +34,7 @@ class CommentsController < ApplicationController
   def update
     if @comment.update(comment_params)
       # Redirect to the post's comment page
-      redirect_to post_comments_path(@comment.post), notice: "Comment was successfully updated."
+      redirect_to post_comments_path(@comment.post), notice: "Tu comentario se actualizó con éxito."
     else
       # Show the edit form again with validation errors
       render :edit, status: :unprocessable_entity
@@ -46,10 +46,10 @@ class CommentsController < ApplicationController
     return_path = params[:return_to].presence || post_comments_path(@post)
     if @comment.user == current_user
       @comment.destroy!
-      redirect_to return_path, notice: "Comment was successfully deleted."
+      redirect_to return_path, notice: "Tu comentario se eliminó con éxito."
     else
       # 403 Forbidden or simply redirect with an error message
-      redirect_to return_path, alert: "You are not authorized to delete this comment."
+      redirect_to return_path, alert: "No estás autorizado para eliminar este comentario."
     end
   end
 
@@ -68,7 +68,7 @@ class CommentsController < ApplicationController
     @post = Post.find(params[:post_id])
   rescue ActiveRecord::RecordNotFound
     # Handle case where post is not found
-    redirect_to root_path, alert: "Post not found."
+    redirect_to root_path, alert: "Publicación no encontrada."
   end
 
   def set_comment
@@ -78,7 +78,7 @@ class CommentsController < ApplicationController
   # We rely on @comment.post later for redirects/context
   rescue ActiveRecord::RecordNotFound
     # If the comment isn't found, we can't redirect to its post, so redirect to root
-    redirect_to root_path, alert: "Comment not found."
+    redirect_to root_path, alert: "Comentario no encontrado."
   end
 
   def set_comments
@@ -89,7 +89,7 @@ class CommentsController < ApplicationController
   def authorize_user!
     unless @comment.user == current_user
       # Ensure you use @comment.post for redirection
-      redirect_to post_comments_path(@comment.post), alert: "You are not authorized to edit this comment."
+      redirect_to post_comments_path(@comment.post), alert: "No estás autorizado para editar este comentario."
     end
   end
 
@@ -100,22 +100,22 @@ class CommentsController < ApplicationController
       if vote.value == new_value # Case 1: Already voted in this direction (UNDO)
         vote.destroy
         votable.decrement!(:score, new_value)
-        flash[:notice] = "Vote removed."
+        flash[:notice] = "Voto eliminado."
       else # Case 2: Voted in the opposite direction (FLIP)
         votable.increment!(:score, new_value - vote.value)
         vote.update!(value: new_value)
-        flash[:notice] = "Vote successfully flipped."
+        flash[:notice] = "Voto cambiado con éxito."
       end
     else # Case 3: No previous vote (CREATE)
       votable.votes.create!(user: current_user, value: new_value)
       votable.increment!(:score, new_value)
-      flash[:notice] = "Vote successfully cast."
+      flash[:notice] = "Voto emitido con éxito."
     end
 
     # REDIRECT: Redirect explicitly to the post's comments index page
     redirect_to post_comments_path(@post), notice: flash[:notice]
   rescue StandardError => e
-    redirect_to post_comments_path(@post), alert: "Voting failed: #{e.message}"
+    redirect_to post_comments_path(@post), alert: "Error al votar: #{e.message}"
   end
 
   def comment_params
