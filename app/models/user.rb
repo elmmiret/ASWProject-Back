@@ -9,10 +9,10 @@ class User < ApplicationRecord
 
   has_one_attached :avatar
   has_one_attached :banner
-  has_many :posts
-  has_many :comments
+  has_many :posts, dependent: :destroy
+  has_many :comments, dependent: :destroy
 
-  has_many :communities
+  has_many :communities, dependent: :destroy
 
   has_many :subscriptions, dependent: :destroy
   has_many :subscribed_communities, through: :subscriptions, source: :community
@@ -25,7 +25,7 @@ class User < ApplicationRecord
       user.email = auth.info.email
       user.password = Devise.friendly_token[0, 20]
       user.full_name = auth.info.name
-      user.username = auth.info.name
+      user.username = auth.info.name.parameterize.underscore.truncate(15, omission: "").delete("_") + SecureRandom.hex(3)
       user.avatar_url = auth.info.image
       user.posts_count = 0
       user.comments_count = 0
