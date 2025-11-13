@@ -6,6 +6,7 @@ class Post < ApplicationRecord
   belongs_to :community
 
   has_many :saves, dependent: :destroy
+  has_many :comment_saves, dependent: :destroy
 
   def image_as_thumnail
     image.variant(resize_to_limit: [ 120, 120 ]).processed
