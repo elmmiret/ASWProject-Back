@@ -19,6 +19,4 @@ services:
   # 2. Tu Base de Datos PostgreSQL
   - type: pserv
     name: db_projecte_asw # <--- ¡ESTE NOMBRE DEBE COINCIDIR CON 'fromDatabase' arriba!
-    databaseName: projecte_db # (Elige un nombre)
-    user: projecte_user   # (Elige un usuario)
     plan: free
