@@ -1,13 +1,19 @@
 #!/bin/bash -e
 
 # Enable jemalloc for reduced memory usage and latency.
-if [ -z "${LD_PRELOAD+x}" ]; then
+if [ -z "${LD_PRELOAD+x}" ];
+then
     LD_PRELOAD=$(find /usr/lib -name libjemalloc.so.2 -print -quit)
     export LD_PRELOAD
 fi
 
+# --- ¡LÍNEAS AÑADIDAS! ---
+# 1. Ejecuta las migraciones de la base de datos
+# (RAILS_MASTER_KEY y DATABASE_URL están disponibles gracias a render.yaml)
 echo "--- [ENTRYPOINT] Ejecutando migraciones de base de datos... ---"
 bundle exec rails db:migrate
 echo "--- [ENTRYPOINT] Migraciones completadas. ---"
 
+# 2. Ejecuta el comando principal (el CMD del Dockerfile)
+#    y le pasa el puerto de Render.
 exec "${@}" -p "${PORT}"
