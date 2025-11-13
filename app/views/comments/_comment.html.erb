@@ -54,7 +54,9 @@
                     post_comments_path(comment.post, parent_id: comment.id, anchor: 'reply_form'), 
                     class: "reply-link-no-js",
                     style: "color: #054b91ff; text-decoration: none;" %>
+                <%= render '/saves/saves_button_comment', comment: comment %>
             </div>
+                    
         <% end %>
         
         <%# --- REPLIES RECURSION --- %>
