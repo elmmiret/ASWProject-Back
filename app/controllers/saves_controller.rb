@@ -14,7 +14,7 @@ class SavesController < ApplicationController
       respond_with_turbo
     end
 
-    before_action :set_comment, only: [:create_comment, :destroy_comment]
+    before_action :set_comment, only: [ :create_comment, :destroy_comment ]
 
     def create_comment
       # Saves a Comment. Assuming the model for comment saves is called 'CommentSave'.
@@ -36,7 +36,7 @@ class SavesController < ApplicationController
 
     # Método simple para encontrar el Post
     def set_post
-      @post = Post.find(params[:post_id])
+      @post = Post.find(params[ :post_id ])
     end
 
     # Responde con el parcial de la estrella actualizado
@@ -53,7 +53,7 @@ class SavesController < ApplicationController
     end
 
     def set_comment
-      @comment = Comment.find(params[:comment_id])
+      @comment = Comment.find(params[ :comment_id ])
     end
 
     def respond_with_turbo_comment
@@ -68,3 +68,4 @@ class SavesController < ApplicationController
         end
     end
 end
+
