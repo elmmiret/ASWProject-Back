@@ -43,13 +43,12 @@ class CommentsController < ApplicationController
 
   def destroy
     @post = @comment.post
-    return_path = params[:return_to].presence || post_comments_path(@post)
     if @comment.user == current_user
       @comment.destroy!
-      redirect_to return_path, notice: "Tu comentario se eliminó con éxito."
+      redirect_back fallback_location: root_path, notice:  "Tu comentario se eliminó con éxito."
     else
       # 403 Forbidden or simply redirect with an error message
-      redirect_to return_path, alert: "No estás autorizado para eliminar este comentario."
+      redirect_back fallback_location: root_path, notice: "No estás autorizado para eliminar este comentario."
     end
   end
 
@@ -89,7 +88,7 @@ class CommentsController < ApplicationController
   def authorize_user!
     unless @comment.user == current_user
       # Ensure you use @comment.post for redirection
-      redirect_to post_comments_path(@comment.post), alert: "No estás autorizado para editar este comentario."
+      redirect_back fallback_location: root_path, alert: "No estás autorizado para editar este comentario."
     end
   end
 
