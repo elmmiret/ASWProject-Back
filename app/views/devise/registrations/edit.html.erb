@@ -1,5 +1,5 @@
 <div class="edit-form">
-  <h2>Edit Profile</h2>
+  <h2>Editar Perfil</h2>
   <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
     <%= render "devise/shared/error_messages", resource: resource %>
       <div class="field">
@@ -43,13 +43,13 @@
       <div class="actions">
         <%= link_to "Cancel", :back, class: "back-link" %>
         <div class="save-button">
-          <%= f.submit "Save" %>
+          <%= f.submit "Guardar" %>
         </div>
       </div>
   <% end %>
 
   <div class="delete-account">
-    Unhappy? 
+    Insatisfecho? 
     <%= button_to "Delete my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %>
   </div>
 </div>
