@@ -12,6 +12,9 @@
     <h6><%= pluralize(@user.views, "Vistas") %></h6>
     <h6><%= pluralize(@user.posts_count, "Publicaciones") %></h6>
     <h6><%= pluralize(@user.comments_count, "Comentarios") %></h6>
+    <% if current_user == @user %>
+        <h5><b>API-KEY:</b> <%= current_user.api_key %></h5>
+    <% end %>
     <h5><b>Se unió hace <%= time_ago_in_words(@user.created_at)%></b></h5>
     <h5><b>Biografía</b></h5>
     <% if @user.bio.present? %>
