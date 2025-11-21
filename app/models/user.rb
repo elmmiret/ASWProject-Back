@@ -5,6 +5,8 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable,
          :omniauthable, omniauth_providers: [ :google_oauth2 ]
 
+  before_create :generate_api_key
+
   validates :username, presence: true, uniqueness: { case_sensitive: false }
 
   has_one_attached :avatar
@@ -33,6 +35,14 @@ class User < ApplicationRecord
       user.comments_count = 0
       user.newly_created = true
     end
+  end
+
+  def generate_api_key
+    self.api_key = SecureRandom.hex(32)
+  end
+
+  def self.find_by_api_key(key)
+    find_by(api_key: key)
   end
 
   def newly_created?

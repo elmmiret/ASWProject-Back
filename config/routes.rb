@@ -1,5 +1,15 @@
 # config/routes.rb
 Rails.application.routes.draw do
+  # --- API ROUTES ---
+  namespace :api, defaults: { format: :json } do
+    namespace :v1 do
+        resources :users, only: [ :show ] do
+          get "me", on: :collection
+        end
+      # Other API resources ...
+    end
+  end
+
   get "users/profile"
 
   devise_for :users, controllers: {
