@@ -7,14 +7,14 @@
                 border: 1px solid #374151; /* Border Outline */
                 margin-bottom: 20px;">
         
-        <h1 style="color: #000000ff; margin-top: 0; margin-bottom: 20px;">Edit Post</h1>
+        <h1 style="color: #000000ff; margin-top: 0; margin-bottom: 20px;">Editar Publicación</h1>
         
         <%= form_with model: @post, local: true, class: "post-form" do |f| %>
             
             <% if @post.errors.any? %>
-                <div id="error_explanation" style="color: #f87171; margin-bottom: 15px; padding: 10px; border: 1px solid #f87171; border-radius: 4px;">
+                <div id="error_explanation" style="background-color: #7f1d1d; color: #fecaca; padding: 15px; border-radius: 6px; margin-bottom: 20px; border: 1px solid #991b1b;">
                     <h2 style="font-size: 1em; color: inherit; margin: 0 0 5px 0;">
-                        <%= pluralize(@post.errors.count, "error") %> prohibited this post from being saved:
+                        <%= "El siguiente campo no es válido:" %>
                     </h2>
                     <ul style="list-style: disc; margin-left: 20px;">
                         <% @post.errors.full_messages.each do |message| %>

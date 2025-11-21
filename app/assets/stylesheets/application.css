@@ -1149,3 +1149,15 @@ input[type="submit"].nav-button.primary-button {
 .feed-sorter-bar > form {
     margin-bottom: 0 !important;
 }
+
+.field_with_errors {
+    display: contents; /* Esto hace que el div wrapper sea invisible para el layout flexbox */
+}
+
+/* Opcional: Si quieres resaltar el input con error */
+.field_with_errors input,
+.field_with_errors select,
+.field_with_errors textarea {
+    border-color: #ef4444; /* Rojo para indicar error */
+    box-shadow: 0 0 0 1px #ef4444;
+}

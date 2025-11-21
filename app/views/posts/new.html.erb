@@ -14,6 +14,19 @@
     %>
     <%= form_with(model: @post, url: posts_path, method: :post, class: "space-y-6", local: true) do |form| %>
 
+      <% if @post.errors.any? %>
+        <div id="error_explanation" style="background-color: #7f1d1d; color: #fecaca; padding: 15px; border-radius: 6px; margin-bottom: 20px; border: 1px solid #991b1b;">
+          <h3 style="margin-top: 0; font-size: 1.1em; font-weight: bold;">
+            <%= "El siguiente campo no es válido:" %>
+          </h3>
+          <ul style="margin-bottom: 0; padding-left: 20px;">
+            <% @post.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
       <!-- Post Title Field -->
       <div class="form-field">
         <%= form.label :title, "Título del post:", class: "form-label" %>
