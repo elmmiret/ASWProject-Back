@@ -8,18 +8,31 @@ class HomeController < ApplicationController
   def index
     @subscribed_status = (params[:subscribed] == "false")
     @comments = []
+    @active_view = params[:view].presence || "posts"
 
     if params[:query].present?
-      @query = params[:query]
+        @query = params[:query]
 
-      search_scope = Post.includes(:user, :community).where("title LIKE ? OR content LIKE ?", "%#{@query}%", "%#{@query}%")
-      @posts = apply_post_sorting(search_scope)
+        search_scope = Post.includes(:user, :community).where("title LIKE ? OR content LIKE ?", "%#{@query}%", "%#{@query}%")
+        @posts = apply_post_sorting(search_scope)
 
-      @comments = Comment.includes(:user, :post, :replies).where(parent_id: nil).where("content LIKE ?", "%#{@query}%").order(created_at: :desc)
+        @comments = Comment.includes(:user, :post, :replies).where(parent_id: nil).where("content LIKE ?", "%#{@query}%").order(created_at: :desc)
     elsif current_user && @subscribed_status
-      subscribed_community_ids = current_user.subscribed_communities.pluck(:id)
-      subscribed_posts_scope = Post.includes(:user, :community).where(community_id: subscribed_community_ids)
-      @posts = apply_post_sorting(subscribed_posts_scope)
+        subscribed_community_ids = current_user.subscribed_communities.pluck(:id)
+        subscribed_posts_scope = Post.includes(:user, :community).where(community_id: subscribed_community_ids)
+        @posts = apply_post_sorting(subscribed_posts_scope)
+    end
+
+    if @active_view == "posts"
+      posts_scope = Post.includes(:user, :community)
+      @posts = apply_post_sorting(posts_scope)
+
+      # Only load comments for the combined feed view if a search query was active.
+      @comments = params[:query].present? ? apply_comment_sorting(comments_scope) : []
+    else
+      comments_scope = Comment.includes(:user, :post, :replies).where(parent_id: nil)
+      @comments = apply_comment_sorting(comments_scope)
+      @posts = []
     end
   end
 

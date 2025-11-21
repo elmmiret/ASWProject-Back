@@ -1,7 +1,40 @@
 <%#
   File: app/views/home/index.html.erb
-  Fix: The comment link helper is corrected to use post_comments_path(post).
+  Fix: Implemented view toggling for Publications and Comments using the 'view' URL parameter.
 %>
+
+<%# Determine the active view based on the URL parameter, default to 'posts' %>
+<% active_view = params[:view].presence || 'posts' %>
+<% is_search_active = @query.present? %>
+
+<%# --- Minimal Styling for Toggles (Place this in your main CSS file for better practice) --- %>
+<style>
+    .view-toggles {
+        display: flex;
+        gap: 0;
+        border-bottom: 2px solid #e0e0e0;
+        margin-bottom: 15px;
+    }
+    .view-toggle-btn {
+        padding: 8px 15px;
+        font-size: 16px;
+        font-weight: 500;
+        color: #555;
+        text-decoration: none;
+        transition: all 0.2s;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -2px; /* Pulls the border up to meet the parent's border-bottom */
+    }
+    .view-toggle-btn:hover {
+        color: #000;
+    }
+    .view-toggle-btn.active-view {
+        color: #252627ff;
+        font-weight: 700;
+        border-bottom: 2px solid #252627ff;
+    }
+</style>
+<%# --------------------------------------------------------------------------------------- %>
 
 <%# -------------------- MAIN CONTENT & LAYOUT -------------------- %>
 
@@ -9,16 +42,27 @@
     
     <div class="feed-column">
         <div class="feed-header-search">
-            <h2 style="color: #252627ff; font-size: 20px; margin: 0;">
-                <%# Si hay una búsqueda, muestra "Resultados". Si no, el título normal. %>
-                <% if @query.present? %>
-                    Resultados para "<%= @query %>"
-                <% else %>
-                    Publicaciones / Comentarios
-                <% end %>
-            </h2>
             
+            <%# The View Toggles (Buttons) %>
+            <div class="view-toggles">
+                <%= link_to 'Publicaciones', root_path(view: 'posts', query: @query, sort: params[:sort], subscribed: params[:subscribed]), 
+                    class: "view-toggle-btn #{active_view == 'posts' && !is_search_active ? 'active-view' : ''}" %>
+                
+                <%= link_to 'Comentarios', root_path(view: 'comments', query: @query, sort: params[:sort], subscribed: params[:subscribed]), 
+                    class: "view-toggle-btn #{active_view == 'comments' && !is_search_active ? 'active-view' : ''}" %>
+                    
+                <%# Display search results title if a query is active %>
+                <% if is_search_active %>
+                    <h2 style="color: #252627ff; font-size: 20px; margin-left: 20px;">
+                        Resultados para "<%= @query %>"
+                    </h2>
+                <% end %>
+            </div>
+
+
             <%= form_with(url: root_path, method: :get, class: "search-form") do |form| %>
+                <%# Preserve the current view in the search form to return to the correct tab %>
+                <%= form.hidden_field :view, value: active_view %> 
                 <div class="search-input-wrapper">
                     <%= form.text_field :query, 
                                         placeholder: "Buscar publicación y/o comentario . . .", 
@@ -35,7 +79,7 @@
             <% if current_user %>
                 <div class="d-flex align-items-center">
                     <span class="me-3 fw-bold" style="color: #252627ff;">Suscrito</span>
-                    <%= link_to root_path(subscribed: @subscribed_status), class: "btn p-0" do %>
+                    <%= link_to root_path(subscribed: @subscribed_status, view: active_view, query: @query, sort: params[:sort]), class: "btn p-0" do %>
                          <div class="form-check form-switch m-0">
                             <input class="form-check-input" type="checkbox" role="switch" id="postToggle" <%= 'checked' if @subscribed_status %>>
                             <label class="form-check-label visually-hidden" for="postToggle">Suscrito</label>
@@ -46,7 +90,7 @@
 
         </div>
 
-        <% if @query.present? %>
+        <% if is_search_active %>
         
             <h3 class="search-results-header">Publicaciones</h3>
             <% if @posts.empty? %>
@@ -71,15 +115,32 @@
             <% end %>
 
         <% else %>
-            <% if @posts.empty? %>
-                <div class="post-card" style="text-align: center; padding: 40px;">
-                    <p>No hay publicaciones. ¡Crea la primera!</p>
-                </div>
-            <% else %>
-                <% @posts.each do |post| %>
-                    <%= render 'posts/post', post: post %>
+            <%# --- Conditional rendering based on the active view (Non-search mode) --- %>
+
+            <% if active_view == 'posts' %>
+                <% if @posts.empty? %>
+                    <div class="post-card" style="text-align: center; padding: 40px;">
+                        <p>No hay publicaciones. ¡Crea la primera!</p>
+                    </div>
+                <% else %>
+                    <% @posts.each do |post| %>
+                        <%= render 'posts/post', post: post %>
+                    <% end %>
+                <% end %>
+
+            <% elsif active_view == 'comments' %>
+                <% if @comments.empty? %>
+                    <div class="post-card" style="text-align: center; padding: 40px;">
+                        <p>No hay comentarios para mostrar en el feed principal.</p>
+                    </div>
+                <% else %>
+                    <% @comments.each do |comment| %>
+                        <%= render 'comments/comment', comment: comment %>
+                    <% end %>
                 <% end %>
             <% end %>
+            
+            <%# --- End Conditional rendering --- %>
         <% end %>
     </div>
 </main>

@@ -12,7 +12,7 @@ class ApplicationController < ActionController::Base
     end
 
     def apply_post_sorting(scope, default_sort: "new")
-      # Define las etiquetas para el desplegable
+      # Define las etiquetas para el desplegable (Dropdown labels)
       @sort_options = {
         "new" => "Más nuevos primero",
         "old" => "Más antiguos primero",
@@ -20,10 +20,10 @@ class ApplicationController < ActionController::Base
         "comments" => "Más comentados"
       }
 
-      # Coge el parámetro 'sort' de la URL, o usa el valor por defecto
+      # Coge el parámetro 'sort' de la URL, o usa el valor por defecto (Gets the 'sort' param, or uses default)
       @sort_order = params.fetch(:sort, default_sort)
 
-      # Aplica la consulta a la base de datos según el caso
+      # Aplica la consulta a la base de datos según el caso (Applies the query based on the case)
       case @sort_order
       when "new"
         scope.order(created_at: :desc)
@@ -58,7 +58,8 @@ class ApplicationController < ActionController::Base
         scope.order(score: :desc)
       else
         @sort_order = default_sort
-        scope.order(score: :desc)
+        # FIX: Default sort ("new") should order by created_at: :desc
+        scope.order(created_at: :desc)
       end
     end
 end
