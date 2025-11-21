@@ -38,6 +38,7 @@
     <% end %>
 </div>
 
+<% if current_user.present? && @user == current_user %>
 <div class="user-saved-posts" style="margin-left: 88px; margin-right: 88px;">
     <h3 style="color: #000000ff">Favoritos</h3>
     
@@ -51,6 +52,7 @@
         <% end %>
     <% end %>
 </div>
+<% end %>
 
 <div class="user-comments">
     <h3 style="color: #000000ff">Comentarios</h3>
@@ -68,6 +70,7 @@
     
 </div>
 
+<% if current_user.present? && @user == current_user %>
 <div class="user-saved-posts" style="margin-left: 88px; margin-right: 88px;">
     <h3 style="color: #000000ff">Comentarios Favoritos</h3>
     
@@ -85,3 +88,4 @@
         <% end %>
     <% end %>
 </div>
+<% end %>
