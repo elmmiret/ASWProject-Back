@@ -73,3 +73,6 @@ gem "aws-sdk-s3", require: false
 
 # Language
 gem "rails-i18n"
+
+# Gem for robust URL validation in models
+gem "uri_validator"

@@ -25,4 +25,15 @@ class Post < ApplicationRecord
     #    - If the original width is <= 800, it does nothing.
     image.variant(resize_to_limit: [ MAX_WIDTH, nil ]).processed
   end
+
+  validates :url,
+    allow_blank: true,
+    uri: {
+      # We ensure the URL is absolute and uses a web protocol
+      format: {
+        with: %w[http https],
+        message: "must be a complete URL starting with http:// or https://"
+      },
+      allow_nil: false
+    }
 end
