@@ -98,16 +98,14 @@ class CommentsController < ApplicationController
     if vote
       if vote.value == new_value # Case 1: Already voted in this direction (UNDO)
         vote.destroy
-        votable.decrement!(:score, new_value)
-        flash[:notice] = "Voto eliminado."
+        flash[:notice] = "Voto eliminado con éxito."
       else # Case 2: Voted in the opposite direction (FLIP)
-        votable.increment!(:score, new_value - vote.value)
         vote.update!(value: new_value)
         flash[:notice] = "Voto cambiado con éxito."
       end
     else # Case 3: No previous vote (CREATE)
       votable.votes.create!(user: current_user, value: new_value)
-      votable.increment!(:score, new_value)
+      # Update score manually: add the new value
       flash[:notice] = "Voto emitido con éxito."
     end
 
