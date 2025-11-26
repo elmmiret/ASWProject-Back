@@ -92,19 +92,13 @@ class PostsController < ApplicationController
     if vote
       if vote.value == new_value # Case 1: Already voted in this direction (UNDO)
         vote.destroy
-        # Update score manually: subtract the removed value (e.g., 1 or -1)
-        votable.decrement!(:score, new_value)
         flash[:notice] = "Voto eliminado con éxito."
       else # Case 2: Voted in the opposite direction (FLIP)
-        # Update score: calculate difference (e.g., 1 - (-1) = 2) or (-1 - 1 = -2)
-        votable.increment!(:score, new_value - vote.value)
         vote.update!(value: new_value)
         flash[:notice] = "Voto cambiado con éxito."
       end
     else # Case 3: No previous vote (CREATE)
       votable.votes.create!(user: current_user, value: new_value)
-      # Update score manually: add the new value
-      votable.increment!(:score, new_value)
       flash[:notice] = "Voto emitido con éxito."
     end
 
