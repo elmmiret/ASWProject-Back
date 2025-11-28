@@ -1,7 +1,7 @@
 # config/routes.rb
 Rails.application.routes.draw do
-  mount Rswag::Ui::Engine => '/api-docs'
-  mount Rswag::Api::Engine => '/api-docs'
+  mount Rswag::Ui::Engine => "/api-docs"
+  mount Rswag::Api::Engine => "/api-docs"
 
   # --- API ROUTES ---
   namespace :api, defaults: { format: :json } do
@@ -9,7 +9,7 @@ Rails.application.routes.draw do
       resources :users, only: [ :show ] do
         get "me", on: :collection
       end
-      
+
       resources :communities, only: [ :index, :show, :create ] do
         post "subscribe", to: "subscriptions#create"
         delete "unsubscribe", to: "subscriptions#destroy"

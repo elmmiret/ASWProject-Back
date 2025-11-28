@@ -83,4 +83,4 @@ gem "rails-i18n"
 gem "uri_validator"
 
 # Gem for handling CORS
-gem 'rack-cors'
+gem "rack-cors"
