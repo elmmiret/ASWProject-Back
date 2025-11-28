@@ -4,4 +4,25 @@ class Vote < ApplicationRecord
 
   # Ensures value is either 1 (up) or -1 (down).
   validates :value, inclusion: { in: [ -1, 1 ] }
+
+  after_create { update_votable_score(self.value) }
+
+  after_update do
+    if saved_change_to_value?
+      old_value = saved_change_to_value[0]
+      new_value = self.value
+      difference = new_value - old_value
+      update_votable_score(difference)
+    end
+  end
+
+  after_destroy { update_votable_score(-self.value) }
+
+  private
+
+  def update_votable_score(change)
+    # The votable (Post or Comment) increments/decrements its score column
+    # by the change amount (e.g., 1, -1, 2, or -2).
+    votable.update_column(:score, votable.score + change)
+  end
 end
