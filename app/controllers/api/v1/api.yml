@@ -1,0 +1,370 @@
+openapi: 3.0.0
+info:
+  title: ASW Project API
+  description: API completa para la gestión de usuarios, comunidades, posts, comentarios y acciones sociales.
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+    description: Servidor de Desarrollo
+  - url: https://projecte-asw.onrender.com
+    description: Servidor de Producción
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-Api-Key
+      description: Tu clave de API personal.
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        avatar_url:
+          type: string
+          nullable: true
+    Community:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          description: Identificador único (ej. 'ruby')
+        title:
+          type: string
+        user:
+          $ref: '#/components/schemas/User'
+    Post:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        content:
+          type: string
+        url:
+          type: string
+          nullable: true
+        score:
+          type: integer
+        comments_count:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        user:
+          $ref: '#/components/schemas/User'
+        community:
+          type: object
+          properties:
+            name:
+              type: string
+            title:
+              type: string
+    Comment:
+      type: object
+      properties:
+        id:
+          type: integer
+        content:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        user_id:
+          type: integer
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+        errors:
+          type: array
+          items:
+            type: string
+
+security:
+  - ApiKeyAuth: []
+
+paths:
+  # --- USUARIOS ---
+  /api/v1/users/me:
+    get:
+      summary: Perfil del usuario actual
+      tags: [Users]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          description: No autorizado
+
+  /api/v1/users/{id}:
+    get:
+      summary: Obtener usuario por ID
+      tags: [Users]
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '404':
+          description: Usuario no encontrado
+
+  # --- COMUNIDADES ---
+  /api/v1/communities:
+    get:
+      summary: Listar todas las comunidades
+      tags: [Communities]
+      responses:
+        '200':
+          description: Lista de comunidades
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Community'
+
+  /api/v1/communities/{id}:
+    get:
+      summary: Obtener una comunidad
+      description: Busca por el 'name' (identificador) de la comunidad.
+      tags: [Communities]
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+          description: El identificador 'name' de la comunidad (ej. 'ruby')
+      responses:
+        '200':
+          description: Detalles de la comunidad
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Community'
+        '404':
+          description: No encontrada
+
+  # --- SUSCRIPCIONES ---
+  /api/v1/communities/{community_id}/subscribe:
+    post:
+      summary: Suscribirse a una comunidad
+      tags: [Subscriptions]
+      parameters:
+        - in: path
+          name: community_id
+          schema:
+            type: string
+          required: true
+          description: El identificador 'name' de la comunidad
+      responses:
+        '200':
+          description: Suscrito con éxito
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  subscribed:
+                    type: boolean
+
+  /api/v1/communities/{community_id}/unsubscribe:
+    delete:
+      summary: Desuscribirse de una comunidad
+      tags: [Subscriptions]
+      parameters:
+        - in: path
+          name: community_id
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          description: Desuscrito con éxito
+        '404':
+          description: No estabas suscrito o comunidad no encontrada
+
+  # --- POSTS ---
+  /api/v1/posts:
+    get:
+      summary: Listar todos los posts
+      tags: [Posts]
+      responses:
+        '200':
+          description: Lista de posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Post'
+    post:
+      summary: Crear un post
+      tags: [Posts]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [post]
+              properties:
+                post:
+                  type: object
+                  required: [title, community_id]
+                  properties:
+                    title:
+                      type: string
+                    content:
+                      type: string
+                    url:
+                      type: string
+                    community_id:
+                      type: integer
+      responses:
+        '201':
+          description: Creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+        '422':
+          description: Error de validación
+
+  /api/v1/posts/{id}:
+    get:
+      summary: Obtener un post con comentarios
+      tags: [Posts]
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        '200':
+          description: Detalle del post
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Post'
+                  - type: object
+                    properties:
+                      comments:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Comment'
+
+  # --- COMENTARIOS ---
+  /api/v1/posts/{post_id}/comments:
+    get:
+      summary: Listar comentarios de un post
+      tags: [Comments]
+      parameters:
+        - in: path
+          name: post_id
+          schema:
+            type: integer
+          required: true
+      responses:
+        '200':
+          description: Lista de comentarios
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Comment'
+    post:
+      summary: Comentar en un post
+      tags: [Comments]
+      parameters:
+        - in: path
+          name: post_id
+          schema:
+            type: integer
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [comment]
+              properties:
+                comment:
+                  type: object
+                  required: [content]
+                  properties:
+                    content:
+                      type: string
+                    parent_id:
+                      type: integer
+                      description: ID del comentario padre (si es una respuesta)
+      responses:
+        '201':
+          description: Comentario creado
+        '422':
+          description: Error de validación
+
+  # --- GUARDADOS (SAVES) ---
+  /api/v1/saves:
+    post:
+      summary: Guardar (Favorito) un Post o Comentario
+      tags: [Saves]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                post_id:
+                  type: integer
+                comment_id:
+                  type: integer
+              description: Envía 'post_id' O 'comment_id', no ambos.
+      responses:
+        '200':
+          description: Elemento guardado
+    delete:
+      summary: Eliminar de guardados
+      tags: [Saves]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                post_id:
+                  type: integer
+                comment_id:
+                  type: integer
+      responses:
+        '200':
+          description: Eliminado de guardados
+        '404':
+          description: No encontrado en guardados
