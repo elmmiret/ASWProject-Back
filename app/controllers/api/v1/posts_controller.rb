@@ -1,6 +1,7 @@
 class Api::V1::PostsController < Api::V1::BaseController
-    # Requiere API Key solo para crear
-    before_action :authenticate_with_api_key, only: [ :create ]
+    before_action :authenticate_user_with_api_key!, only: [ :create, :update, :destroy, :upvote, :downvote ]
+    before_action :set_post, only: [ :show, :update, :destroy, :upvote, :downvote ]
+    before_action :authorize_user!, only: [ :update, :destroy ]
 
     # GET /api/v1/posts
     def index
@@ -13,15 +14,11 @@ class Api::V1::PostsController < Api::V1::BaseController
 
     # GET /api/v1/posts/:id
     def show
-      @post = Post.find(params[:id])
       render json: @post.as_json(include: :comments)
-    rescue ActiveRecord::RecordNotFound
-      render json: { error: "Post not found" }, status: :not_found
     end
 
     # POST /api/v1/posts
     def create
-      # Asocia el post al usuario dueño de la API Key (@current_user viene del BaseController)
       @post = @current_user.posts.new(post_params)
 
       if @post.save
@@ -31,9 +28,46 @@ class Api::V1::PostsController < Api::V1::BaseController
       end
     end
 
+    # PUT/PATCH /api/v1/posts/:id
+    def update
+      if @post.update(post_params)
+        render json: @post
+      else
+        render json: { errors: @post.errors.full_messages }, status: :unprocessable_entity
+      end
+    end
+
+    # DELETE /api/v1/posts/:id
+    def destroy
+      @post.destroy
+      head :no_content
+    end
+
+    def upvote
+      @post.upvote_by @current_user
+      render json: { message: "Upvoted" }
+    end
+
+    def downvote
+      @post.downvote_by @current_user
+      render json: { message: "Downvoted" }
+    end
+
     private
 
+    def set_post
+      @post = Post.find(params[:id])
+    rescue ActiveRecord::RecordNotFound
+      render json: { error: "Post not found" }, status: :not_found
+    end
+
+    def authorize_user!
+      unless @post.user == @current_user
+        render json: { error: "Forbidden" }, status: :forbidden
+      end
+    end
+
     def post_params
-      params.require(:post).permit(:title, :content, :url, :community_id)
+      params.require(:post).permit(:title, :content, :url, :community_id, :image)
     end
 end

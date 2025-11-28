@@ -1,35 +1,47 @@
 class Api::V1::SavesController < Api::V1::BaseController
-    before_action :authenticate_with_api_key
-    before_action :set_savable
+    before_action :authenticate_user_with_api_key!
 
-    # POST /api/v1/saves
-    # Body JSON: { "post_id": 1 } o { "comment_id": 2 }
+    # POST /api/v1/posts/:post_id/save
     def create
-      save = @current_user.saves.find_or_create_by(savable: @savable)
-      render json: { message: "Item saved successfully", saved: true }, status: :ok
+      post = Post.find(params[:post_id])
+      save = @current_user.saves.find_or_create_by(savable: post)
+      render json: { message: "Post saved successfully", saved: true }, status: :ok
+    rescue ActiveRecord::RecordNotFound
+      render json: { error: "Post not found" }, status: :not_found
     end
 
-    # DELETE /api/v1/saves
+    # DELETE /api/v1/posts/:post_id/save
     def destroy
-      save = @current_user.saves.find_by(savable: @savable)
+      post = Post.find(params[:post_id])
+      save = @current_user.saves.find_by(savable: post)
       if save&.destroy
-        render json: { message: "Item unsaved successfully", saved: false }, status: :ok
+        render json: { message: "Post unsaved successfully", saved: false }, status: :ok
       else
         render json: { error: "Save not found" }, status: :not_found
       end
+    rescue ActiveRecord::RecordNotFound
+      render json: { error: "Post not found" }, status: :not_found
     end
 
-    private
+    # POST /api/v1/comments/:id/save
+    def create_comment
+      comment = Comment.find(params[:id])
+      save = @current_user.saves.find_or_create_by(savable: comment)
+      render json: { message: "Comment saved successfully", saved: true }, status: :ok
+    rescue ActiveRecord::RecordNotFound
+      render json: { error: "Comment not found" }, status: :not_found
+    end
 
-    def set_savable
-      if params[:post_id]
-        @savable = Post.find(params[:post_id])
-      elsif params[:comment_id]
-        @savable = Comment.find(params[:comment_id])
+    # DELETE /api/v1/comments/:id/save
+    def destroy_comment
+      comment = Comment.find(params[:id])
+      save = @current_user.saves.find_by(savable: comment)
+      if save&.destroy
+        render json: { message: "Comment unsaved successfully", saved: false }, status: :ok
       else
-        render json: { error: "Missing post_id or comment_id parameter" }, status: :bad_request
+        render json: { error: "Save not found" }, status: :not_found
       end
     rescue ActiveRecord::RecordNotFound
-      render json: { error: "Item not found" }, status: :not_found
+      render json: { error: "Comment not found" }, status: :not_found
     end
 end

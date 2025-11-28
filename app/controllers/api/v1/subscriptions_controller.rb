@@ -1,5 +1,5 @@
 class Api::V1::SubscriptionsController < Api::V1::BaseController
-    before_action :authenticate_with_api_key
+    before_action :authenticate_user_with_api_key!
     before_action :set_community
 
     # POST /api/v1/communities/:community_name/subscribe

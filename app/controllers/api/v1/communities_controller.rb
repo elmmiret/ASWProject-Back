@@ -1,4 +1,6 @@
 class Api::V1::CommunitiesController < Api::V1::BaseController
+    before_action :authenticate_user_with_api_key!, only: [ :create ]
+
     # GET /api/v1/communities
     def index
       @communities = Community.all.order(name: :asc)
@@ -14,5 +16,23 @@ class Api::V1::CommunitiesController < Api::V1::BaseController
       })
     rescue ActiveRecord::RecordNotFound
       render json: { error: "Community not found" }, status: :not_found
+    end
+
+    # POST /api/v1/communities
+    def create
+      @community = Community.new(community_params)
+      @community.user = current_user
+
+      if @community.save
+        render json: @community, status: :created
+      else
+        render json: { errors: @community.errors.full_messages }, status: :unprocessable_entity
+      end
+    end
+
+    private
+
+    def community_params
+      params.require(:community).permit(:name, :description, :title)
     end
 end

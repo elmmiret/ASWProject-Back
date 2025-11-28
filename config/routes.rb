@@ -1,12 +1,37 @@
 # config/routes.rb
 Rails.application.routes.draw do
+  mount Rswag::Ui::Engine => '/api-docs'
+  mount Rswag::Api::Engine => '/api-docs'
+
   # --- API ROUTES ---
   namespace :api, defaults: { format: :json } do
     namespace :v1 do
-        resources :users, only: [ :show ] do
-          get "me", on: :collection
+      resources :users, only: [ :show ] do
+        get "me", on: :collection
+      end
+      
+      resources :communities, only: [ :index, :show, :create ] do
+        post "subscribe", to: "subscriptions#create"
+        delete "unsubscribe", to: "subscriptions#destroy"
+      end
+
+      resources :posts, only: [ :index, :show, :create, :update, :destroy ] do
+        member do
+          post "upvote"
+          post "downvote"
         end
-      # Other API resources ...
+        resources :comments, only: [ :create, :update, :destroy ]
+        resource :save, only: [ :create, :destroy ], controller: "saves"
+      end
+
+      resources :comments, only: [] do
+        member do
+          post "upvote"
+          post "downvote"
+          post "save", to: "saves#create_comment"
+          delete "save", to: "saves#destroy_comment"
+        end
+      end
     end
   end
 
