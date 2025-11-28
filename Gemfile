@@ -76,3 +76,6 @@ gem "rails-i18n"
 
 # Gem for robust URL validation in models
 gem "uri_validator"
+
+# Gem for handling CORS
+gem 'rack-cors'
