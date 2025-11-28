@@ -50,6 +50,11 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  gem "rspec-rails"
+  gem "rswag-api"
+  gem "rswag-ui"
+  gem "rswag-specs"
 end
 
 group :development do
@@ -78,4 +83,4 @@ gem "rails-i18n"
 gem "uri_validator"
 
 # Gem for handling CORS
-gem 'rack-cors'
+gem "rack-cors"

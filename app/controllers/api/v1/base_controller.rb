@@ -1,18 +1,33 @@
-class Api::V1::BaseController < ActionController::API
-    def authenticate_wih_api
-      api_key = request.headers["X-Api-Key"]
-      unless api_key.present?
-        render json: { error: "Missing api-key" }, status: :unauthorized
-        return
+module Api
+  module V1
+    class BaseController < ActionController::API
+      before_action :authenticate_user_with_api_key!
+
+      rescue_from ActiveRecord::RecordNotFound, with: :not_found
+      rescue_from ActionController::ParameterMissing, with: :bad_request
+
+      private
+
+      def authenticate_user_with_api_key!
+        api_key = request.headers["Authorization"]
+        @current_user = User.find_by(api_key: api_key)
+
+        unless @current_user
+          render json: { error: "Unauthorized" }, status: :unauthorized
+        end
       end
 
-      @user = User.find_by_api_key(api_key)
-
-      unless @user
-        render json: { error: "Invalid api-key" }, status: :not_found
-        return
+      def current_user
+        @current_user
       end
 
-      @current_api_user = @user
+      def not_found
+        render json: { error: "Not found" }, status: :not_found
+      end
+
+      def bad_request(exception)
+        render json: { error: exception.message }, status: :bad_request
+      end
     end
+  end
 end
