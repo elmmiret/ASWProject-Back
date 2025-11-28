@@ -8,6 +8,9 @@ class UsersController < ApplicationController
       User.increment_counter(:views, @user.id)
     end
 
+    @posts = apply_post_sorting(@user.posts)
+    @comments = apply_comment_sorting(@user.comments)
+
     @saved_posts = @user.saved_posts
                         .includes(:community, :user, :votes, image_attachment: :blob)
                         .order("saves.created_at DESC")

@@ -1,3 +1,36 @@
+<% active_view = params[:view].presence || 'posts' %>
+
+<%# --- Minimal Styling for Toggles (Place this in your main CSS file for better practice) --- %>
+<style>
+    .view-toggles {
+        display: flex;
+        gap: 0;
+        border-bottom: 2px solid #e0e0e0;
+        margin-bottom: 15px;
+    }
+    .view-toggle-btn {
+        padding: 8px 15px;
+        font-size: 16px;
+        font-weight: 500;
+        color: #555;
+        text-decoration: none;
+        transition: all 0.2s;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -2px; /* Pulls the border up to meet the parent's border-bottom */
+    }
+    .view-toggle-btn:hover {
+        color: #000;
+    }
+    .view-toggle-btn.active-view {
+        color: #252627ff;
+        font-weight: 700;
+        border-bottom: 2px solid #252627ff;
+    }
+</style>
+<%# --------------------------------------------------------------------------------------- %>
+
+<%# -------------------- MAIN CONTENT & LAYOUT -------------------- %>
+
 <% if @user.banner.attached? %>
     <div class="banner">
         <%= image_tag @user.profile_banner, class: "profile-banner-image" %> <br />
@@ -24,15 +57,30 @@
 
 <br />
 
+        <div class="feed-header-search">
+        <%# The View Toggles (Buttons) %>
+            <div class="view-toggles">
+                <%= link_to 'Publicaciones', user_path(view: 'posts', sort: params[:sort]), 
+                    class: "view-toggle-btn #{active_view == 'posts' ? 'active-view' : '' }" %>
+                
+                <%= link_to 'Comentarios', user_path(view: 'comments', sort: params[:sort]), 
+                    class: "view-toggle-btn #{active_view == 'comments' ? 'active-view' : '' }" %>
+            </div>
+            <%= render 'shared/sorter' %>
+        </div>
+
+        
+
+<% if active_view == 'posts' %>
+
 <div class="user-posts">
-    <h3 style="color: #000000ff">Publicaciones</h3>
 
     <% if @user.posts.empty? %>
         <div class="post-card" style="text-align: center; padding: 40px; display: block;">
             <p><%= @user.username %> no ha publicado nada!</p>
         </div>
     <% else %>
-        <% @user.posts.each do |post| %>
+        <% @posts.each do |post| %>
             <%= render 'posts/post', post: post %>
         <% end %>
     <% end %>
@@ -54,6 +102,8 @@
 </div>
 <% end %>
 
+<% elsif active_view == 'comments' %>
+
 <div class="user-comments">
     <h3 style="color: #000000ff">Comentarios</h3>
 
@@ -62,7 +112,7 @@
             <p><%= @user.username %> no ha comentado nada!</p>
         </div>
     <% else %>
-        <% @user.comments.each do |comment| %>
+        <% @comments.each do |comment| %>
             <%= render 'comments/comment', comment: comment, render_replies: false %>
         <% end %>
     <% end %>
@@ -88,4 +138,5 @@
         <% end %>
     <% end %>
 </div>
+<% end %>
 <% end %>
