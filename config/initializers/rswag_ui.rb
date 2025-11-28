@@ -4,5 +4,5 @@ Rswag::Ui.configure do |c|
   # endpoint and the second is a title that will be displayed in the document selector
   # NOTE: If you're using the rswag-api to serve this endpoint, you should include the
   # 'rswag-api' engine in your routes.rb
-  c.openapi_endpoint "/api-docs/v1/swagger.json", "API V1 Docs"
+  c.openapi_endpoint "/api-docs/api.yml", "API V1 Docs"
 end
