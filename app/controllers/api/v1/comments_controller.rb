@@ -3,6 +3,14 @@ class Api::V1::CommentsController < Api::V1::BaseController
     before_action :set_comment, only: [ :update, :destroy, :upvote, :downvote ]
     before_action :authorize_user!, only: [ :update, :destroy ]
 
+    def index
+      @post = Post.find_by(id: params[:post_id])
+      if @post
+      else
+        render json: { error: "Post not found" }, status: :not_found
+      end
+    end
+
     # POST /api/v1/posts/:post_id/comments
     def create
       post = Post.find(params[:post_id])
