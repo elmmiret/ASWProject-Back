@@ -1,6 +1,4 @@
 class Api::V1::UsersController < Api::V1::BaseController
-    before_action :authenticate_wih_api
-
     def show
       begin
         @user = User.find(params[:id])
@@ -11,6 +9,6 @@ class Api::V1::UsersController < Api::V1::BaseController
     end
 
     def me
-      render json: @current_api_user, status: :ok
+      render json: @current_user, status: :ok
     end
 end
