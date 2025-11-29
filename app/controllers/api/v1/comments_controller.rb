@@ -20,7 +20,7 @@ class Api::V1::CommentsController < Api::V1::BaseController
 
     # PUT/PATCH /api/v1/posts/:post_id/comments/:id
     def update
-      if @comment.update(comment_params)
+      if @comment.update(comment_content_param)
         render json: @comment
       else
         render json: { errors: @comment.errors.full_messages }, status: :unprocessable_entity
@@ -59,5 +59,9 @@ class Api::V1::CommentsController < Api::V1::BaseController
 
     def comment_params
       params.require(:comment).permit(:content, :parent_id)
+    end
+
+    def comment_content_param
+      params.require(:comment).permit(:content)
     end
 end

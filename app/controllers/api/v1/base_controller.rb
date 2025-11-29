@@ -9,7 +9,7 @@ module Api
       private
 
       def authenticate_user_with_api_key!
-        api_key = request.headers["Authorization"]
+        api_key = request.headers["x-api-key"]
         @current_user = User.find_by(api_key: api_key)
 
         unless @current_user
