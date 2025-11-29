@@ -89,3 +89,6 @@ gem "uri_validator"
 
 # Gem for handling CORS
 gem "rack-cors"
+
+# Serializer
+gem "active_model_serializers"

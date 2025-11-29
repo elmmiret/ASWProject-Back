@@ -5,7 +5,13 @@ class Api::V1::CommentsController < Api::V1::BaseController
 
     def index
       @post = Post.find_by(id: params[:post_id])
+
       if @post
+        @comments = @post.comments
+          .top_level
+          .includes(:user, replies: :user)
+
+        render json: @comments, each_serializer: CommentSerializer, include: "**", status: :ok
       else
         render json: { error: "Post not found" }, status: :not_found
       end
