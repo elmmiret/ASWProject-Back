@@ -3,6 +3,20 @@ class Api::V1::CommentsController < Api::V1::BaseController
     before_action :set_comment, only: [ :update, :destroy, :upvote, :downvote ]
     before_action :authorize_user!, only: [ :update, :destroy ]
 
+    def index
+      @post = Post.find_by(id: params[:post_id])
+
+      if @post
+        @comments = @post.comments
+          .top_level
+          .includes(:user, replies: :user)
+
+        render json: @comments, each_serializer: CommentSerializer, include: "**", status: :ok
+      else
+        render json: { error: "Post not found" }, status: :not_found
+      end
+    end
+
     # POST /api/v1/posts/:post_id/comments
     def create
       post = Post.find(params[:post_id])
@@ -20,7 +34,7 @@ class Api::V1::CommentsController < Api::V1::BaseController
 
     # PUT/PATCH /api/v1/posts/:post_id/comments/:id
     def update
-      if @comment.update(comment_params)
+      if @comment.update(comment_content_param)
         render json: @comment
       else
         render json: { errors: @comment.errors.full_messages }, status: :unprocessable_entity
@@ -59,5 +73,9 @@ class Api::V1::CommentsController < Api::V1::BaseController
 
     def comment_params
       params.require(:comment).permit(:content, :parent_id)
+    end
+
+    def comment_content_param
+      params.require(:comment).permit(:content)
     end
 end
