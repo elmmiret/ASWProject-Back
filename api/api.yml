@@ -12,21 +12,55 @@ paths:
       required: true
       schema:
         type: string
-    - name: x-api-key
-      in: header
-      description: API Key del usuario autenticado.
-      schema:
-        type: string
+    get:
+      summary: Retorna lista de comentarios
+      tags:
+      - Comments
+      parameters:
+      - name: x-api-key
+        in: header
+        description: API Key del usuario autenticado.
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Lista de comentarios encontrada y retornada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  comments:
+                    type: array
+                    description: Lista de comentarios de primer nivel
+                    items:
+                      "$ref": "#/components/schemas/Comment"
+                required:
+                - comments
     post:
       summary: Crea un comentario
       tags:
       - Comments
       security:
-      - api_key: []
-      parameters: []
+      - ApiKeyAuth: []
+      parameters:
+      - name: x-api-key
+        in: header
+        description: API Key del usuario autenticado.
+        required: true
+        schema:
+          type: string
       responses:
         '201':
           description: Comentario creado exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  comment:
+                    "$ref": "#/components/schemas/Comment"
         '400':
           description: Faltan parámetros o son inválidos
         '404':
@@ -47,6 +81,7 @@ paths:
                       description: Contenido del comentario (obligatorio)
                     parent_id:
                       type: integer
+                      nullable: true
                       description: ID del comentario padre (opcional, para respuestas)
                   required:
                   - content
@@ -192,6 +227,75 @@ components:
       type: apiKey
       name: x-api-key
       in: header
+  schemas:
+    Comment:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: ID único del comentario.
+          example: 101
+        content:
+          type: string
+          description: Contenido del comentario.
+          example: "¡Excelente análisis!"
+        created_at:
+          type: string
+          format: dateTime
+          description: Fecha de creación.
+        updated_at:
+          type: string
+          format: dateTime
+          description: Fecha de última actualización.
+        parent_id:
+          type: integer
+          nullable: true
+          description: ID del comentario padre (nulo si es de primer nivel).
+          example: 42
+        score:
+          type: integer
+          description: Puntuación total de votos.
+          example: 15
+        user:
+          "$ref": "#/components/schemas/User"
+          description: Autor del comentario.
+        replies:
+          type: array
+          description: Respuestas anidadas (recursivo).
+          items:
+            "$ref": "#/components/schemas/Comment"
+      required:
+      - id
+      - content
+      - created_at
+      - updated_at
+      - score
+      - user
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 5
+        full_name:
+          type: string
+          example: John Dough
+        email:
+          type: string
+          example: john@example.com
+        username:
+          type: string
+          example: john_doe
+        created_at:
+          type: string
+          format: dateTime
+        updated_at:
+          type: string
+          format: dateTime
+      required:
+      - id
+      - email
+      - username
 servers:
 - url: http://{defaultHost}
   variables:

@@ -9,21 +9,48 @@ RSpec.describe 'Comments API', type: :request do
   let(:post_record) { FactoryBot.create(:post, user: user, community: community) }
   let(:post_id) { post_record.id }
   let(:valid_comment_params) do
-    { comment: { content: "Este es un gran comentario de prueba.", parent_id: "" } }
+    { comment: { content: "Este es un comentario de prueba.", parent_id: "" } }
   end
 
   path '/api/v1/posts/{post_id}/comments' do
     # --- DOCUMENTACIÓN (Rswag Metadata) ---
     parameter name: :post_id, in: :path, type: :string, description: 'ID del Post al que pertenece el comentario.'
-    parameter name: 'x-api-key', in: :header, type: :string, description: 'API Key del usuario autenticado.'
+
+    get 'Retorna lista de comentarios' do
+      tags 'Comments'
+      consumes 'application/json'
+      produces 'application/json'
+      api_key_header(false)
+      response 200, 'Lista de comentarios encontrada y retornada' do
+        schema type: :object,
+          properties: {
+            comments: {
+              type: :array,
+              description: 'Lista de comentarios de primer nivel',
+              items: {
+                '$ref' => '#/components/schemas/Comment'
+              }
+            }
+          },
+          required: [ 'comments' ]
+
+        before { FactoryBot.create_list(:comment, 2, post: post_record) }
+
+        run_test! do
+          expect(response).to have_http_status(:ok)
+          expect(JSON.parse(response.body)['comments'].count).to eq(2)
+        end
+      end
+    end
 
     post 'Crea un comentario' do
       tags 'Comments'
       consumes 'application/json'
       produces 'application/json'
-      security [ { api_key: [] } ]
+      security [ { ApiKeyAuth: [] } ]
 
       # Metadata para describir el cuerpo de la petición (schema)
+      api_key_header(true)
       parameter name: :comment, in: :body, schema: {
         type: :object,
         properties: {
@@ -31,7 +58,7 @@ RSpec.describe 'Comments API', type: :request do
             type: :object,
             properties: {
               content: { type: :string, description: 'Contenido del comentario (obligatorio)' },
-              parent_id: { type: :integer, description: 'ID del comentario padre (opcional, para respuestas)' }
+              parent_id: { type: :integer, nullable: true, description: 'ID del comentario padre (opcional, para respuestas)' }
             },
             required: [ 'content' ]
           }
@@ -41,12 +68,19 @@ RSpec.describe 'Comments API', type: :request do
 
       # --- TEST 1: Creación exitosa (Código 201) ---
       response '201', 'Comentario creado exitosamente' do
+        schema type: :object,
+          properties: {
+            comment: {
+              '$ref' => '#/components/schemas/Comment'
+            }
+          }
         let(:comment) { valid_comment_params }
         let(:'x-api-key') { api_key }
 
         run_test! do
           expect(Comment.count).to eq(1)
-          expect(json_response['content']).to eq(valid_comment_params[:comment][:content])
+          expect(json_response['comment']['content']).to eq(valid_comment_params[:comment][:content])
+          expect(json_response['comment']['parent_id']).to eq(nil)
           expect(Comment.last.user).to eq(user)
           expect(Comment.last.post).to eq(post_record)
         end
