@@ -149,8 +149,24 @@ paths:
                       type: string
         '403':
           description: Prohibido (Usuario no es el dueño del comentario)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Forbidden
         '404':
           description: Commetario no encontrado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Comment not found
       requestBody:
         content:
           application/json:
@@ -167,6 +183,42 @@ paths:
                   - content
               required:
               - comment
+    delete:
+      summary: Eliminar un comentario
+      tags:
+      - Comments
+      security:
+      - ApiKeyAuth: []
+      parameters:
+      - name: x-api-key
+        in: header
+        description: API Key del usuario autenticado.
+        required: true
+        schema:
+          type: string
+      responses:
+        '204':
+          description: Comentario eliminaddo
+        '403':
+          description: Prohibido (Usuario no es el dueño del comentario)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Forbidden
+        '404':
+          description: Commetario no encontrado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Comment not found
   "/api/v1/communities":
     get:
       summary: list communities

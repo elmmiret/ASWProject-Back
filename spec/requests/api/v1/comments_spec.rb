@@ -225,6 +225,11 @@ RSpec.describe 'Comments API', type: :request do
       end
 
       response '403', 'Prohibido (Usuario no es el dueño del comentario)' do
+        schema type: :object,
+          properties: {
+            error: { type: :string, example: "Forbidden" }
+          }
+
         let(:other_user) { FactoryBot.create(:user) }
         let!(:existing_comment) { FactoryBot.create(:comment, post: post_record, user: other_user) }
         let(:id) { existing_comment.id }
@@ -245,16 +250,88 @@ RSpec.describe 'Comments API', type: :request do
         let(:'x-api-key') { api_key }
 
         run_test! do
+          expect(response).to have_http_status(:not_found)
           expect(json_response['error']).to eq("Post not found")
         end
       end
 
       response '404', 'Commetario no encontrado' do
+        schema type: :object,
+          properties: {
+            error: { type: :string, example: "Comment not found" }
+          }
+
         let(:id) { -1 }
         let(:comment) { valid_comment_params }
         let(:'x-api-key') { api_key }
 
         run_test! do
+          expect(response).to have_http_status(:not_found)
+          expect(json_response['error']).to eq("Comment not found")
+        end
+      end
+    end
+
+    delete 'Eliminar un comentario' do
+      tags 'Comments'
+      consumes 'application/json'
+      produces 'application/json'
+      security [ { ApiKeyAuth: [] } ]
+      api_key_header(true)
+
+      let!(:existing_comment) { FactoryBot.create(:comment, post: post_record, user: user) }
+
+      response '204', 'Comentario eliminaddo' do
+        let(:id) { existing_comment.id }
+        let(:'x-api-key') { api_key }
+
+        run_test! do
+          expect(response).to have_http_status(:no_content)
+        end
+      end
+
+      response '403', 'Prohibido (Usuario no es el dueño del comentario)' do
+        schema type: :object,
+          properties: {
+            error: { type: :string, example: "Forbidden" }
+          }
+
+        let(:other_user) { FactoryBot.create(:user) }
+        let!(:other_comment) { FactoryBot.create(:comment, post: post_record, user: other_user) }
+        let(:id) { other_comment.id }
+        let(:'x-api-key') { api_key }
+
+        run_test! do
+          expect(response).to have_http_status(:forbidden)
+          expect(json_response['error']).to include("Forbidden")
+        end
+      end
+
+      response '404', 'Post no encontrado' do
+        schema type: :object,
+          properties: {
+            error: { type: :string, example: "Post not found" }
+          }
+        let(:post_id) { 0 } # Usamos un ID que no existe
+        let(:id) { existing_comment.id }
+        let(:'x-api-key') { api_key }
+
+        run_test! do
+          expect(response).to have_http_status(:not_found)
+          expect(json_response['error']).to eq("Post not found")
+        end
+      end
+
+      response '404', 'Commetario no encontrado' do
+        schema type: :object,
+          properties: {
+            error: { type: :string, example: "Comment not found" }
+          }
+        let(:id) { -1 }
+        let(:'x-api-key') { api_key }
+
+        run_test! do
+          expect(response).to have_http_status(:not_found)
           expect(json_response['error']).to eq("Comment not found")
         end
       end
