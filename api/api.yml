@@ -13,7 +13,7 @@ paths:
       schema:
         type: string
     get:
-      summary: Retorna lista de comentarios
+      summary: Lista de comentarios de un post
       tags:
       - Comments
       parameters:
@@ -38,6 +38,18 @@ paths:
                       "$ref": "#/components/schemas/Comment"
                 required:
                 - comments
+        '404':
+          description: Post no encontrado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Post not found
+                required:
+                - error
     post:
       summary: Crea un comentario
       tags:

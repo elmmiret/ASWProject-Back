@@ -16,11 +16,12 @@ RSpec.describe 'Comments API', type: :request do
     # --- DOCUMENTACIÓN (Rswag Metadata) ---
     parameter name: :post_id, in: :path, type: :string, description: 'ID del Post al que pertenece el comentario.'
 
-    get 'Retorna lista de comentarios' do
+    get 'Lista de comentarios de un post' do
       tags 'Comments'
       consumes 'application/json'
       produces 'application/json'
       api_key_header(false)
+
       response 200, 'Lista de comentarios encontrada y retornada' do
         schema type: :object,
           properties: {
@@ -39,6 +40,21 @@ RSpec.describe 'Comments API', type: :request do
         run_test! do
           expect(response).to have_http_status(:ok)
           expect(JSON.parse(response.body)['comments'].count).to eq(2)
+        end
+      end
+
+      response 404, 'Post no encontrado' do
+        let(:post_id) { 99999 }
+
+        schema type: :object,
+          properties: {
+            error: { type: :string, example: "Post not found" }
+          },
+          required: [ 'error' ]
+
+        run_test! do
+          expect(response).to have_http_status(:not_found)
+          expect(JSON.parse(response.body)['error']).to eq("Post not found")
         end
       end
     end
