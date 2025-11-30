@@ -1,11 +1,12 @@
 class Api::V1::CommentsController < Api::V1::BaseController
   rescue_from ActiveRecord::RecordNotFound, with: :not_found
+  rescue_from ActionController::ParameterMissing, with: :validation_error
   before_action :authenticate_user_with_api_key!, only: [ :create, :update, :destroy, :upvote, :downvote ]
   before_action :set_comment, only: [ :update, :destroy, :upvote, :downvote ]
   before_action :authorize_user!, only: [ :update, :destroy ]
 
   def index
-    @post = Post.find_by(id: params[:post_id])
+    @post = Post.find(params[:post_id])
 
     @comments = @post.comments
         .top_level
@@ -23,19 +24,17 @@ class Api::V1::CommentsController < Api::V1::BaseController
     if comment.save
       render json: comment, status: :created
     else
-      render json: { errors: comment.errors.full_messages }, status: :unprocessable_entity
+      render json: { errors: comment.errors.full_messages }, status: :unprocessable_content
     end
-  rescue ActiveRecord::RecordNotFound
-    render json: { error: "Post not found" }, status: :not_found
   end
 
   # PUT/PATCH /api/v1/posts/:post_id/comments/:id
   def update
     _ = Post.find(params[:post_id])
     if @comment.update(comment_content_param)
-      render json: @comment
+      render json: @comment, status: :ok
     else
-      render json: { errors: @comment.errors.full_messages }, status: :unprocessable_entity
+      render json: { errors: @comment.errors.full_messages }, status: :unprocessable_content
     end
   end
 
@@ -72,6 +71,10 @@ class Api::V1::CommentsController < Api::V1::BaseController
     resource_name = exception.model.underscore.humanize rescue "Resource"
 
     render json: { error: "#{resource_name} not found" }, status: :not_found
+  end
+
+  def validation_error(exception)
+    render json: { errors: [ exception.message ] }, status: :unprocessable_content
   end
 
   def comment_params

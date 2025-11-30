@@ -39,7 +39,7 @@ RSpec.describe 'Comments API', type: :request do
 
         run_test! do
           expect(response).to have_http_status(:ok)
-          expect(JSON.parse(response.body)['comments'].count).to eq(2)
+          expect(json_response['comments'].count).to eq(2)
         end
       end
 
@@ -54,7 +54,7 @@ RSpec.describe 'Comments API', type: :request do
 
         run_test! do
           expect(response).to have_http_status(:not_found)
-          expect(JSON.parse(response.body)['error']).to eq("Post not found")
+          expect(json_response['error']).to eq("Post not found")
         end
       end
     end
@@ -103,13 +103,14 @@ RSpec.describe 'Comments API', type: :request do
       end
 
       # --- TEST 2: Falla por falta de contenido (Código 422) ---
-      response '400', 'Faltan parámetros o son inválidos' do
+      response '422', 'Faltan parámetros o son inválidos' do
         let(:comment) { {} } # Contenido vacío
         let(:'x-api-key') { api_key }
 
         run_test! do
-          expect(json_response).to have_key('error')
-          expect(json_response['error']).to include("param is missing or the value is empty or invalid: comment")
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(json_response).to have_key('errors')
+          expect(json_response['errors']).to include("param is missing or the value is empty or invalid: comment")
         end
       end
 
@@ -141,6 +142,120 @@ RSpec.describe 'Comments API', type: :request do
 
         run_test! do
           expect(response).to have_http_status(:unauthorized)
+        end
+      end
+    end
+  end
+
+  path '/api/v1/posts/{post_id}/comments/{id}' do
+    parameter name: :post_id, in: :path, type: :string, description: 'ID del Post al que pertenece el comentario.'
+    parameter name: :id, in: :path, type: :string, description: 'ID del comentario.'
+
+    patch 'Editar un comentario' do
+      tags 'Comments'
+      consumes 'application/json'
+      produces 'application/json'
+      security [ { ApiKeyAuth: [] } ]
+      api_key_header(true)
+      parameter name: :comment, in: :body, schema: {
+        type: :object,
+        properties: {
+          comment: {
+            type: :object,
+            properties: {
+              content: { type: :string, description: 'Nuevo contenido del comentario (obligatorio)' }
+            },
+            required: [ 'content' ]
+          }
+        },
+        required: [ 'comment' ]
+      }
+
+      response '200', 'Comentario actualizado exitosamente' do
+        schema type: :object,
+          properties: {
+            comment: {
+              '$ref' => '#/components/schemas/Comment'
+            }
+          }
+        let!(:existing_comment) { FactoryBot.create(:comment, post: post_record, user: user) }
+        let(:id) { existing_comment.id }
+        let(:comment) { { comment: { content: 'Contenido Actualizado' } } }
+        let(:'x-api-key') { api_key }
+
+        run_test! do
+          expect(response).to have_http_status(:ok)
+          expect(json_response['comment']['content']).to eq('Contenido Actualizado')
+          expect(Comment.last.content).to eq('Contenido Actualizado')
+        end
+      end
+
+      response '422', 'Faltan parámetros o son inválidos (Comment vacío)' do
+        schema type: :object,
+          properties: {
+            errors: { type: :array, items: { type: :string } }
+          }
+        let!(:existing_comment) { FactoryBot.create(:comment, post: post_record, user: user) }
+        let(:id) { existing_comment.id }
+        let(:comment) { { comment: {} } }
+        let(:'x-api-key') { api_key }
+
+        run_test! do
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(json_response).to have_key('errors')
+          expect(json_response['errors']).to include("param is missing or the value is empty or invalid: comment")
+        end
+      end
+
+      response '422', 'Contenido no procesable (Contenido vacío)' do
+        schema type: :object,
+          properties: {
+            errors: { type: :array, items: { type: :string } }
+          }
+        let!(:existing_comment) { FactoryBot.create(:comment, post: post_record, user: user) }
+        let(:id) { existing_comment.id }
+        let(:comment) { { comment: { content: '' } } }
+        let(:'x-api-key') { api_key }
+
+        run_test! do
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(json_response).to have_key('errors')
+          expect(json_response['errors']).to include("Content no puede estar en blanco")
+        end
+      end
+
+      response '403', 'Prohibido (Usuario no es el dueño del comentario)' do
+        let(:other_user) { FactoryBot.create(:user) }
+        let!(:existing_comment) { FactoryBot.create(:comment, post: post_record, user: other_user) }
+        let(:id) { existing_comment.id }
+        let(:comment) { { comment: { content: 'Mi comentario' } } }
+        let(:'x-api-key') { api_key }
+
+        run_test! do
+          expect(response).to have_http_status(:forbidden)
+          expect(json_response['error']).to include("Forbidden")
+        end
+      end
+
+      response '404', 'Post no encontrado' do
+        let(:post_id) { 0 } # Usamos un ID que no existe
+        let!(:existing_comment) { FactoryBot.create(:comment, post: post_record, user: user) }
+        let(:id) { existing_comment.id }
+        let(:comment) { valid_comment_params }
+        let(:'x-api-key') { api_key }
+
+        run_test! do
+          expect(json_response['error']).to eq("Post not found")
+        end
+      end
+
+      response '404', 'Commetario no encontrado' do
+        let(:id) { -1 }
+        let(:comment) { valid_comment_params }
+        let(:'x-api-key') { api_key }
+
+        run_test! do
+          expect(json_response['error']).to eq("Comment not found")
         end
       end
     end

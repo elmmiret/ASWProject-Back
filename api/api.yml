@@ -73,7 +73,7 @@ paths:
                 properties:
                   comment:
                     "$ref": "#/components/schemas/Comment"
-        '400':
+        '422':
           description: Faltan parámetros o son inválidos
         '404':
           description: Post no encontrado
@@ -95,6 +95,74 @@ paths:
                       type: integer
                       nullable: true
                       description: ID del comentario padre (opcional, para respuestas)
+                  required:
+                  - content
+              required:
+              - comment
+  "/api/v1/posts/{post_id}/comments/{id}":
+    parameters:
+    - name: post_id
+      in: path
+      description: ID del Post al que pertenece el comentario.
+      required: true
+      schema:
+        type: string
+    - name: id
+      in: path
+      description: ID del comentario.
+      required: true
+      schema:
+        type: string
+    patch:
+      summary: Editar un comentario
+      tags:
+      - Comments
+      security:
+      - ApiKeyAuth: []
+      parameters:
+      - name: x-api-key
+        in: header
+        description: API Key del usuario autenticado.
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Comentario actualizado exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  comment:
+                    "$ref": "#/components/schemas/Comment"
+        '422':
+          description: Contenido no procesable (Contenido vacío)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
+        '403':
+          description: Prohibido (Usuario no es el dueño del comentario)
+        '404':
+          description: Commetario no encontrado
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                comment:
+                  type: object
+                  properties:
+                    content:
+                      type: string
+                      description: Nuevo contenido del comentario (obligatorio)
                   required:
                   - content
               required:
