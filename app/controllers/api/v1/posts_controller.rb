@@ -5,7 +5,8 @@ class Api::V1::PostsController < Api::V1::BaseController
 
     # GET /api/v1/posts
     def index
-      @posts = Post.all.order(created_at: :desc)
+      @posts = Post.all
+      @posts = apply_post_sorting(@posts)
       render json: @posts.as_json(include: {
         user: { only: [ :username, :avatar_url ] },
         community: { only: [ :name, :title ] }

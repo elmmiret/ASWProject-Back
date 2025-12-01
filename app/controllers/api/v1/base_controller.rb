@@ -28,6 +28,38 @@ module Api
       def bad_request(exception)
         render json: { error: exception.message }, status: :bad_request
       end
+
+      def apply_post_sorting(scope, default_sort: "new")
+        sort_order = params.fetch(:sort, default_sort)
+
+        case sort_order
+        when "new"
+          scope.order(created_at: :desc)
+        when "old"
+          scope.order(created_at: :asc)
+        when "top"
+          scope.order(score: :desc)
+        when "comments"
+          scope.order(comments_count: :desc)
+        else
+          scope.order(created_at: :desc)
+        end
+      end
+
+      def apply_comment_sorting(scope, default_sort: "new")
+        sort_order = params.fetch(:sort, default_sort)
+
+        case sort_order
+        when "new"
+          scope.order(created_at: :desc)
+        when "old"
+          scope.order(created_at: :asc)
+        when "top"
+          scope.order(score: :desc)
+        else
+          scope.order(created_at: :desc)
+        end
+      end
     end
   end
 end

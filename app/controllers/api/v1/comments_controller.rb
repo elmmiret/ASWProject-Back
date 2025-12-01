@@ -7,12 +7,10 @@ class Api::V1::CommentsController < Api::V1::BaseController
 
   def index
     @post = Post.find(params[:post_id])
+    @comments = @post.comments.where(parent_id: nil)
+    @comments = apply_comment_sorting(@comments)
 
-    @comments = @post.comments
-        .top_level
-        .includes(:user, replies: :user)
-
-    render json: @comments, each_serializer: CommentSerializer, include: "**", status: :ok
+    render json: @comments, include: "**", status: :ok
   end
 
   # POST /api/v1/posts/:post_id/comments

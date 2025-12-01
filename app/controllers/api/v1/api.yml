@@ -8,6 +8,7 @@ servers:
     description: Servidor de Desarrollo
   - url: https://projecte-asw.onrender.com
     description: Servidor de Producción
+
 components:
   securitySchemes:
     ApiKeyAuth:
@@ -15,6 +16,7 @@ components:
       in: header
       name: X-Api-Key
       description: Tu clave de API personal.
+  
   schemas:
     User:
       type: object
@@ -144,8 +146,8 @@ paths:
 
   /api/v1/communities/{id}:
     get:
-      summary: Obtener una comunidad
-      description: Busca por el 'name' (identificador) de la comunidad.
+      summary: Obtener una comunidad y sus posts
+      description: Busca por el 'name' (identificador) de la comunidad y devuelve sus posts.
       tags: [Communities]
       parameters:
         - in: path
@@ -154,13 +156,31 @@ paths:
             type: string
           required: true
           description: El identificador 'name' de la comunidad (ej. 'ruby')
+        
+        # --- DESPLEGABLE DE ORDENACIÓN (POSTS) ---
+        - in: query
+          name: sort
+          description: Ordenar los posts de la comunidad
+          schema:
+            type: string
+            enum: [new, old, top, comments]
+            default: new
+        # -----------------------------------------
+
       responses:
         '200':
-          description: Detalles de la comunidad
+          description: Detalles de la comunidad con posts
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Community'
+                allOf:
+                  - $ref: '#/components/schemas/Community'
+                  - type: object
+                    properties:
+                      posts:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Post'
         '404':
           description: No encontrada
 
@@ -210,6 +230,16 @@ paths:
     get:
       summary: Listar todos los posts
       tags: [Posts]
+      parameters:
+        # --- DESPLEGABLE DE ORDENACIÓN (POSTS) ---
+        - in: query
+          name: sort
+          description: Criterio de ordenación
+          schema:
+            type: string
+            enum: [new, old, top, comments]
+            default: new
+        # -----------------------------------------
       responses:
         '200':
           description: Lista de posts
@@ -288,6 +318,17 @@ paths:
           schema:
             type: integer
           required: true
+        
+        # --- DESPLEGABLE DE ORDENACIÓN (COMENTARIOS) ---
+        - in: query
+          name: sort
+          description: Criterio de ordenación
+          schema:
+            type: string
+            enum: [top, new, old]
+            default: top
+        # -----------------------------------------------
+
       responses:
         '200':
           description: Lista de comentarios
