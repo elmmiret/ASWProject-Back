@@ -5,3 +5,5 @@
 
 * Aplicació  desplegada a Render: https://projecte-asw.onrender.com
 
+* Comanda per a desplegar el Swagger: bundle exec rake rswag:specs:swaggerize
+* Swagger: http://localhost:3000/api-docs/index.html

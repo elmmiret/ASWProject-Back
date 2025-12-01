@@ -221,14 +221,37 @@ paths:
                     example: Comment not found
   "/api/v1/communities":
     get:
-      summary: list communities
+      summary: Listar todas las comunidades
       tags:
       - Communities
       responses:
         '200':
           description: successful
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    title:
+                      type: string
+                    description:
+                      type: string
+                    user_id:
+                      type: integer
+                    created_at:
+                      type: string
+                      format: date
+                    updated_at:
+                      type: string
+                      format: date
     post:
-      summary: create community
+      summary: Crear una comunidad
       tags:
       - Communities
       security:
@@ -236,9 +259,7 @@ paths:
       parameters: []
       responses:
         '201':
-          description: created
-        '401':
-          description: unauthorized
+          description: community created
         '422':
           description: unprocessable entity
       requestBody:
@@ -249,10 +270,13 @@ paths:
               properties:
                 name:
                   type: string
+                  example: ruby_devs
                 title:
                   type: string
+                  example: Ruby Developers
                 description:
                   type: string
+                  example: Comunidad para desarrolladores de Ruby
               required:
               - name
               - title
@@ -260,11 +284,12 @@ paths:
     parameters:
     - name: id
       in: path
+      description: 'Nombre único de la comunidad (ej: ruby)'
       required: true
       schema:
         type: string
     get:
-      summary: show community
+      summary: Ver detalles de una comunidad
       tags:
       - Communities
       responses:
@@ -272,6 +297,35 @@ paths:
           description: successful
         '404':
           description: not found
+    put:
+      summary: Actualizar una comunidad
+      tags:
+      - Communities
+      security:
+      - ApiKeyAuth: []
+      parameters: []
+      responses:
+        '200':
+          description: successful
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+    delete:
+      summary: Eliminar una comunidad
+      tags:
+      - Communities
+      security:
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          description: successful
   "/api/v1/posts":
     get:
       summary: list posts
