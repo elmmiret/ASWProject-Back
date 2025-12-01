@@ -50,20 +50,20 @@
           <% end %>
 
           <div style="display: flex; gap: 10px; width: 100%;">
-              <%# 🚨 CRITICAL FIX: Add these input fields back %>
-              <%= f.text_area :content, placeholder: "En que estas pensando?", 
+
+              <%= f.text_area :content, placeholder: "En qué estas pensando?", 
                   style: "flex-grow: 1; min-height: 40px; max-height: 40px; padding: 10px; border: 1px solid #374151; border-radius: 4px; background-color: #b5bccaff; color: #000000ff;" %>
 
               <%= f.submit "Post", 
                   style: "padding: 15px 15px; background-color: #4da6ff; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; align-self: flex-start;" %>
           </div>
-          <% end %>
+      <% end %>
     </div>
   </div>
 <% else %>
     <div class="fixed-comment-input-container">
-        <p style="color: #9ca3af; text-align: center; padding: 10px 0;">
-            <%= link_to "Log in", new_user_session_path, style: "color: #4da6ff;" %> to leave a comment.
+        <p style="color: #3d3f42; text-align: center; padding: 10px 0;">
+            <%= link_to "Inicia sesión", new_user_session_path, style: "color: #001831;" %> para dejar un comentario
         </p>
     </div>
 <% end %>
