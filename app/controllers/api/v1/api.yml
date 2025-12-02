@@ -144,28 +144,18 @@ paths:
                 items:
                   $ref: '#/components/schemas/Community'
 
-  /api/v1/communities/{id}:
+  /api/v1/communities/{community_name}:
     get:
       summary: Obtener una comunidad y sus posts
       description: Busca por el 'name' (identificador) de la comunidad y devuelve sus posts.
       tags: [Communities]
       parameters:
         - in: path
-          name: id
+          name: community_name
           schema:
             type: string
           required: true
           description: El identificador 'name' de la comunidad (ej. 'ruby')
-        
-        # --- DESPLEGABLE DE ORDENACIÓN (POSTS) ---
-        - in: query
-          name: sort
-          description: Ordenar los posts de la comunidad
-          schema:
-            type: string
-            enum: [new, old, top, comments]
-            default: new
-        # -----------------------------------------
 
       responses:
         '200':
@@ -185,13 +175,13 @@ paths:
           description: No encontrada
 
   # --- SUSCRIPCIONES ---
-  /api/v1/communities/{community_id}/subscribe:
+  /api/v1/communities/{community_name}/subscribe:
     post:
       summary: Suscribirse a una comunidad
       tags: [Subscriptions]
       parameters:
         - in: path
-          name: community_id
+          name: community_name
           schema:
             type: string
           required: true
@@ -209,13 +199,13 @@ paths:
                   subscribed:
                     type: boolean
 
-  /api/v1/communities/{community_id}/unsubscribe:
+  /api/v1/communities/{community_name}/unsubscribe:
     delete:
       summary: Desuscribirse de una comunidad
       tags: [Subscriptions]
       parameters:
         - in: path
-          name: community_id
+          name: community_name
           schema:
             type: string
           required: true
