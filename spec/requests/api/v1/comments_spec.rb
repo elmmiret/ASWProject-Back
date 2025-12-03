@@ -147,8 +147,7 @@ RSpec.describe 'Comments API', type: :request do
     end
   end
 
-  path '/api/v1/posts/{post_id}/comments/{id}' do
-    parameter name: :post_id, in: :path, type: :string, description: 'ID del Post al que pertenece el comentario.'
+  path '/api/v1/posts/comments/{id}' do
     parameter name: :id, in: :path, type: :string, description: 'ID del comentario.'
 
     patch 'Editar un comentario' do
