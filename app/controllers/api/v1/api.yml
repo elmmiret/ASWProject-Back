@@ -252,18 +252,26 @@ paths:
             schema:
               type: object
               properties:
-                title:
+                'post[title]':
                   type: string
-                content:
+                  description: titulo de la publicación
+                'post[community_id]':
                   type: string
-                community_id:
+                  description: comunidad de la que forma parte la publicación
+                'post[url]':
                   type: string
-                image:
+                  description: URL linqueado con la publicación
+                'post[image]':
                   type: string
                   format: binary
+                  description: imagen asociada con la publicación
+                'post[content]':
+                  type: string
+                  description: cuerpo de la publicación
               required:
-              - title
-              - community_id
+              - post[title]
+              - post[community_id]
+              - post[content]
   "/api/v1/posts/{id}":
     parameters:
     - name: id
@@ -294,18 +302,26 @@ paths:
             schema:
               type: object
               properties:
-                title:
+                'post[title]':
                   type: string
-                content:
+                  description: titulo de la publicación
+                'post[community_id]':
                   type: string
-                community_id:
+                  description: comunidad de la que forma parte la publicación
+                'post[url]':
                   type: string
-                image:
+                  description: URL linqueado con la publicación
+                'post[image]':
                   type: string
                   format: binary
+                  description: imagen asociada con la publicación
+                'post[content]':
+                  type: string
+                  description: cuerpo de la publicación
               required:
-              - title
-              - community_id
+              - post[title]
+              - post[community_id]
+              - post[content]
     delete:
       summary: delete post
       tags:
@@ -315,7 +331,34 @@ paths:
       responses:
         '204':
           description: no content
-
+  "/api/v1/posts/{id}/upvote":
+    post:
+      summary: Hacer upvote a una publicación
+      tags: [Posts]
+      parameters:
+        - in: path
+          name: id
+          required: true # <--- Place 'required' here
+          schema:
+            type: integer # <--- Define the type inside 'schema'
+          description: El ID de la publicación a votar. # <--- Always good to add description
+      responses:
+        '200':
+          description: upvoted publicación.
+  "/api/v1/posts/{id}/downvote":
+    post:
+      summary: Hacer downvote a una publicación
+      tags: [Posts]
+      parameters:
+        - in: path
+          name: id
+          required: true # <--- Place 'required' here
+          schema:
+            type: integer # <--- Define the type inside 'schema'
+          description: El ID de la publicación a desvotar. # <--- Always good to add description
+      responses:
+        '200':
+          description: upvoted publicación.
   # --- COMENTARIOS ---
   /api/v1/posts/{post_id}/comments:
     get:
