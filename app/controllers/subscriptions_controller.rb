@@ -12,7 +12,7 @@ class SubscriptionsController < ApplicationController
     # DELETE /c/:community_id/unsubscribe
     def destroy
         @subscription = @community.subscriptions.find_by(user: current_user)
-        @subscription&.destroy # El '&.' evita errores si @subscription es nulo
+        @subscription&.destroy
         redirect_back(fallback_location: communities_path, notice: "Has cancelado la suscripción a #{@community.title}.")
     end
 
