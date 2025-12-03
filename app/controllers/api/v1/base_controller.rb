@@ -3,7 +3,7 @@ module Api
     class BaseController < ActionController::API
       # Desactivamos la verificación CSRF para la API (importante)
       skip_before_action :verify_authenticity_token, raise: false
-      
+
       before_action :authenticate_user_with_api_key!
 
       rescue_from ActiveRecord::RecordNotFound, with: :not_found
