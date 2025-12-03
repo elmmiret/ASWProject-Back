@@ -99,20 +99,47 @@ paths:
                   - content
               required:
               - comment
-  "/api/v1/posts/{post_id}/comments/{id}":
+  "/api/v1/comments/{id}":
     parameters:
-    - name: post_id
-      in: path
-      description: ID del Post al que pertenece el comentario.
-      required: true
-      schema:
-        type: string
     - name: id
       in: path
       description: ID del comentario.
       required: true
       schema:
         type: string
+    get:
+      summary: Mostrar un comentario
+      tags:
+      - Comments
+      security:
+      - ApiKeyAuth: []
+      parameters:
+      - name: x-api-key
+        in: header
+        description: API Key del usuario autenticado.
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Comentario encontrado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  comment:
+                    "$ref": "#/components/schemas/Comment"
+        '404':
+          description: Commetario no encontrado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Comment not found
     patch:
       summary: Editar un comentario
       tags:

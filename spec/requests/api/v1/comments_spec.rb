@@ -147,8 +147,49 @@ RSpec.describe 'Comments API', type: :request do
     end
   end
 
-  path '/api/v1/posts/comments/{id}' do
+  path '/api/v1/comments/{id}' do
     parameter name: :id, in: :path, type: :string, description: 'ID del comentario.'
+
+    get 'Mostrar un comentario' do
+      tags 'Comments'
+      consumes 'application/json'
+      produces 'application/json'
+      security [ { ApiKeyAuth: [] } ]
+      api_key_header(false)
+
+      response '200', 'Comentario encontrado' do
+        schema type: :object,
+          properties: {
+            comment: {
+              '$ref' => '#/components/schemas/Comment'
+            }
+          }
+
+        let!(:existing_comment) { FactoryBot.create(:comment, post: post_record, user: user) }
+        let(:id) { existing_comment.id }
+        let(:'x-api-key') { api_key }
+
+        run_test! do
+          expect(response).to have_http_status(:ok)
+          expect(json_response['comment']['content']).to eq('This is a test comment.')
+        end
+      end
+
+      response '404', 'Commetario no encontrado' do
+        schema type: :object,
+          properties: {
+            error: { type: :string, example: "Comment not found" }
+          }
+
+        let(:id) { -1 }
+        let(:'x-api-key') { api_key }
+
+        run_test! do
+          expect(response).to have_http_status(:not_found)
+          expect(json_response['error']).to eq("Comment not found")
+        end
+      end
+    end
 
     patch 'Editar un comentario' do
       tags 'Comments'
@@ -241,19 +282,6 @@ RSpec.describe 'Comments API', type: :request do
         end
       end
 
-      response '404', 'Post no encontrado' do
-        let(:post_id) { 0 } # Usamos un ID que no existe
-        let!(:existing_comment) { FactoryBot.create(:comment, post: post_record, user: user) }
-        let(:id) { existing_comment.id }
-        let(:comment) { valid_comment_params }
-        let(:'x-api-key') { api_key }
-
-        run_test! do
-          expect(response).to have_http_status(:not_found)
-          expect(json_response['error']).to eq("Post not found")
-        end
-      end
-
       response '404', 'Commetario no encontrado' do
         schema type: :object,
           properties: {
@@ -303,21 +331,6 @@ RSpec.describe 'Comments API', type: :request do
         run_test! do
           expect(response).to have_http_status(:forbidden)
           expect(json_response['error']).to include("Forbidden")
-        end
-      end
-
-      response '404', 'Post no encontrado' do
-        schema type: :object,
-          properties: {
-            error: { type: :string, example: "Post not found" }
-          }
-        let(:post_id) { 0 } # Usamos un ID que no existe
-        let(:id) { existing_comment.id }
-        let(:'x-api-key') { api_key }
-
-        run_test! do
-          expect(response).to have_http_status(:not_found)
-          expect(json_response['error']).to eq("Post not found")
         end
       end
 
