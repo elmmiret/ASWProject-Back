@@ -27,9 +27,9 @@ components:
         email: { type: string, example: 'john@example.com' }
         username: { type: string, example: 'john_doe' }
         bio: { type: string, example: 'Mi biografía'}
-        created_at: { type: string, format: :dateTime }
-        updated_at: { type: string, format: :dateTime }
-      required: [ :id, :email, :username ]
+        created_at: { type: string, format: dateTime }
+        updated_at: { type: string, format: dateTime }
+      required: [ id, email, username ]
 
     Community:
       type: object
@@ -98,8 +98,8 @@ components:
       properties:
         id: { type: integer, description: 'ID único del comentario.', example: 101 }
         content: { type: string, description: 'Contenido del comentario.', example: '¡Excelente análisis!' }
-        created_at: { type: string, format: :dateTime, description: 'Fecha de creación.' }
-        updated_at: { type: string, format: :dateTime, description: 'Fecha de última actualización.' }
+        created_at: { type: string, format: dateTime, description: 'Fecha de creación.' }
+        updated_at: { type: string, format: dateTime, description: 'Fecha de última actualización.' }
         parent_id: { type: integer, nullable: true, description: 'ID del comentario padre (nulo si es de primer nivel).', example: 42 }
         score: { type: integer, description: 'Puntuación total de votos.', example: 15 }
         user: { $ref: '#/components/schemas/User', description: 'Autor del comentario.' }
@@ -107,7 +107,7 @@ components:
           type: array
           description: 'Respuestas anidadas (recursivo).'
           items: { $ref: '#/components/schemas/Comment' }
-      required: [ :id, :content, :created_at, :updated_at, :score, :user ]
+      required: [ id, content, created_at, updated_at, score, user ]
 
     Error:
       type: object
@@ -397,7 +397,7 @@ paths:
         '204':
           description: no content
 
-  /api/v1/post/{id}/upvote:
+  /api/v1/posts/{id}/upvote:
     post:
       tags:
         - Posts
@@ -441,7 +441,7 @@ paths:
                     type: string
                     example: Post not found
 
-  /api/v1/post/{id}/downvote:
+  /api/v1/posts/{id}/downvote:
     post:
       tags:
         - Posts
