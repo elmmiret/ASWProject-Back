@@ -109,6 +109,52 @@ paths:
         '401':
           description: No autorizado
 
+    put:
+      summary: Actualizar perfil del usuario actual
+      tags: [Users]
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                user[username]:
+                  type: string
+                user[full_name]:
+                  type: string
+                user[email]:
+                  type: string
+                user[avatar]:
+                  type: string
+                  format: binary
+                user[banner]:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Usuario actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          description: No autorizado
+        '422':
+          description: Error de validación
+
+    delete:
+      summary: Eliminar usuario actual
+      tags: [Users]
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Usuario eliminado
+        '401':
+          description: No autorizado
+
   /api/v1/users/{id}:
     get:
       summary: Obtener usuario por ID
