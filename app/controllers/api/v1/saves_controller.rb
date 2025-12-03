@@ -4,7 +4,7 @@ class Api::V1::SavesController < Api::V1::BaseController
     # POST /api/v1/posts/:post_id/save
     def create
       post = Post.find(params[:post_id])
-      save = @current_user.saves.find_or_create_by(savable: post)
+      save = @current_user.saves.find_or_create_by(post: post)
       render json: { message: "Post saved successfully", saved: true }, status: :ok
     rescue ActiveRecord::RecordNotFound
       render json: { error: "Post not found" }, status: :not_found
@@ -13,7 +13,7 @@ class Api::V1::SavesController < Api::V1::BaseController
     # DELETE /api/v1/posts/:post_id/save
     def destroy
       post = Post.find(params[:post_id])
-      save = @current_user.saves.find_by(savable: post)
+      save = @current_user.saves.find_by(post: post)
       if save&.destroy
         render json: { message: "Post unsaved successfully", saved: false }, status: :ok
       else
@@ -25,8 +25,8 @@ class Api::V1::SavesController < Api::V1::BaseController
 
     # POST /api/v1/comments/:id/save
     def create_comment
-      comment = Comment.find(params[:id])
-      save = @current_user.saves.find_or_create_by(savable: comment)
+      @comment = Comment.find(params[:id])
+      save = @current_user.comment_saves.find_or_create_by(comment: @comment, post: @comment.post)
       render json: { message: "Comment saved successfully", saved: true }, status: :ok
     rescue ActiveRecord::RecordNotFound
       render json: { error: "Comment not found" }, status: :not_found
@@ -35,7 +35,7 @@ class Api::V1::SavesController < Api::V1::BaseController
     # DELETE /api/v1/comments/:id/save
     def destroy_comment
       comment = Comment.find(params[:id])
-      save = @current_user.saves.find_by(savable: comment)
+      save = @current_user.comment_saves.find_by(comment: comment)
       if save&.destroy
         render json: { message: "Comment unsaved successfully", saved: false }, status: :ok
       else
