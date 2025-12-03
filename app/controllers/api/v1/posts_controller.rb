@@ -45,11 +45,13 @@ class Api::V1::PostsController < Api::V1::BaseController
     end
 
     def upvote
-      handle_api_vote(@post, 1)
+      @post.upvote_by @current_user
+      render json: { message: "Upvoted" }
     end
 
     def downvote
-      handle_api_vote(@post, -1)
+      @post.downvote_by @current_user
+      render json: { message: "Downvoted" }
     end
 
     private
@@ -68,28 +70,5 @@ class Api::V1::PostsController < Api::V1::BaseController
 
     def post_params
       params.require(:post).permit(:title, :content, :url, :community_id, :image)
-    end
-
-  def handle_api_vote(votable, new_value)
-      vote = votable.votes.find_by(user: current_user)
-
-      if vote
-        if vote.value == new_value # Case 1: Already voted in this direction (UNDO)
-          vote.destroy
-          # Successful deletion/removal: Respond with 200 OK
-          render json: { message: "Voto eliminado con éxito." }, status: :ok
-        else # Case 2: Voted in the opposite direction (FLIP)
-          vote.update!(value: new_value)
-          # Successful update: Respond with 200 OK
-          render json: { message: "Voto cambiado con éxito." }, status: :ok
-        end
-      else # Case 3: No previous vote (CREATE)
-        votable.votes.create!(user: current_user, value: new_value)
-        # Successful creation: Respond with 201 Created
-        render json: { message: "Voto emitido con éxito." }, status: :created
-      end
-    rescue StandardError => e
-      # Error response: 422 Unprocessable Entity or 500 Internal Server Error
-      render json: { error: "Error al votar: #{e.message}" }, status: :unprocessable_entity
     end
 end

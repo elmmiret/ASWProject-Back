@@ -331,34 +331,6 @@ paths:
       responses:
         '204':
           description: no content
-  "/api/v1/posts/{id}/upvote":
-    post:
-      summary: Hacer upvote a una publicación
-      tags: [Posts]
-      parameters:
-        - in: path
-          name: id
-          required: true # <--- Place 'required' here
-          schema:
-            type: integer # <--- Define the type inside 'schema'
-          description: El ID de la publicación a votar. # <--- Always good to add description
-      responses:
-        '200':
-          description: upvoted publicación.
-  "/api/v1/posts/{id}/downvote":
-    post:
-      summary: Hacer downvote a una publicación
-      tags: [Posts]
-      parameters:
-        - in: path
-          name: id
-          required: true # <--- Place 'required' here
-          schema:
-            type: integer # <--- Define the type inside 'schema'
-          description: El ID de la publicación a desvotar. # <--- Always good to add description
-      responses:
-        '200':
-          description: upvoted publicación.
   # --- COMENTARIOS ---
   /api/v1/posts/{post_id}/comments:
     get:
