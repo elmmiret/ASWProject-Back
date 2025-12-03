@@ -109,6 +109,52 @@ paths:
         '401':
           description: No autorizado
 
+    put:
+      summary: Actualizar perfil del usuario actual
+      tags: [Users]
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                user[username]:
+                  type: string
+                user[full_name]:
+                  type: string
+                user[email]:
+                  type: string
+                user[avatar]:
+                  type: string
+                  format: binary
+                user[banner]:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Usuario actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          description: No autorizado
+        '422':
+          description: Error de validación
+
+    delete:
+      summary: Eliminar usuario actual
+      tags: [Users]
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Usuario eliminado
+        '401':
+          description: No autorizado
+
   /api/v1/users/{id}:
     get:
       summary: Obtener usuario por ID
@@ -144,28 +190,18 @@ paths:
                 items:
                   $ref: '#/components/schemas/Community'
 
-  /api/v1/communities/{id}:
+  /api/v1/communities/{community_name}:
     get:
       summary: Obtener una comunidad y sus posts
       description: Busca por el 'name' (identificador) de la comunidad y devuelve sus posts.
       tags: [Communities]
       parameters:
         - in: path
-          name: id
+          name: community_name
           schema:
             type: string
           required: true
           description: El identificador 'name' de la comunidad (ej. 'ruby')
-        
-        # --- DESPLEGABLE DE ORDENACIÓN (POSTS) ---
-        - in: query
-          name: sort
-          description: Ordenar los posts de la comunidad
-          schema:
-            type: string
-            enum: [new, old, top, comments]
-            default: new
-        # -----------------------------------------
 
       responses:
         '200':
@@ -185,13 +221,13 @@ paths:
           description: No encontrada
 
   # --- SUSCRIPCIONES ---
-  /api/v1/communities/{community_id}/subscribe:
+  /api/v1/communities/{community_name}/subscribe:
     post:
       summary: Suscribirse a una comunidad
       tags: [Subscriptions]
       parameters:
         - in: path
-          name: community_id
+          name: community_name
           schema:
             type: string
           required: true
@@ -209,13 +245,13 @@ paths:
                   subscribed:
                     type: boolean
 
-  /api/v1/communities/{community_id}/unsubscribe:
+  /api/v1/communities/{community_name}/unsubscribe:
     delete:
       summary: Desuscribirse de una comunidad
       tags: [Subscriptions]
       parameters:
         - in: path
-          name: community_id
+          name: community_name
           schema:
             type: string
           required: true
@@ -226,86 +262,87 @@ paths:
           description: No estabas suscrito o comunidad no encontrada
 
   # --- POSTS ---
-  /api/v1/posts:
+  "/api/v1/posts":
     get:
-      summary: Listar todos los posts
-      tags: [Posts]
-      parameters:
-        # --- DESPLEGABLE DE ORDENACIÓN (POSTS) ---
-        - in: query
-          name: sort
-          description: Criterio de ordenación
-          schema:
-            type: string
-            enum: [new, old, top, comments]
-            default: new
-        # -----------------------------------------
+      summary: list posts
+      tags:
+      - Posts
       responses:
         '200':
-          description: Lista de posts
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Post'
+          description: successful
     post:
-      summary: Crear un post
-      tags: [Posts]
+      summary: create post
+      tags:
+      - Posts
+      security:
+      - ApiKeyAuth: []
+      parameters: []
+      responses:
+        '201':
+          description: created
+        '401':
+          description: unauthorized
       requestBody:
-        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                content:
+                  type: string
+                community_id:
+                  type: string
+                image:
+                  type: string
+                  format: binary
+              required:
+              - title
+              - community_id
+  "/api/v1/posts/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: show post
+      tags:
+      - Posts
+      responses:
+        '200':
+          description: successful
+    put:
+      summary: update post
+      tags:
+      - Posts
+      security:
+      - ApiKeyAuth: []
+      parameters: []
+      responses:
+        '200':
+          description: successful
+      requestBody:
         content:
           application/json:
             schema:
               type: object
-              required: [post]
               properties:
-                post:
-                  type: object
-                  required: [title, community_id]
-                  properties:
-                    title:
-                      type: string
-                    content:
-                      type: string
-                    url:
-                      type: string
-                    community_id:
-                      type: integer
+                title:
+                  type: string
+                content:
+                  type: string
+    delete:
+      summary: delete post
+      tags:
+      - Posts
+      security:
+      - ApiKeyAuth: []
       responses:
-        '201':
-          description: Creado
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Post'
-        '422':
-          description: Error de validación
-
-  /api/v1/posts/{id}:
-    get:
-      summary: Obtener un post con comentarios
-      tags: [Posts]
-      parameters:
-        - in: path
-          name: id
-          schema:
-            type: integer
-          required: true
-      responses:
-        '200':
-          description: Detalle del post
-          content:
-            application/json:
-              schema:
-                allOf:
-                  - $ref: '#/components/schemas/Post'
-                  - type: object
-                    properties:
-                      comments:
-                        type: array
-                        items:
-                          $ref: '#/components/schemas/Comment'
+        '204':
+          description: no content
 
   # --- COMENTARIOS ---
   /api/v1/posts/{post_id}/comments:
@@ -371,9 +408,22 @@ paths:
           description: Error de validación
 
   # --- GUARDADOS (SAVES) ---
-  /api/v1/saves:
+  "/api/v1/posts/{post_id}/save":
     post:
-      summary: Guardar (Favorito) un Post o Comentario
+      summary: guarda la publicacion
+      tags: [Saves]
+      security:
+      -ApiKeyAuth: []
+      parameters: []
+      responses:
+        '200':
+          description: successful
+        '401':
+          description: unauthorized
+        '422':
+          description: unprocessable entity
+    delete:
+      summary: Eliminar de guardados
       tags: [Saves]
       requestBody:
         required: true
@@ -386,10 +436,25 @@ paths:
                   type: integer
                 comment_id:
                   type: integer
-              description: Envía 'post_id' O 'comment_id', no ambos.
       responses:
         '200':
-          description: Elemento guardado
+          description: Eliminado de guardados
+        '404':
+          description: No encontrado en guardados
+  "/api/v1/comments/{comment_id}/save":
+    post:
+      summary: guarda el comentario
+      tags: [Saves]
+      security:
+      -ApiKeyAuth: []
+      parameters: []
+      responses:
+        '200':
+          description: successful
+        '401':
+          description: unauthorized
+        '422':
+          description: unprocessable entity
     delete:
       summary: Eliminar de guardados
       tags: [Saves]
