@@ -21,13 +21,16 @@ components:
     User:
       type: object
       properties:
-        id:
-          type: integer
-        username:
-          type: string
-        avatar_url:
-          type: string
-          nullable: true
+        id: { type: integer, example: 5 }
+        full_name: { type: string, example: 'John Dough' }
+        avatar_url: { type: string, nullable: true}
+        email: { type: string, example: 'john@example.com' }
+        username: { type: string, example: 'john_doe' }
+        bio: { type: string, example: 'Mi biografía'}
+        created_at: { type: string, format: :dateTime }
+        updated_at: { type: string, format: :dateTime }
+      required: [ :id, :email, :username ]
+
     Community:
       type: object
       properties:
@@ -40,6 +43,7 @@ components:
           type: string
         user:
           $ref: '#/components/schemas/User'
+
     Post:
       type: object
       properties:
@@ -68,18 +72,43 @@ components:
               type: string
             title:
               type: string
+
+    # --- Response Schema for Voting ---
+    VoteResponse:
+      type: object
+      properties:
+        object_id:
+          type: integer
+          description: El ID del objecto que recibió el voto.
+        status:
+          type: string
+          enum: [success, error]
+          description: Estado de la operación.
+        action:
+          type: string
+          enum: [created, destroyed, flipped]
+          description: Acción ejecutada en el voto.
+        new_value:
+          type: integer
+          description: El valor final del voto del usuario (1, -1, o 0 si fue destruido).
+
+    # --- Comment Schema (based on CommentSerializer) ---
     Comment:
       type: object
       properties:
-        id:
-          type: integer
-        content:
-          type: string
-        created_at:
-          type: string
-          format: date-time
-        user_id:
-          type: integer
+        id: { type: integer, description: 'ID único del comentario.', example: 101 }
+        content: { type: string, description: 'Contenido del comentario.', example: '¡Excelente análisis!' }
+        created_at: { type: string, format: :dateTime, description: 'Fecha de creación.' }
+        updated_at: { type: string, format: :dateTime, description: 'Fecha de última actualización.' }
+        parent_id: { type: integer, nullable: true, description: 'ID del comentario padre (nulo si es de primer nivel).', example: 42 }
+        score: { type: integer, description: 'Puntuación total de votos.', example: 15 }
+        user: { $ref: '#/components/schemas/User', description: 'Autor del comentario.' }
+        replies:
+          type: array
+          description: 'Respuestas anidadas (recursivo).'
+          items: { $ref: '#/components/schemas/Comment' }
+      required: [ :id, :content, :created_at, :updated_at, :score, :user ]
+
     Error:
       type: object
       properties:
@@ -106,6 +135,52 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/User'
+        '401':
+          description: No autorizado
+
+    put:
+      summary: Actualizar perfil del usuario actual
+      tags: [Users]
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                user[username]:
+                  type: string
+                user[full_name]:
+                  type: string
+                user[email]:
+                  type: string
+                user[avatar]:
+                  type: string
+                  format: binary
+                user[banner]:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Usuario actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          description: No autorizado
+        '422':
+          description: Error de validación
+
+    delete:
+      summary: Eliminar usuario actual
+      tags: [Users]
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Usuario eliminado
         '401':
           description: No autorizado
 
@@ -144,28 +219,18 @@ paths:
                 items:
                   $ref: '#/components/schemas/Community'
 
-  /api/v1/communities/{id}:
+  /api/v1/communities/{community_name}:
     get:
       summary: Obtener una comunidad y sus posts
       description: Busca por el 'name' (identificador) de la comunidad y devuelve sus posts.
       tags: [Communities]
       parameters:
         - in: path
-          name: id
+          name: community_name
           schema:
             type: string
           required: true
           description: El identificador 'name' de la comunidad (ej. 'ruby')
-        
-        # --- DESPLEGABLE DE ORDENACIÓN (POSTS) ---
-        - in: query
-          name: sort
-          description: Ordenar los posts de la comunidad
-          schema:
-            type: string
-            enum: [new, old, top, comments]
-            default: new
-        # -----------------------------------------
 
       responses:
         '200':
@@ -185,13 +250,13 @@ paths:
           description: No encontrada
 
   # --- SUSCRIPCIONES ---
-  /api/v1/communities/{community_id}/subscribe:
+  /api/v1/communities/{community_name}/subscribe:
     post:
       summary: Suscribirse a una comunidad
       tags: [Subscriptions]
       parameters:
         - in: path
-          name: community_id
+          name: community_name
           schema:
             type: string
           required: true
@@ -209,13 +274,13 @@ paths:
                   subscribed:
                     type: boolean
 
-  /api/v1/communities/{community_id}/unsubscribe:
+  /api/v1/communities/{community_name}/unsubscribe:
     delete:
       summary: Desuscribirse de una comunidad
       tags: [Subscriptions]
       parameters:
         - in: path
-          name: community_id
+          name: community_name
           schema:
             type: string
           required: true
@@ -331,17 +396,114 @@ paths:
       responses:
         '204':
           description: no content
+
+  /api/v1/post/{id}/upvote:
+    post:
+      tags:
+        - Posts
+      summary: Aplica un voto positivo o deshace un voto existente.
+      description: |
+        Si el usuario no ha votado, crea un voto positivo (+1).
+        Si el usuario tiene un voto negativo, lo cambia a positivo (+1) (FLIP).
+        Si el usuario ya tiene un voto positivo, lo elimina (UNDO).
+      operationId: upvotePost
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: ID del post a votar.
+      responses:
+        '200':
+          description: Voto procesado correctamente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VoteResponse'
+              example:
+                comment_id: 15
+                status: success
+                action: created
+                new_value: 1
+        '401':
+          description: No autorizado. La clave API no es válida o falta.
+        '404':
+          description: Post no encontrado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Post not found
+
+  /api/v1/post/{id}/downvote:
+    post:
+      tags:
+        - Posts
+      summary: Aplica un voto negativo o deshace un voto existente.
+      description: |
+        Si el usuario no ha votado, crea un voto negativo (-1).
+        Si el usuario tiene un voto positivo, lo cambia a negativo (-1) (FLIP).
+        Si el usuario ya tiene un voto negativo, lo elimina (UNDO).
+      operationId: downvotePost
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: ID del post a votar.
+      responses:
+        '200':
+          description: Voto procesado correctamente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VoteResponse'
+              example:
+                comment_id: 15
+                status: success
+                action: flipped
+                new_value: -1
+        '401':
+          description: No autorizado. La clave API no es válida o falta.
+        '404':
+          description: Post no encontrado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Post not found
+
   # --- COMENTARIOS ---
   /api/v1/posts/{post_id}/comments:
     get:
       summary: Listar comentarios de un post
       tags: [Comments]
       parameters:
-        - in: path
-          name: post_id
+        - name: x-api-key
+          in: header
+          description: API Key del usuario autenticado.
+          required: false
           schema:
-            type: integer
+            type: string
+
+        - name: post_id
+          in: path
+          description: ID del post al que pertenece el comentario.
           required: true
+          schema:
+            type: string
         
         # --- DESPLEGABLE DE ORDENACIÓN (COMENTARIOS) ---
         - in: query
@@ -351,48 +513,317 @@ paths:
             type: string
             enum: [top, new, old]
             default: top
-        # -----------------------------------------------
-
+      
       responses:
         '200':
           description: Lista de comentarios
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Comment'
+                type: object
+                properties:
+                  comments:
+                    type: array
+                    description: Lista de comentarios de primer nivel
+                    items:
+                      "$ref": "#/components/schemas/Comment"
+                required:
+                - comments
+        '404':
+          description: Post no encontrado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Post not found
+                required:
+                - error
     post:
-      summary: Comentar en un post
-      tags: [Comments]
+      summary: Crea un comentario
+      tags:
+      - Comments
+      security:
+      - ApiKeyAuth: []
       parameters:
-        - in: path
-          name: post_id
-          schema:
-            type: integer
-          required: true
-      requestBody:
+      - name: x-api-key
+        in: header
+        description: API Key del usuario autenticado.
         required: true
+        schema:
+          type: string
+      responses:
+        '201':
+          description: Comentario creado exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  comment:
+                    "$ref": "#/components/schemas/Comment"
+        '422':
+          description: Faltan parámetros o son inválidos
+        '404':
+          description: Post no encontrado
+        '401':
+          description: No autorizado (falta cabecera x-api-key)
+      requestBody:
         content:
           application/json:
             schema:
               type: object
-              required: [comment]
               properties:
                 comment:
                   type: object
-                  required: [content]
                   properties:
                     content:
                       type: string
+                      description: Contenido del comentario (obligatorio)
                     parent_id:
                       type: integer
-                      description: ID del comentario padre (si es una respuesta)
+                      nullable: true
+                      description: ID del comentario padre (opcional, para respuestas)
+                  required:
+                  - content
+              required:
+              - comment
+  "/api/v1/comments/{id}":
+    parameters:
+    - name: id
+      in: path
+      description: ID del comentario.
+      required: true
+      schema:
+        type: string
+    get:
+      summary: Mostrar un comentario
+      tags:
+      - Comments
+      security:
+      - ApiKeyAuth: []
+      parameters:
+      - name: x-api-key
+        in: header
+        description: API Key del usuario autenticado.
+        required: false
+        schema:
+          type: string
       responses:
-        '201':
-          description: Comentario creado
+        '200':
+          description: Comentario encontrado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  comment:
+                    "$ref": "#/components/schemas/Comment"
+        '404':
+          description: Commetario no encontrado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Comment not found
+    patch:
+      summary: Editar un comentario
+      tags:
+      - Comments
+      security:
+      - ApiKeyAuth: []
+      parameters:
+      - name: x-api-key
+        in: header
+        description: API Key del usuario autenticado.
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Comentario actualizado exitosamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  comment:
+                    "$ref": "#/components/schemas/Comment"
         '422':
-          description: Error de validación
+          description: Contenido no procesable (Contenido vacío)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: string
+        '403':
+          description: Prohibido (Usuario no es el dueño del comentario)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Forbidden
+        '404':
+          description: Commetario no encontrado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Comment not found
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                comment:
+                  type: object
+                  properties:
+                    content:
+                      type: string
+                      description: Nuevo contenido del comentario (obligatorio)
+                  required:
+                  - content
+              required:
+              - comment
+    delete:
+      summary: Eliminar un comentario
+      tags:
+      - Comments
+      security:
+      - ApiKeyAuth: []
+      parameters:
+      - name: x-api-key
+        in: header
+        description: API Key del usuario autenticado.
+        required: true
+        schema:
+          type: string
+      responses:
+        '204':
+          description: Comentario eliminaddo
+        '403':
+          description: Prohibido (Usuario no es el dueño del comentario)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Forbidden
+        '404':
+          description: Commetario no encontrado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Comment not found
+  /api/v1/comments/{id}/upvote:
+    post:
+      tags:
+        - Comments
+      summary: Aplica un voto positivo o deshace un voto existente.
+      description: |
+        Si el usuario no ha votado, crea un voto positivo (+1).
+        Si el usuario tiene un voto negativo, lo cambia a positivo (+1) (FLIP).
+        Si el usuario ya tiene un voto positivo, lo elimina (UNDO).
+      operationId: upvoteComment
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: ID del comentario a votar.
+      responses:
+        '200':
+          description: Voto procesado correctamente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VoteResponse'
+              example:
+                comment_id: 15
+                status: success
+                action: created
+                new_value: 1
+        '401':
+          description: No autorizado. La clave API no es válida o falta.
+        '404':
+          description: Comentario no encontrado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Comment not found
+
+  /api/v1/comments/{id}/downvote:
+    post:
+      tags:
+        - Comments
+      summary: Aplica un voto negativo o deshace un voto existente.
+      description: |
+        Si el usuario no ha votado, crea un voto negativo (-1).
+        Si el usuario tiene un voto positivo, lo cambia a negativo (-1) (FLIP).
+        Si el usuario ya tiene un voto negativo, lo elimina (UNDO).
+      operationId: downvoteComment
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: ID del comentario a votar.
+      responses:
+        '200':
+          description: Voto procesado correctamente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VoteResponse'
+              example:
+                comment_id: 15
+                status: success
+                action: flipped
+                new_value: -1
+        '401':
+          description: No autorizado. La clave API no es válida o falta.
+        '404':
+          description: Comentario no encontrado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Comment not found
 
   # --- GUARDADOS (SAVES) ---
   "/api/v1/posts/{post_id}/save":
@@ -400,7 +831,7 @@ paths:
       summary: guarda la publicacion
       tags: [Saves]
       security:
-      -ApiKeyAuth: []
+      - ApiKeyAuth: []
       parameters: []
       responses:
         '200':
@@ -433,7 +864,7 @@ paths:
       summary: guarda el comentario
       tags: [Saves]
       security:
-      -ApiKeyAuth: []
+      - ApiKeyAuth: []
       parameters: []
       responses:
         '200':
