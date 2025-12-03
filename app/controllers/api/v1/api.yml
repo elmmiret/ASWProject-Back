@@ -132,17 +132,95 @@ paths:
   # --- COMUNIDADES ---
   /api/v1/communities:
     get:
-      summary: Listar todas las comunidades
+      summary: Listar comunidades
+      description: Obtiene una lista de comunidades. Puedes filtrar por las que sigues. Incluye contadores de actividad (posts, comentarios, miembros).
       tags: [Communities]
+      parameters:
+        - in: query
+          name: filter
+          schema:
+            type: string
+            enum: [subscribed]
+          required: false
+          description: Envía 'subscribed' para ver solo las comunidades a las que estás suscrito. Si se omite, devuelve todas.
       responses:
         '200':
-          description: Lista de comunidades
+          description: Lista de comunidades recuperada con éxito
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Community'
+                  allOf:
+                    - $ref: '#/components/schemas/Community'
+                    - type: object
+                      properties:
+                        posts_size:
+                          type: integer
+                          description: Cantidad de posts en la comunidad
+                        total_comments_count:
+                          type: integer
+                          description: Cantidad total de comentarios en la comunidad
+                        members_size:
+                          type: integer
+                          description: Cantidad de suscriptores
+        '404':
+          description: No se encontraron comunidades suscritas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: NOT_SUBSCRIBED_COMMUNITIES
+                message: You haven't subscribed to any communities yet.
+    
+    post:
+      summary: Crear una nueva comunidad con imágenes (avatar y banner)
+      tags: [Communities]
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - 'community[name]'
+                - 'community[title]'
+              properties:
+                'community[name]':
+                  type: string
+                  description: Identificador único (sin espacios, ej. 'ruby_on_rails')
+                'community[title]':
+                  type: string
+                  description: Título visible de la comunidad
+                'community[description]':
+                  type: string
+                  description: Descripción o reglas de la comunidad (opcional)
+                'community[avatar]':
+                  type: string
+                  format: binary
+                  description: Archivo de imagen para el avatar (opcional)
+                'community[banner]':
+                  type: string
+                  format: binary
+                  description: Archivo de imagen para el banner (opcional)
+      responses:
+        '201':
+          description: Comunidad creada exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Community'
+        '422':
+          description: Error de validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: No autorizado
 
   /api/v1/communities/{community_name}:
     get:
