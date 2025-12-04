@@ -1,5 +1,5 @@
 class Api::V1::CommunitiesController < Api::V1::BaseController
-  skip_before_action :authenticate_user_with_api_key!, only: [ :index, :show ]
+  #skip_before_action :authenticate_user_with_api_key!, only: [ :index, :show ]
 
   # GET /api/v1/communities
   def index
@@ -13,11 +13,13 @@ class Api::V1::CommunitiesController < Api::V1::BaseController
                           .order(name: :asc)
 
     # 2. Aplicamos filtros
-    if params[:filter] == "subscribed" && @current_user
-      # Filtramos sobre el scope optimizado usando los IDs de las comunidades suscritas
+    if params[:filter] == "subscribed"
+      authenticate_user_with_api_key!
+
+      return if performed?
+
       @communities = base_scope.where(id: @current_user.subscribed_community_ids)
 
-      # --- CORRECCIÓN ERROR 500 / 404 PERSONALIZADO ---
       if @communities.empty?
         return render json: {
           error: "NOT_SUBSCRIBED_COMMUNITIES",
