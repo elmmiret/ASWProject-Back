@@ -23,13 +23,16 @@ components:
       properties:
         id: { type: integer, example: 5 }
         full_name: { type: string, example: 'John Dough' }
-        avatar_url: { type: string, nullable: true}
+        avatar_url: { type: string, nullable: true, description: 'URL absoluta del avatar.'}
+        banner_url: { type: string, nullable: true, description: 'URL absoluta del banner.'}
         email: { type: string, example: 'john@example.com' }
         username: { type: string, example: 'john_doe' }
         bio: { type: string, example: 'Mi biografía'}
-        created_at: { type: string, format: dateTime }
-        updated_at: { type: string, format: dateTime }
-      required: [ id, email, username ]
+        posts_count: { type: integer, description: 'Número de posts creados por el usuario (Contador caché).', example: 10}
+        comments_count: { type: integer, description: 'Número de comentarios creados por el usuario (Contador caché).', example: 25}
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+      required: [id]
 
     Community:
       type: object
