@@ -602,21 +602,9 @@ paths:
     get:
       summary: Listar comentarios de un post
       tags: [Comments]
+      security:
+      - ApiKeyAuth: []
       parameters:
-        - name: x-api-key
-          in: header
-          description: API Key del usuario autenticado.
-          required: false
-          schema:
-            type: string
-
-        - name: post_id
-          in: path
-          description: ID del post al que pertenece el comentario.
-          required: true
-          schema:
-            type: string
-        
         # --- DESPLEGABLE DE ORDENACIÓN (COMENTARIOS) ---
         - in: query
           name: sort
@@ -659,13 +647,6 @@ paths:
       - Comments
       security:
       - ApiKeyAuth: []
-      parameters:
-      - name: x-api-key
-        in: header
-        description: API Key del usuario autenticado.
-        required: true
-        schema:
-          type: string
       responses:
         '201':
           description: Comentario creado exitosamente
@@ -716,13 +697,6 @@ paths:
       - Comments
       security:
       - ApiKeyAuth: []
-      parameters:
-      - name: x-api-key
-        in: header
-        description: API Key del usuario autenticado.
-        required: false
-        schema:
-          type: string
       responses:
         '200':
           description: Comentario encontrado
@@ -749,13 +723,6 @@ paths:
       - Comments
       security:
       - ApiKeyAuth: []
-      parameters:
-      - name: x-api-key
-        in: header
-        description: API Key del usuario autenticado.
-        required: true
-        schema:
-          type: string
       responses:
         '200':
           description: Comentario actualizado exitosamente
@@ -819,13 +786,6 @@ paths:
       - Comments
       security:
       - ApiKeyAuth: []
-      parameters:
-      - name: x-api-key
-        in: header
-        description: API Key del usuario autenticado.
-        required: true
-        schema:
-          type: string
       responses:
         '204':
           description: Comentario eliminaddo
