@@ -2,9 +2,10 @@ class Api::V1::CommentsController < Api::V1::BaseController
   rescue_from ActiveRecord::RecordNotFound, with: :not_found
   rescue_from ActionController::ParameterMissing, with: :validation_error
   before_action :authenticate_user_with_api_key!, only: [ :create, :update, :destroy, :upvote, :downvote ]
-  before_action :set_comment, only: [ :update, :destroy, :upvote, :downvote ]
+  before_action :set_comment, only: [ :show, :update, :destroy, :upvote, :downvote ]
   before_action :authorize_user!, only: [ :update, :destroy ]
 
+  # GET /api/v1/posts/:post_id/comments
   def index
     @post = Post.find(params[:post_id])
     @comments = @post.comments.where(parent_id: nil)
@@ -26,9 +27,13 @@ class Api::V1::CommentsController < Api::V1::BaseController
     end
   end
 
-  # PUT/PATCH /api/v1/posts/:post_id/comments/:id
+  # GET /api/v1/comments/:id
+  def show
+    render json: @comment, status: :ok
+  end
+
+  # PUT/PATCH /api/v1/comments/:id
   def update
-    _ = Post.find(params[:post_id])
     if @comment.update(comment_content_param)
       render json: @comment, status: :ok
     else
@@ -36,21 +41,22 @@ class Api::V1::CommentsController < Api::V1::BaseController
     end
   end
 
-  # DELETE /api/v1/posts/:post_id/comments/:id
+  # DELETE /api/v1/comments/:id
   def destroy
-    _ = Post.find(params[:post_id])
     @comment.destroy
     head :no_content
   end
 
+  # POST /api/v1/comments/:id/upvote
   def upvote
-    @comment.upvote_by @current_user
-    render json: { message: "Upvoted" }
+    result = Vote.handle_vote_for(votable: @comment, user: @current_user, new_value: 1)
+    render json: { comment_id: @comment.id }.merge(result), status: :ok
   end
 
+  # POST /api/v1/comments/:id/downvote
   def downvote
-    @comment.downvote_by @current_user
-    render json: { message: "Downvoted" }
+    result = Vote.handle_vote_for(votable: @comment, user: current_user, new_value: -1)
+    render json: { comment_id: @comment.id }.merge(result), status: :ok
   end
 
   private

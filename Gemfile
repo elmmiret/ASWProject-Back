@@ -92,3 +92,6 @@ gem "rack-cors"
 
 # Serializer
 gem "active_model_serializers"
+
+# Allow upvotes
+gem "acts_as_votable"

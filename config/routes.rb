@@ -7,7 +7,12 @@ Rails.application.routes.draw do
   namespace :api, defaults: { format: :json } do
     namespace :v1 do
       resources :users, only: [ :show ] do
-        get "me", on: :collection
+        collection do
+          get "me"                       # Para ver el perfil (Api::V1::UsersController#me)
+          put "me", to: "users#update"   # Para actualizar (Api::V1::UsersController#update)
+          patch "me", to: "users#update" # Para actualizar parcial (Api::V1::UsersController#update)
+          delete "me", to: "users#destroy" # Para eliminar (Api::V1::UsersController#destroy)
+        end
       end
 
       resources :communities, only: [ :index, :show, :create ] do
@@ -20,11 +25,11 @@ Rails.application.routes.draw do
           post "upvote"
           post "downvote"
         end
-        resources :comments, only: [ :index, :create, :update, :destroy ]
+        resources :comments, only: [ :index, :create ]
         resource :save, only: [ :create, :destroy ], controller: "saves"
       end
 
-      resources :comments, only: [] do
+      resources :comments, only: [ :show, :update, :destroy ] do
         member do
           post "upvote"
           post "downvote"
