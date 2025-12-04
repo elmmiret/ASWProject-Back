@@ -12,10 +12,10 @@ module Api
 
       test "should update user bio" do
         new_bio = "Updated bio for test"
-        put "/api/v1/users/me", 
-            params: { user: { bio: new_bio } }, 
+        put "/api/v1/users/me",
+            params: { user: { bio: new_bio } },
             headers: { "X-Api-Key" => @api_key }
-        
+
         assert_response :success
         @user.reload
         assert_equal new_bio, @user.bio
@@ -24,11 +24,11 @@ module Api
       test "should not update user email" do
         original_email = @user.email
         new_email = "hacked@example.com"
-        
-        put "/api/v1/users/me", 
-            params: { user: { email: new_email } }, 
+
+        put "/api/v1/users/me",
+            params: { user: { email: new_email } },
             headers: { "X-Api-Key" => @api_key }
-        
+
         assert_response :success
         @user.reload
         assert_equal original_email, @user.email
