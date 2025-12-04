@@ -44,14 +44,16 @@ class Api::V1::PostsController < Api::V1::BaseController
       head :no_content
     end
 
+    # POST /api/v1/posts/:id/upvote
     def upvote
-      @post.upvote_by @current_user
-      render json: { message: "Upvoted" }
+      result = Vote.handle_vote_for(votable: @post, user: @current_user, new_value: 1)
+      render json: { post_id: @post.id }.merge(result), status: :ok
     end
 
+    # POST /api/v1/posts/:id/downvote
     def downvote
-      @post.downvote_by @current_user
-      render json: { message: "Downvoted" }
+      result = Vote.handle_vote_for(votable: @post, user: @current_user, new_value: -1)
+    render json: { post_id: @post.id }.merge(result), status: :ok
     end
 
     private
