@@ -1,5 +1,5 @@
 class Api::V1::CommunitiesController < Api::V1::BaseController
-  before_action :authenticate_with_api_key, only: [:create]
+  skip_before_action :authenticate_user_with_api_key!, only: [:index, :show]
 
   # GET /api/v1/communities
   def index
@@ -36,14 +36,24 @@ class Api::V1::CommunitiesController < Api::V1::BaseController
   def show
     @community = Community.find_by_name!(params[:id])
 
-    # Para 'show', calculamos los contadores en tiempo real para evitar errores 500
-    # si la consulta compleja falla o si el objeto se carga de forma simple.
-    json_response = @community.as_json(include: { user: { only: [:username, :id] } })
-    
-    # Añadimos manualmente los contadores (seguro y robusto)
+    json_response = @community.as_json(
+      include: { 
+        user: { only: [:username, :id] },
+        posts: {
+          include: {
+            user: { only: [:username, :avatar_url] }
+          }
+        }
+      }
+    )
+
     json_response['posts_size'] = @community.posts.count
     json_response['total_comments_count'] = @community.posts.sum(:comments_count)
     json_response['members_size'] = @community.subscriptions.count
+
+    if json_response['posts']
+      json_response['posts'].sort_by! { |p| p['created_at'] }.reverse!
+    end
 
     render json: json_response
   rescue ActiveRecord::RecordNotFound
@@ -66,6 +76,6 @@ class Api::V1::CommunitiesController < Api::V1::BaseController
 
   def community_params
     # Permitimos imágenes si usas multipart/form-data, o solo texto
-    params.require(:community).permit(:name, :title, :description, :avatar, :banner)
+    params.require(:community).permit(:name, :title, :avatar, :banner)
   end
 end

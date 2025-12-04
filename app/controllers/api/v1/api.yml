@@ -270,9 +270,6 @@ paths:
                 'community[title]':
                   type: string
                   description: Título visible de la comunidad
-                'community[description]':
-                  type: string
-                  description: Descripción o reglas de la comunidad (opcional)
                 'community[avatar]':
                   type: string
                   format: binary
@@ -299,7 +296,7 @@ paths:
 
   /api/v1/communities/{community_name}:
     get:
-      summary: Obtener una comunidad y sus posts
+      summary: Obtener detalles de una comunidad y sus posts
       description: Busca por el 'name' (identificador) de la comunidad y devuelve sus posts.
       tags: [Communities]
       parameters:
@@ -320,10 +317,30 @@ paths:
                   - $ref: '#/components/schemas/Community'
                   - type: object
                     properties:
+                      posts_size:
+                        type: integer
+                      total_comments_count:
+                        type: integer
+                      members_size:
+                        type: integer
                       posts:
                         type: array
+                        description: Lista de publicaciones de esta comunidad
                         items:
-                          $ref: '#/components/schemas/Post'
+                          allOf:
+                            - $ref: '#/components/schemas/Post'
+                            - type: object
+                              properties:
+                                user:
+                                  type: object
+                                  description: Autor del post
+                                  properties:
+                                    username:
+                                      type: string
+                                    avatar_url:
+                                      type: string
+                                      nullable: true
+                      
         '404':
           description: No encontrada
 
