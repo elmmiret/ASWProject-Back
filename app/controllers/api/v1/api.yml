@@ -15,74 +15,165 @@ components:
       type: apiKey
       in: header
       name: X-Api-Key
-      description: Tu clave de API personal.
+      description: Tu clave de API personal para autenticación.
   
   schemas:
     User:
       type: object
-      properties:
-        id: { type: integer, example: 5 }
-        full_name: { type: string, example: 'John Dough' }
-        avatar_url: { type: string, nullable: true, description: 'URL absoluta del avatar.'}
-        banner_url: { type: string, nullable: true, description: 'URL absoluta del banner.'}
-        email: { type: string, example: 'john@example.com' }
-        username: { type: string, example: 'john_doe' }
-        bio: { type: string, example: 'Mi biografía'}
-        posts_count: { type: integer, description: 'Número de posts creados por el usuario (Contador caché).', example: 10}
-        comments_count: { type: integer, description: 'Número de comentarios creados por el usuario (Contador caché).', example: 25}
-        created_at: { type: string, format: date-time }
-        updated_at: { type: string, format: date-time }
-      required: [id]
-
-    Community:
-      type: object
+      description: Información pública de un usuario.
       properties:
         id:
           type: integer
+          description: Identificador único del usuario.
+          example: 5
+        full_name:
+          type: string
+          description: Nombre completo del usuario.
+          example: 'John Dough'
+        avatar_url:
+          type: string
+          nullable: true
+          description: URL absoluta de la imagen de perfil (avatar).
+        banner_url:
+          type: string
+          nullable: true
+          description: URL absoluta de la imagen de cabecera (banner).
+        email:
+          type: string
+          description: Correo electrónico del usuario.
+          example: 'john@example.com'
+        username:
+          type: string
+          description: Nombre de usuario único.
+          example: 'john_doe'
+        bio:
+          type: string
+          description: Biografía o descripción del usuario.
+          example: 'Desarrollador apasionado por Ruby on Rails.'
+        posts_count:
+          type: integer
+          description: Número total de posts creados por el usuario.
+          example: 10
+        comments_count:
+          type: integer
+          description: Número total de comentarios realizados por el usuario.
+          example: 25
+        created_at:
+          type: string
+          format: date-time
+          description: Fecha de registro del usuario.
+        updated_at:
+          type: string
+          format: date-time
+          description: Fecha de la última actualización del perfil.
+      required: [id, username, email]
+
+    Community:
+      type: object
+      description: Información sobre una comunidad.
+      properties:
+        id:
+          type: integer
+          description: Identificador numérico de la comunidad.
         name:
           type: string
-          description: Identificador único (ej. 'ruby')
+          description: Identificador único textual (slug) de la comunidad.
+          example: 'ruby'
         title:
           type: string
+          description: Título visible o nombre completo de la comunidad.
+          example: 'Comunidad de Ruby'
         user:
+          description: Creador o administrador de la comunidad.
           $ref: '#/components/schemas/User'
 
     Post:
       type: object
+      description: Una publicación realizada por un usuario en una comunidad.
       properties:
         id:
           type: integer
+          description: Identificador único del post.
         title:
           type: string
+          description: Título de la publicación.
         content:
           type: string
+          description: Contenido de texto de la publicación.
         url:
           type: string
           nullable: true
+          description: Enlace externo asociado (si es un link-post).
         score:
           type: integer
+          description: Puntuación actual (votos positivos - votos negativos).
         comments_count:
           type: integer
+          description: Número total de comentarios en la publicación.
         created_at:
           type: string
           format: date-time
+          description: Fecha de creación.
         user:
+          description: Autor de la publicación.
           $ref: '#/components/schemas/User'
         community:
           type: object
+          description: Comunidad a la que pertenece el post.
           properties:
             name:
               type: string
+              description: Identificador de la comunidad.
             title:
               type: string
+              description: Título de la comunidad.
 
-    # --- Response Schema for Voting ---
+    Comment:
+      type: object
+      description: Un comentario en una publicación.
+      properties:
+        id:
+          type: integer
+          description: Identificador único del comentario.
+          example: 101
+        content:
+          type: string
+          description: Contenido del comentario.
+          example: '¡Excelente análisis!'
+        created_at:
+          type: string
+          format: date-time
+          description: Fecha de creación.
+        updated_at:
+          type: string
+          format: date-time
+          description: Fecha de última actualización.
+        parent_id:
+          type: integer
+          nullable: true
+          description: ID del comentario padre (nulo si es de primer nivel).
+          example: 42
+        score:
+          type: integer
+          description: Puntuación total de votos.
+          example: 15
+        user:
+          description: Autor del comentario.
+          $ref: '#/components/schemas/User'
+        replies:
+          type: array
+          description: Lista de respuestas anidadas a este comentario.
+          items:
+            $ref: '#/components/schemas/Comment'
+      required: [ id, content, created_at, score, user ]
+
     VoteResponse:
       type: object
+      description: Respuesta estándar tras realizar una votación.
       properties:
         object_id:
           type: integer
-          description: El ID del objecto que recibió el voto.
+          description: El ID del objeto (post o comentario) que recibió el voto.
         status:
           type: string
           enum: [success, error]
@@ -90,35 +181,21 @@ components:
         action:
           type: string
           enum: [created, destroyed, flipped]
-          description: Acción ejecutada en el voto.
+          description: Acción ejecutada (voto nuevo, voto eliminado, o cambio de sentido).
         new_value:
           type: integer
-          description: El valor final del voto del usuario (1, -1, o 0 si fue destruido).
-
-    # --- Comment Schema (based on CommentSerializer) ---
-    Comment:
-      type: object
-      properties:
-        id: { type: integer, description: 'ID único del comentario.', example: 101 }
-        content: { type: string, description: 'Contenido del comentario.', example: '¡Excelente análisis!' }
-        created_at: { type: string, format: dateTime, description: 'Fecha de creación.' }
-        updated_at: { type: string, format: dateTime, description: 'Fecha de última actualización.' }
-        parent_id: { type: integer, nullable: true, description: 'ID del comentario padre (nulo si es de primer nivel).', example: 42 }
-        score: { type: integer, description: 'Puntuación total de votos.', example: 15 }
-        user: { $ref: '#/components/schemas/User', description: 'Autor del comentario.' }
-        replies:
-          type: array
-          description: 'Respuestas anidadas (recursivo).'
-          items: { $ref: '#/components/schemas/Comment' }
-      required: [ id, content, created_at, updated_at, score, user ]
+          description: El valor final del voto del usuario (1, -1, o 0 si fue eliminado).
 
     Error:
       type: object
+      description: Estructura estándar para mensajes de error.
       properties:
         error:
           type: string
+          description: Mensaje principal del error.
         errors:
           type: array
+          description: Lista detallada de errores de validación (opcional).
           items:
             type: string
 
@@ -130,19 +207,21 @@ paths:
   /api/v1/users/me:
     get:
       summary: Perfil del usuario actual
+      description: Devuelve la información del usuario autenticado mediante la API Key.
       tags: [Users]
       responses:
         '200':
-          description: OK
+          description: Perfil recuperado con éxito.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/User'
         '401':
-          description: No autorizado
+          description: No autorizado (Falta API Key o es inválida).
 
     put:
       summary: Actualizar perfil del usuario actual
+      description: Permite modificar la información del perfil (nombre, biografía, avatar, banner).
       tags: [Users]
       security:
         - ApiKeyAuth: []
@@ -152,51 +231,55 @@ paths:
           multipart/form-data:
             schema:
               type: object
-              # Esto hace que username y full_name sean obligatorios (sin checkbox de null)
               required:
                 - username
                 - full_name
               properties:
                 username:
                   type: string
+                  description: Nuevo nombre de usuario.
                 full_name:
                   type: string
+                  description: Nuevo nombre completo.
                 bio:
                   type: string
+                  description: Nueva biografía.
                 avatar:
                   type: string
                   format: binary
-                  description: Archivo de imagen para el avatar
+                  description: Archivo de imagen para el avatar.
                 banner:
                   type: string
                   format: binary
-                  description: Archivo de imagen para el banner
+                  description: Archivo de imagen para el banner.
       responses:
         '200':
-          description: Usuario actualizado
+          description: Usuario actualizado correctamente.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/User'
         '401':
-          description: No autorizado
+          description: No autorizado.
         '422':
-          description: Error de validación
+          description: Error de validación en los datos enviados.
 
     delete:
       summary: Eliminar usuario actual
+      description: Elimina permanentemente la cuenta del usuario autenticado.
       tags: [Users]
       security:
         - ApiKeyAuth: []
       responses:
         '200':
-          description: Usuario eliminado
+          description: Usuario eliminado correctamente.
         '401':
-          description: No autorizado
+          description: No autorizado.
 
   /api/v1/users/{id}:
     get:
       summary: Obtener usuario por ID
+      description: Devuelve la información pública de un usuario específico.
       tags: [Users]
       parameters:
         - in: path
@@ -204,21 +287,22 @@ paths:
           schema:
             type: integer
           required: true
+          description: ID del usuario a consultar.
       responses:
         '200':
-          description: OK
+          description: Usuario encontrado.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/User'
         '404':
-          description: Usuario no encontrado
+          description: Usuario no encontrado.
 
   # --- COMUNIDADES ---
   /api/v1/communities:
     get:
       summary: Listar comunidades
-      description: Obtiene una lista de comunidades. Puedes filtrar por las que sigues. Incluye contadores de actividad (posts, comentarios, miembros).
+      description: Obtiene una lista de comunidades. Puedes filtrar para ver solo las que sigues. Incluye contadores de actividad.
       tags: [Communities]
       parameters:
         - in: query
@@ -230,7 +314,7 @@ paths:
           description: Envía 'subscribed' para ver solo las comunidades a las que estás suscrito. Si se omite, devuelve todas.
       responses:
         '200':
-          description: Lista de comunidades recuperada con éxito
+          description: Lista de comunidades recuperada con éxito.
           content:
             application/json:
               schema:
@@ -242,15 +326,15 @@ paths:
                       properties:
                         posts_size:
                           type: integer
-                          description: Cantidad de posts en la comunidad
+                          description: Cantidad de posts en la comunidad.
                         total_comments_count:
                           type: integer
-                          description: Cantidad total de comentarios en la comunidad
+                          description: Cantidad total de comentarios en la comunidad.
                         members_size:
                           type: integer
-                          description: Cantidad de suscriptores
+                          description: Cantidad de suscriptores.
         '404':
-          description: No se encontraron comunidades suscritas
+          description: No se encontraron comunidades suscritas.
           content:
             application/json:
               schema:
@@ -260,7 +344,8 @@ paths:
                 message: You haven't subscribed to any communities yet.
     
     post:
-      summary: Crear una nueva comunidad con imágenes (avatar y banner)
+      summary: Crear una nueva comunidad
+      description: Crea una nueva comunidad con nombre, título e imágenes opcionales.
       tags: [Communities]
       security:
         - ApiKeyAuth: []
@@ -276,38 +361,38 @@ paths:
               properties:
                 'community[name]':
                   type: string
-                  description: Identificador único (sin espacios, ej. 'ruby_on_rails')
+                  description: Identificador único (sin espacios, ej. 'ruby_on_rails').
                 'community[title]':
                   type: string
-                  description: Título visible de la comunidad
+                  description: Título visible de la comunidad.
                 'community[avatar]':
                   type: string
                   format: binary
-                  description: Archivo de imagen para el avatar (opcional)
+                  description: Archivo de imagen para el avatar (opcional).
                 'community[banner]':
                   type: string
                   format: binary
-                  description: Archivo de imagen para el banner (opcional)
+                  description: Archivo de imagen para el banner (opcional).
       responses:
         '201':
-          description: Comunidad creada exitosamente
+          description: Comunidad creada exitosamente.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Community'
         '422':
-          description: Error de validación
+          description: Error de validación.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
         '401':
-          description: No autorizado
+          description: No autorizado.
 
   /api/v1/communities/{community_name}:
     get:
-      summary: Obtener detalles de una comunidad y sus posts
-      description: Busca por el 'name' (identificador) de la comunidad y devuelve sus posts.
+      summary: Obtener detalles de una comunidad
+      description: Busca una comunidad por su identificador y devuelve sus detalles y posts recientes.
       tags: [Communities]
       parameters:
         - in: path
@@ -315,11 +400,10 @@ paths:
           schema:
             type: string
           required: true
-          description: El identificador 'name' de la comunidad (ej. 'ruby')
-
+          description: El identificador 'name' de la comunidad (ej. 'ruby').
       responses:
         '200':
-          description: Detalles de la comunidad con posts
+          description: Detalles de la comunidad con posts.
           content:
             application/json:
               schema:
@@ -329,13 +413,16 @@ paths:
                     properties:
                       posts_size:
                         type: integer
+                        description: Total de posts.
                       total_comments_count:
                         type: integer
+                        description: Total de comentarios.
                       members_size:
                         type: integer
+                        description: Total de miembros.
                       posts:
                         type: array
-                        description: Lista de publicaciones de esta comunidad
+                        description: Lista de publicaciones de esta comunidad.
                         items:
                           allOf:
                             - $ref: '#/components/schemas/Post'
@@ -343,21 +430,21 @@ paths:
                               properties:
                                 user:
                                   type: object
-                                  description: Autor del post
+                                  description: Autor del post.
                                   properties:
                                     username:
                                       type: string
                                     avatar_url:
                                       type: string
                                       nullable: true
-                      
         '404':
-          description: No encontrada
+          description: Comunidad no encontrada.
 
   # --- SUSCRIPCIONES ---
   /api/v1/communities/{community_name}/subscribe:
     post:
       summary: Suscribirse a una comunidad
+      description: Añade al usuario actual a la lista de suscriptores de la comunidad.
       tags: [Subscriptions]
       parameters:
         - in: path
@@ -365,10 +452,10 @@ paths:
           schema:
             type: string
           required: true
-          description: El identificador 'name' de la comunidad
+          description: El identificador 'name' de la comunidad.
       responses:
         '200':
-          description: Suscrito con éxito
+          description: Suscrito con éxito.
           content:
             application/json:
               schema:
@@ -382,6 +469,7 @@ paths:
   /api/v1/communities/{community_name}/unsubscribe:
     delete:
       summary: Desuscribirse de una comunidad
+      description: Elimina al usuario actual de la lista de suscriptores.
       tags: [Subscriptions]
       parameters:
         - in: path
@@ -389,128 +477,160 @@ paths:
           schema:
             type: string
           required: true
+          description: El identificador 'name' de la comunidad.
       responses:
         '200':
-          description: Desuscrito con éxito
+          description: Desuscrito con éxito.
         '404':
-          description: No estabas suscrito o comunidad no encontrada
+          description: No estabas suscrito o comunidad no encontrada.
 
   # --- POSTS ---
-  "/api/v1/posts":
+  /api/v1/posts:
     get:
-      summary: list posts
-      tags:
-      - Posts
+      summary: Listar posts
+      description: Obtiene un listado de todos los posts, con opción de ordenación.
+      tags: [Posts]
+      parameters:
+        - in: query
+          name: sort
+          description: Criterio de ordenación.
+          schema:
+            type: string
+            enum: [new, old, top, comments]
+            default: new
       responses:
         '200':
-          description: successful
+          description: Lista de posts recuperada con éxito.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Post'
     post:
-      summary: create post
-      tags:
-      - Posts
+      summary: Crear un post
+      description: Crea una nueva publicación en una comunidad específica.
+      tags: [Posts]
       security:
-      - ApiKeyAuth: []
-      parameters: []
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - 'post[title]'
+                - 'post[community_id]'
+                - 'post[content]'
+              properties:
+                'post[title]':
+                  type: string
+                  description: Título de la publicación.
+                'post[community_id]':
+                  type: string
+                  description: ID de la comunidad donde se publica.
+                'post[url]':
+                  type: string
+                  description: URL externa (opcional).
+                'post[image]':
+                  type: string
+                  format: binary
+                  description: Imagen adjunta (opcional).
+                'post[content]':
+                  type: string
+                  description: Cuerpo de texto de la publicación.
       responses:
         '201':
-          description: created
+          description: Post creado exitosamente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+        '422':
+          description: Error de validación.
         '401':
-          description: unauthorized
-      requestBody:
-        content:
-          multipart/form-data:
-            schema:
-              type: object
-              properties:
-                'post[title]':
-                  type: string
-                  description: titulo de la publicación
-                'post[community_id]':
-                  type: string
-                  description: comunidad de la que forma parte la publicación
-                'post[url]':
-                  type: string
-                  description: URL linqueado con la publicación
-                'post[image]':
-                  type: string
-                  format: binary
-                  description: imagen asociada con la publicación
-                'post[content]':
-                  type: string
-                  description: cuerpo de la publicación
-              required:
-              - post[title]
-              - post[community_id]
-              - post[content]
-  "/api/v1/posts/{id}":
+          description: No autorizado.
+
+  /api/v1/posts/{id}:
     parameters:
-    - name: id
-      in: path
-      required: true
-      schema:
-        type: string
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        description: ID del post.
     get:
-      summary: show post
-      tags:
-      - Posts
+      summary: Ver detalle de un post
+      description: Obtiene la información completa de un post, incluyendo sus comentarios.
+      tags: [Posts]
       responses:
         '200':
-          description: successful
+          description: Detalle del post recuperado.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Post'
+                  - type: object
+                    properties:
+                      comments:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Comment'
     put:
-      summary: update post
-      tags:
-      - Posts
+      summary: Editar un post
+      description: Modifica un post existente (solo el autor puede hacerlo).
+      tags: [Posts]
       security:
-      - ApiKeyAuth: []
-      parameters: []
-      responses:
-        '200':
-          description: successful
+        - ApiKeyAuth: []
       requestBody:
         content:
           multipart/form-data:
             schema:
               type: object
+              required:
+                - 'post[title]'
+                - 'post[content]'
+                - 'post[community_id]'
               properties:
                 'post[title]':
                   type: string
-                  description: titulo de la publicación
+                  description: Nuevo título.
                 'post[community_id]':
                   type: string
-                  description: comunidad de la que forma parte la publicación
+                  description: ID de la comunidad.
                 'post[url]':
                   type: string
-                  description: URL linqueado con la publicación
+                  description: Nueva URL.
                 'post[image]':
                   type: string
                   format: binary
-                  description: imagen asociada con la publicación
+                  description: Nueva imagen.
                 'post[content]':
                   type: string
-                  description: cuerpo de la publicación
-              required:
-              - post[title]
-              - post[community_id]
-              - post[content]
+                  description: Nuevo contenido.
+      responses:
+        '200':
+          description: Post actualizado correctamente.
     delete:
-      summary: delete post
-      tags:
-      - Posts
+      summary: Eliminar un post
+      description: Elimina permanentemente un post (solo el autor puede hacerlo).
+      tags: [Posts]
       security:
-      - ApiKeyAuth: []
+        - ApiKeyAuth: []
       responses:
         '204':
-          description: no content
+          description: Post eliminado (sin contenido).
 
   /api/v1/posts/{id}/upvote:
     post:
-      tags:
-        - Posts
-      summary: Aplica un voto positivo o deshace un voto existente.
+      tags: [Posts]
+      summary: Aplica un voto positivo o deshace uno existente
       description: |
-        Si el usuario no ha votado, crea un voto positivo (+1).
-        Si el usuario tiene un voto negativo, lo cambia a positivo (+1) (FLIP).
-        Si el usuario ya tiene un voto positivo, lo elimina (UNDO).
+        Si no ha votado: crea voto +1.
+        Si tenía voto -1: cambia a +1.
+        Si ya tenía voto +1: lo elimina.
       operationId: upvotePost
       security:
         - ApiKeyAuth: []
@@ -520,41 +640,27 @@ paths:
           required: true
           schema:
             type: integer
-          description: ID del post a votar.
+          description: ID del post.
       responses:
         '200':
-          description: Voto procesado correctamente.
+          description: Voto procesado.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/VoteResponse'
-              example:
-                comment_id: 15
-                status: success
-                action: created
-                new_value: 1
         '401':
-          description: No autorizado. La clave API no es válida o falta.
+          description: No autorizado.
         '404':
           description: Post no encontrado.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Post not found
 
   /api/v1/posts/{id}/downvote:
     post:
-      tags:
-        - Posts
-      summary: Aplica un voto negativo o deshace un voto existente.
+      tags: [Posts]
+      summary: Aplica un voto negativo o deshace uno existente
       description: |
-        Si el usuario no ha votado, crea un voto negativo (-1).
-        Si el usuario tiene un voto positivo, lo cambia a negativo (-1) (FLIP).
-        Si el usuario ya tiene un voto negativo, lo elimina (UNDO).
+        Si no ha votado: crea voto -1.
+        Si tenía voto +1: cambia a -1.
+        Si ya tenía voto -1: lo elimina.
       operationId: downvotePost
       security:
         - ApiKeyAuth: []
@@ -564,59 +670,43 @@ paths:
           required: true
           schema:
             type: integer
-          description: ID del post a votar.
+          description: ID del post.
       responses:
         '200':
-          description: Voto procesado correctamente.
+          description: Voto procesado.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/VoteResponse'
-              example:
-                comment_id: 15
-                status: success
-                action: flipped
-                new_value: -1
         '401':
-          description: No autorizado. La clave API no es válida o falta.
+          description: No autorizado.
         '404':
           description: Post no encontrado.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Post not found
 
   # --- COMENTARIOS ---
   /api/v1/posts/{post_id}/comments:
     parameters:
       - name: post_id
         in: path
-        description: ID del post al que pertenece el comentario.
+        description: ID del post al que pertenecen los comentarios.
         required: true
         schema:
-          type: string
+          type: integer
     get:
-      summary: Listar comentarios de un post
+      summary: Listar comentarios
+      description: Obtiene los comentarios de primer nivel de un post, con opción de ordenación.
       tags: [Comments]
-      security:
-      - ApiKeyAuth: []
       parameters:
-        # --- DESPLEGABLE DE ORDENACIÓN (COMENTARIOS) ---
         - in: query
           name: sort
-          description: Criterio de ordenación
+          description: Criterio de ordenación.
           schema:
             type: string
             enum: [top, new, old]
             default: top
-      
       responses:
         '200':
-          description: Lista de comentarios
+          description: Lista de comentarios recuperada.
           content:
             application/json:
               schema:
@@ -624,200 +714,127 @@ paths:
                 properties:
                   comments:
                     type: array
-                    description: Lista de comentarios de primer nivel
                     items:
-                      "$ref": "#/components/schemas/Comment"
-                required:
-                - comments
+                      $ref: '#/components/schemas/Comment'
         '404':
-          description: Post no encontrado
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Post not found
-                required:
-                - error
+          description: Post no encontrado.
     post:
-      summary: Crea un comentario
-      tags:
-      - Comments
+      summary: Crear comentario
+      description: Añade un nuevo comentario a un post o responde a otro comentario.
+      tags: [Comments]
       security:
-      - ApiKeyAuth: []
-      responses:
-        '201':
-          description: Comentario creado exitosamente
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  comment:
-                    "$ref": "#/components/schemas/Comment"
-        '422':
-          description: Faltan parámetros o son inválidos
-        '404':
-          description: Post no encontrado
-        '401':
-          description: No autorizado (falta cabecera x-api-key)
+        - ApiKeyAuth: []
       requestBody:
+        required: true
         content:
           application/json:
             schema:
               type: object
+              required: [comment]
               properties:
                 comment:
                   type: object
+                  required: [content]
                   properties:
                     content:
                       type: string
-                      description: Contenido del comentario (obligatorio)
+                      description: Texto del comentario.
                     parent_id:
                       type: integer
                       nullable: true
-                      description: ID del comentario padre (opcional, para respuestas)
-                  required:
-                  - content
-              required:
-              - comment
-  "/api/v1/comments/{id}":
-    parameters:
-    - name: id
-      in: path
-      description: ID del comentario.
-      required: true
-      schema:
-        type: string
-    get:
-      summary: Mostrar un comentario
-      tags:
-      - Comments
-      security:
-      - ApiKeyAuth: []
+                      description: ID del comentario padre (si es una respuesta).
       responses:
-        '200':
-          description: Comentario encontrado
+        '201':
+          description: Comentario creado.
           content:
             application/json:
               schema:
                 type: object
                 properties:
                   comment:
-                    "$ref": "#/components/schemas/Comment"
-        '404':
-          description: Commetario no encontrado
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Comment not found
-    patch:
-      summary: Editar un comentario
-      tags:
-      - Comments
-      security:
-      - ApiKeyAuth: []
-      responses:
-        '200':
-          description: Comentario actualizado exitosamente
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  comment:
-                    "$ref": "#/components/schemas/Comment"
+                    $ref: '#/components/schemas/Comment'
         '422':
-          description: Contenido no procesable (Contenido vacío)
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  errors:
-                    type: array
-                    items:
-                      type: string
-        '403':
-          description: Prohibido (Usuario no es el dueño del comentario)
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Forbidden
+          description: Error de validación.
         '404':
-          description: Commetario no encontrado
+          description: Post no encontrado.
+        '401':
+          description: No autorizado.
+
+  /api/v1/comments/{id}:
+    parameters:
+      - name: id
+        in: path
+        description: ID del comentario.
+        required: true
+        schema:
+          type: integer
+    get:
+      summary: Ver comentario
+      description: Obtiene el detalle de un comentario específico.
+      tags: [Comments]
+      responses:
+        '200':
+          description: Comentario encontrado.
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  error:
-                    type: string
-                    example: Comment not found
+                  comment:
+                    $ref: '#/components/schemas/Comment'
+        '404':
+          description: Comentario no encontrado.
+    patch:
+      summary: Editar comentario
+      description: Modifica el contenido de un comentario (solo el autor).
+      tags: [Comments]
+      security:
+        - ApiKeyAuth: []
       requestBody:
         content:
           application/json:
             schema:
               type: object
+              required: [comment]
               properties:
                 comment:
                   type: object
+                  required: [content]
                   properties:
                     content:
                       type: string
-                      description: Nuevo contenido del comentario (obligatorio)
-                  required:
-                  - content
-              required:
-              - comment
+                      description: Nuevo contenido del comentario.
+      responses:
+        '200':
+          description: Comentario actualizado.
+        '422':
+          description: Contenido no válido.
+        '403':
+          description: Prohibido (no eres el autor).
+        '404':
+          description: Comentario no encontrado.
     delete:
-      summary: Eliminar un comentario
-      tags:
-      - Comments
+      summary: Eliminar comentario
+      description: Borra un comentario (solo el autor).
+      tags: [Comments]
       security:
-      - ApiKeyAuth: []
+        - ApiKeyAuth: []
       responses:
         '204':
-          description: Comentario eliminaddo
+          description: Comentario eliminado.
         '403':
-          description: Prohibido (Usuario no es el dueño del comentario)
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Forbidden
+          description: Prohibido.
         '404':
-          description: Commetario no encontrado
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Comment not found
+          description: No encontrado.
+
   /api/v1/comments/{id}/upvote:
     post:
-      tags:
-        - Comments
-      summary: Aplica un voto positivo o deshace un voto existente.
+      tags: [Comments]
+      summary: Aplica un voto positivo o deshace uno existente
       description: |
-        Si el usuario no ha votado, crea un voto positivo (+1).
-        Si el usuario tiene un voto negativo, lo cambia a positivo (+1) (FLIP).
-        Si el usuario ya tiene un voto positivo, lo elimina (UNDO).
+        Si no ha votado: crea voto +1.
+        Si tenía voto -1: cambia a +1.
+        Si ya tenía voto +1: lo elimina.
       operationId: upvoteComment
       security:
         - ApiKeyAuth: []
@@ -827,41 +844,27 @@ paths:
           required: true
           schema:
             type: integer
-          description: ID del comentario a votar.
+          description: ID del comentario.
       responses:
         '200':
-          description: Voto procesado correctamente.
+          description: Voto procesado.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/VoteResponse'
-              example:
-                comment_id: 15
-                status: success
-                action: created
-                new_value: 1
         '401':
-          description: No autorizado. La clave API no es válida o falta.
+          description: No autorizado.
         '404':
           description: Comentario no encontrado.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Comment not found
 
   /api/v1/comments/{id}/downvote:
     post:
-      tags:
-        - Comments
-      summary: Aplica un voto negativo o deshace un voto existente.
+      tags: [Comments]
+      summary: Aplica un voto negativo o deshace uno existente
       description: |
-        Si el usuario no ha votado, crea un voto negativo (-1).
-        Si el usuario tiene un voto positivo, lo cambia a negativo (-1) (FLIP).
-        Si el usuario ya tiene un voto negativo, lo elimina (UNDO).
+        Si no ha votado: crea voto -1.
+        Si tenía voto +1: cambia a -1.
+        Si ya tenía voto -1: lo elimina.
       operationId: downvoteComment
       security:
         - ApiKeyAuth: []
@@ -871,104 +874,96 @@ paths:
           required: true
           schema:
             type: integer
-          description: ID del comentario a votar.
+          description: ID del comentario.
       responses:
         '200':
-          description: Voto procesado correctamente.
+          description: Voto procesado.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/VoteResponse'
-              example:
-                comment_id: 15
-                status: success
-                action: flipped
-                new_value: -1
         '401':
-          description: No autorizado. La clave API no es válida o falta.
+          description: No autorizado.
         '404':
           description: Comentario no encontrado.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Comment not found
 
   # --- GUARDADOS (SAVES) ---
-  "/api/v1/posts/{id}/save":
+  /api/v1/posts/{id}/save:
     post:
-      summary: guarda la publicacion
+      summary: Guardar post
+      description: Añade el post a la lista de guardados del usuario.
       tags: [Saves]
       security:
-      - ApiKeyAuth: []
+        - ApiKeyAuth: []
       parameters:
         - name: id
           in: path
           required: true
           schema:
             type: integer
-          description: ID de la publicación a guardar en favoritos.
+          description: ID de la publicación a guardar.
       responses:
         '200':
-          description: successful
+          description: Guardado con éxito.
         '401':
-          description: unauthorized
+          description: No autorizado.
         '422':
-          description: unprocessable entity
+          description: Error al procesar.
     delete:
-      summary: Eliminar de guardados
+      summary: Quitar post de guardados
+      description: Elimina el post de la lista de guardados.
       tags: [Saves]
       security:
-      - ApiKeyAuth: []
+        - ApiKeyAuth: []
       parameters:
         - name: id
           in: path
           required: true
           schema:
             type: integer
-          description: ID de la publicación a desguardar en favoritos.
+          description: ID de la publicación a quitar.
       responses:
         '200':
-          description: Eliminado de guardados
+          description: Eliminado de guardados.
         '404':
-          description: No encontrado en guardados
-  "/api/v1/comments/{comment_id}/save":
+          description: No estaba guardado.
+
+  /api/v1/comments/{comment_id}/save:
     post:
-      summary: guarda el comentario
+      summary: Guardar comentario
+      description: Añade el comentario a la lista de guardados.
       tags: [Saves]
       security:
-      - ApiKeyAuth: []
+        - ApiKeyAuth: []
       parameters:
         - name: comment_id
           in: path
           required: true
           schema:
             type: integer
-          description: ID del comentario a guardar en favoritos.
+          description: ID del comentario a guardar.
       responses:
         '200':
-          description: successful
+          description: Guardado con éxito.
         '401':
-          description: unauthorized
+          description: No autorizado.
         '422':
-          description: unprocessable entity
+          description: Error al procesar.
     delete:
-      summary: Eliminar de guardados
+      summary: Quitar comentario de guardados
+      description: Elimina el comentario de la lista de guardados.
       tags: [Saves]
       security:
-      - ApiKeyAuth: []
+        - ApiKeyAuth: []
       parameters:
         - name: comment_id
           in: path
           required: true
           schema:
             type: integer
-          description: ID del comentario a guardar en favoritos.
+          description: ID del comentario a quitar.
       responses:
         '200':
-          description: Eliminado de guardados
+          description: Eliminado de guardados.
         '404':
-          description: No encontrado en guardados
+          description: No estaba guardado.
