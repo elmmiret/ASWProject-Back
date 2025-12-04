@@ -592,6 +592,13 @@ paths:
 
   # --- COMENTARIOS ---
   /api/v1/posts/{post_id}/comments:
+    parameters:
+      - name: post_id
+        in: path
+        description: ID del post al que pertenece el comentario.
+        required: true
+        schema:
+          type: string
     get:
       summary: Listar comentarios de un post
       tags: [Comments]
