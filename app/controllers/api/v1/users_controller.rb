@@ -14,7 +14,6 @@ class Api::V1::UsersController < Api::V1::BaseController
 
   # PUT/PATCH /api/v1/users/me
   def update
-    # Usamos @current_user porque en la API solo permitimos editar el propio perfil
     if @current_user.update(user_params)
       render json: @current_user, status: :ok
     else
@@ -31,13 +30,10 @@ class Api::V1::UsersController < Api::V1::BaseController
   private
 
   def user_params
-    # FIX: Hacemos el método flexible para aceptar JSON de Swagger (plano) y de Rails (anidado)
     if params[:user].present?
-      # Caso 1: JSON anidado { "user": { "username": "..." } }
-      params.require(:user).permit(:username, :full_name, :avatar, :banner)
+      params.require(:user).permit(:username, :full_name, :avatar, :banner, :bio)
     else
-      # Caso 2: JSON plano { "username": "..." } (Lo que envía Swagger)
-      params.permit(:username, :full_name, :avatar, :banner)
+      params.permit(:username, :full_name, :avatar, :banner, :bio)
     end
   end
 end
