@@ -14,6 +14,7 @@ one:
   posts_count: 0
   comments_count: 0
   views: 0
+  api_key: "test_api_key_one"
 #
 two: 
   full_name: Jane Doe1
@@ -25,3 +26,4 @@ two:
   posts_count: 0
   comments_count: 0
   views: 0
+  api_key: "test_api_key_two"
