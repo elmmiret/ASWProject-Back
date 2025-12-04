@@ -930,17 +930,6 @@ paths:
           schema:
             type: integer
           description: ID de la publicación a desguardar en favoritos.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                post_id:
-                  type: integer
-                comment_id:
-                  type: integer
       responses:
         '200':
           description: Eliminado de guardados
@@ -978,17 +967,6 @@ paths:
           schema:
             type: integer
           description: ID del comentario a guardar en favoritos.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                post_id:
-                  type: integer
-                comment_id:
-                  type: integer
       responses:
         '200':
           description: Eliminado de guardados
