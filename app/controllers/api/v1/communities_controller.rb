@@ -1,5 +1,5 @@
 class Api::V1::CommunitiesController < Api::V1::BaseController
-  #skip_before_action :authenticate_user_with_api_key!, only: [ :index, :show ]
+  # skip_before_action :authenticate_user_with_api_key!, only: [ :index, :show ]
 
   # GET /api/v1/communities
   def index
