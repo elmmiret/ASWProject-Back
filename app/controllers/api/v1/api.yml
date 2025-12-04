@@ -115,23 +115,30 @@ paths:
       security:
         - ApiKeyAuth: []
       requestBody:
+        required: true
         content:
           multipart/form-data:
             schema:
               type: object
+              # Esto hace que username y full_name sean obligatorios (sin checkbox de null)
+              required:
+                - username
+                - full_name
               properties:
-                user[username]:
+                username:
                   type: string
-                user[full_name]:
+                full_name:
                   type: string
-                user[bio]:
+                bio:
                   type: string
-                user[avatar]:
-                  type: string
-                  format: binary
-                user[banner]:
+                avatar:
                   type: string
                   format: binary
+                  description: Archivo de imagen para el avatar
+                banner:
+                  type: string
+                  format: binary
+                  description: Archivo de imagen para el banner
       responses:
         '200':
           description: Usuario actualizado
