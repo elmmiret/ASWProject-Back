@@ -1,25 +1,25 @@
 class Api::V1::CommunitiesController < Api::V1::BaseController
-  skip_before_action :authenticate_user_with_api_key!, only: [:index, :show]
+  skip_before_action :authenticate_user_with_api_key!, only: [ :index, :show ]
 
   # GET /api/v1/communities
   def index
     # 1. Definimos la consulta base optimizada
     base_scope = Community.left_joins(:posts, :subscriptions)
-                          .select("communities.*, 
-                                   COUNT(DISTINCT posts.id) AS posts_size, 
+                          .select("communities.*,
+                                   COUNT(DISTINCT posts.id) AS posts_size,
                                    SUM(COALESCE(posts.comments_count, 0)) AS total_comments_count,
                                    COUNT(DISTINCT subscriptions.id) AS members_size")
                           .group("communities.id")
                           .order(name: :asc)
 
     # 2. Aplicamos filtros
-    if params[:filter] == 'subscribed' && @current_user
+    if params[:filter] == "subscribed" && @current_user
       # Filtramos sobre el scope optimizado usando los IDs de las comunidades suscritas
       @communities = base_scope.where(id: @current_user.subscribed_community_ids)
 
       # --- CORRECCIÓN ERROR 500 / 404 PERSONALIZADO ---
       if @communities.empty?
-        return render json: { 
+        return render json: {
           error: "NOT_SUBSCRIBED_COMMUNITIES",
           message: "You haven't subscribed to any communities yet."
         }, status: :not_found
@@ -29,7 +29,7 @@ class Api::V1::CommunitiesController < Api::V1::BaseController
     end
 
     # 3. Renderizamos incluyendo los métodos virtuales que HEMOS CREADO en el select
-    render json: @communities.as_json(methods: [:posts_size, :total_comments_count, :members_size])
+    render json: @communities.as_json(methods: [ :posts_size, :total_comments_count, :members_size ])
   end
 
   # GET /api/v1/communities/:id
@@ -37,22 +37,22 @@ class Api::V1::CommunitiesController < Api::V1::BaseController
     @community = Community.find_by_name!(params[:id])
 
     json_response = @community.as_json(
-      include: { 
-        user: { only: [:username, :id] },
+      include: {
+        user: { only: [ :username, :id ] },
         posts: {
           include: {
-            user: { only: [:username, :avatar_url] }
+            user: { only: [ :username, :avatar_url ] }
           }
         }
       }
     )
 
-    json_response['posts_size'] = @community.posts.count
-    json_response['total_comments_count'] = @community.posts.sum(:comments_count)
-    json_response['members_size'] = @community.subscriptions.count
+    json_response["posts_size"] = @community.posts.count
+    json_response["total_comments_count"] = @community.posts.sum(:comments_count)
+    json_response["members_size"] = @community.subscriptions.count
 
-    if json_response['posts']
-      json_response['posts'].sort_by! { |p| p['created_at'] }.reverse!
+    if json_response["posts"]
+      json_response["posts"].sort_by! { |p| p["created_at"] }.reverse!
     end
 
     render json: json_response
