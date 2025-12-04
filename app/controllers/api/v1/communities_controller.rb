@@ -56,9 +56,6 @@ class Api::V1::CommunitiesController < Api::V1::BaseController
     @community.user = @current_user
 
     if @community.save
-      # --- CORRECCIÓN ERROR 500 ---
-      # Al crear, devolvemos el objeto simple SIN intentar acceder a 'posts_size'
-      # (porque una comunidad nueva siempre tiene 0 posts y 0 miembros)
       render json: @community, status: :created
     else
       render json: { errors: @community.errors.full_messages }, status: :unprocessable_entity
