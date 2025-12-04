@@ -826,13 +826,19 @@ paths:
                     example: Comment not found
 
   # --- GUARDADOS (SAVES) ---
-  "/api/v1/posts/{post_id}/save":
+  "/api/v1/posts/{id}/save":
     post:
       summary: guarda la publicacion
       tags: [Saves]
       security:
       - ApiKeyAuth: []
-      parameters: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: ID de la publicación a guardar en favoritos.
       responses:
         '200':
           description: successful
@@ -843,6 +849,15 @@ paths:
     delete:
       summary: Eliminar de guardados
       tags: [Saves]
+      security:
+      - ApiKeyAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: ID de la publicación a desguardar en favoritos.
       requestBody:
         required: true
         content:
@@ -865,7 +880,13 @@ paths:
       tags: [Saves]
       security:
       - ApiKeyAuth: []
-      parameters: []
+      parameters:
+        - name: comment_id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: ID del comentario a guardar en favoritos.
       responses:
         '200':
           description: successful
@@ -876,6 +897,15 @@ paths:
     delete:
       summary: Eliminar de guardados
       tags: [Saves]
+      security:
+      - ApiKeyAuth: []
+      parameters:
+        - name: comment_id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: ID del comentario a guardar en favoritos.
       requestBody:
         required: true
         content:
