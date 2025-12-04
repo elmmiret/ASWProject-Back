@@ -1,7 +1,7 @@
 class Api::V1::UsersController < Api::V1::BaseController
   # GET /api/v1/users/:id
   def show
-    @user = User.find(params[:id])
+    @user = User.find_by!(username: params[:username])
     render json: @user, status: :ok
   rescue ActiveRecord::RecordNotFound
     render json: { error: "User not found" }, status: :not_found

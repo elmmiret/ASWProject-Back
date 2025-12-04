@@ -276,18 +276,18 @@ paths:
         '401':
           description: No autorizado.
 
-  /api/v1/users/{id}:
+  /api/v1/users/{username}:
     get:
-      summary: Obtener usuario por ID
+      summary: Obtener usuario por nombre de usuario
       description: Devuelve la información pública de un usuario específico.
       tags: [Users]
       parameters:
         - in: path
-          name: id
+          name: username
           schema:
-            type: integer
+            type: string
           required: true
-          description: ID del usuario a consultar.
+          description: Nombre de usuario del usuario a consultar.
       responses:
         '200':
           description: Usuario encontrado.
@@ -592,14 +592,10 @@ paths:
               required:
                 - 'post[title]'
                 - 'post[content]'
-                - 'post[community_id]'
               properties:
                 'post[title]':
                   type: string
                   description: Nuevo título.
-                'post[community_id]':
-                  type: string
-                  description: ID de la comunidad.
                 'post[url]':
                   type: string
                   description: Nueva URL.

@@ -6,7 +6,7 @@ Rails.application.routes.draw do
   # --- API ROUTES ---
   namespace :api, defaults: { format: :json } do
     namespace :v1 do
-      resources :users, only: [ :show ] do
+      resources :users, only: [ :show ], param: :username do
         collection do
           get "me"                       # Para ver el perfil (Api::V1::UsersController#me)
           put "me", to: "users#update"   # Para actualizar (Api::V1::UsersController#update)
