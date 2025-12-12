@@ -47,13 +47,13 @@ class Api::V1::PostsController < Api::V1::BaseController
     # POST /api/v1/posts/:id/upvote
     def upvote
       result = Vote.handle_vote_for(votable: @post, user: @current_user, new_value: 1)
-      render json: { post_id: @post.id }.merge(result), status: :ok
+      render json: { post_id: @post.id, score: @post.score }.merge(result), status: :ok
     end
 
     # POST /api/v1/posts/:id/downvote
     def downvote
       result = Vote.handle_vote_for(votable: @post, user: @current_user, new_value: -1)
-    render json: { post_id: @post.id }.merge(result), status: :ok
+    render json: { post_id: @post.id, score: @post.score }.merge(result), status: :ok
     end
 
     private
