@@ -7,7 +7,13 @@ class User < ApplicationRecord
 
   before_create :generate_api_key
 
-  validates :username, presence: true, uniqueness: { case_sensitive: false }
+  validates :username,
+    presence: true,
+    uniqueness: { case_sensitive: false },
+    format: {
+      with: /\A[a-zA-Z0-9_-]+\Z/,
+      message: "Solo puede contener letras, números, guiones bajos o guiones"
+    }
 
   has_one_attached :avatar
   has_one_attached :banner
