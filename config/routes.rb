@@ -29,7 +29,7 @@ Rails.application.routes.draw do
         resource :save, only: [ :create, :destroy ], controller: "saves"
       end
 
-      resources :comments, only: [ :show, :update, :destroy ] do
+      resources :comments, only: [ :index, :show, :update, :destroy ] do
         member do
           post "upvote"
           post "downvote"

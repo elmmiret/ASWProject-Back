@@ -6,9 +6,14 @@ class Api::V1::CommentsController < Api::V1::BaseController
   before_action :authorize_user!, only: [ :update, :destroy ]
 
   # GET /api/v1/posts/:post_id/comments
+  # GET /api/v1/comments
   def index
-    @post = Post.find(params[:post_id])
-    @comments = @post.comments.where(parent_id: nil)
+    if params[:post_id].present?
+      @post = Post.find(params[:post_id])
+      @comments = @post.comments.where(parent_id: nil)
+    else
+      @comments = Comment.where(parent_id: nil)
+    end
     @comments = apply_comment_sorting(@comments)
 
     render json: @comments, include: "**", status: :ok
