@@ -50,13 +50,13 @@ class Api::V1::CommentsController < Api::V1::BaseController
   # POST /api/v1/comments/:id/upvote
   def upvote
     result = Vote.handle_vote_for(votable: @comment, user: @current_user, new_value: 1)
-    render json: { comment_id: @comment.id }.merge(result), status: :ok
+    render json: { comment_id: @comment.id, score: @comment.score }.merge(result), status: :ok
   end
 
   # POST /api/v1/comments/:id/downvote
   def downvote
     result = Vote.handle_vote_for(votable: @comment, user: current_user, new_value: -1)
-    render json: { comment_id: @comment.id }.merge(result), status: :ok
+    render json: { comment_id: @comment.id, score: @comment.score }.merge(result), status: :ok
   end
 
   private
