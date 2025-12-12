@@ -1,5 +1,17 @@
 class Api::V1::CommunitiesController < Api::V1::BaseController
+  include Rails.application.routes.url_helpers
   # skip_before_action :authenticate_user_with_api_key!, only: [ :index, :show ]
+
+  def default_url_options
+    # Check the current environment to ensure the correct host is provided.
+    if Rails.env.production?
+      # Use the production domain you configured.
+      { host: "https://projecte-asw.onrender.com" }
+    else
+      # Use the standard development host.
+      { host: "http://localhost:3000" }
+    end
+  end
 
   # GET /api/v1/communities
   def index
@@ -48,7 +60,8 @@ class Api::V1::CommunitiesController < Api::V1::BaseController
         }
       }
     )
-
+    json_response["avatar"] = rails_blob_url(@community.avatar, only_path: false) if @community.avatar.attached?
+    json_response["banner"] = rails_blob_url(@community.banner, only_path: false) if @community.banner.attached?
     json_response["posts_size"] = @community.posts.count
     json_response["total_comments_count"] = @community.posts.sum(:comments_count)
     json_response["members_size"] = @community.subscriptions.count
