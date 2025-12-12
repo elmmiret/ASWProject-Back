@@ -10,9 +10,9 @@ class Api::V1::CommentsController < Api::V1::BaseController
   def index
     if params[:post_id].present?
       @post = Post.find(params[:post_id])
-      @comments = @post.comments.where(parent_id: nil)
+      @comments = @post.comments.top_level.includes(:user, post: [ :community ])
     else
-      @comments = Comment.where(parent_id: nil)
+      @comments = Comment.top_level.includes(:user, post: [ :community ])
     end
     @comments = apply_comment_sorting(@comments)
 
