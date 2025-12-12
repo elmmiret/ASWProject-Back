@@ -12,6 +12,8 @@ Rails.application.routes.draw do
           put "me", to: "users#update"   # Para actualizar (Api::V1::UsersController#update)
           patch "me", to: "users#update" # Para actualizar parcial (Api::V1::UsersController#update)
           delete "me", to: "users#destroy" # Para eliminar (Api::V1::UsersController#destroy)
+          get "me/posts", to: "users#me_posts"
+          get "me/comments", to: "users#me_comments"
         end
       end
 
