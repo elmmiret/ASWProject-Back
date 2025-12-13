@@ -14,6 +14,8 @@ Rails.application.routes.draw do
           delete "me", to: "users#destroy" # Para eliminar (Api::V1::UsersController#destroy)
           get "me/posts", to: "users#me_posts"
           get "me/comments", to: "users#me_comments"
+          get "me/saved_posts", to: "users#me_saved_posts"
+          get "me/saved_comments", to: "users#me_saved_comments"
         end
 
         resources :posts, only: [ :index ], controller: "users/posts"
