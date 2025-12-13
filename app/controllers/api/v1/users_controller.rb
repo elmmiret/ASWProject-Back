@@ -1,7 +1,9 @@
 class Api::V1::UsersController < Api::V1::BaseController
+  before_action :authenticate_user_with_api_key!, only: [ :me, :me_posts, :me_comments, :update, :destroy ]
+
   # GET /api/v1/users/:id
   def show
-    @user = User.find_by!(username: params[:username])
+    @user = User.find_by!(id: params[:id])
     render json: @user, status: :ok
   rescue ActiveRecord::RecordNotFound
     render json: { error: "User not found" }, status: :not_found
@@ -14,12 +16,9 @@ class Api::V1::UsersController < Api::V1::BaseController
 
   # GET /api/v1/users/me/posts
   def me_posts
-    @posts = @current_user.posts
+    @posts = @current_user.posts.includes(:user, :community)
     @posts = apply_post_sorting(@posts)
-    render json: @posts.as_json(include: {
-      user: { only: [ :username, :avatar_url ] },
-      community: { only: [ :name, :title ] }
-    })
+    render json: @posts, each_serializer: PostSummarySerializer, status: :ok
   end
 
   # GET /api/v1/users/me/comments

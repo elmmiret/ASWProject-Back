@@ -5,17 +5,22 @@ class Api::V1::PostsController < Api::V1::BaseController
 
     # GET /api/v1/posts
     def index
-      @posts = Post.all
+      @posts = Post.all.includes(:user, :community)
       @posts = apply_post_sorting(@posts)
-      render json: @posts.as_json(include: {
-        user: { only: [ :username, :avatar_url ] },
-        community: { only: [ :name, :title ] }
-      })
+      render json: @posts, each_serializer: PostSummarySerializer, status: :ok
     end
 
     # GET /api/v1/posts/:id
     def show
-      render json: @post.as_json(include: :comments)
+      @post = Post.includes(
+        :user,
+        :community,
+        { top_level_comments: [
+          :user,
+          { replies: [ :user ] }
+        ] }
+      ).find(params[:id])
+      render json: @post, include: "**", status: :ok
     end
 
     # POST /api/v1/posts

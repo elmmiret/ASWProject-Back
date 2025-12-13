@@ -6,9 +6,7 @@ Rails.application.routes.draw do
   # --- API ROUTES ---
   namespace :api, defaults: { format: :json } do
     namespace :v1 do
-      resources :users, only: [ :show ], param: :username do
-        resources :posts, only: [ :index ], controller: "users/posts"
-        resources :comments, only: [ :index ], controller: "users/comments"
+      resources :users, only: [ :show ] do
         collection do
           get "me"                       # Para ver el perfil (Api::V1::UsersController#me)
           put "me", to: "users#update"   # Para actualizar (Api::V1::UsersController#update)
@@ -17,6 +15,9 @@ Rails.application.routes.draw do
           get "me/posts", to: "users#me_posts"
           get "me/comments", to: "users#me_comments"
         end
+
+        resources :posts, only: [ :index ], controller: "users/posts"
+        resources :comments, only: [ :index ], controller: "users/comments"
       end
 
       resources :communities, only: [ :index, :show, :create ] do
