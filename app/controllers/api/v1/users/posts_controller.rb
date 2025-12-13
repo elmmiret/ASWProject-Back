@@ -2,13 +2,10 @@ class Api::V1::Users::PostsController < Api::V1::BaseController
   rescue_from ActiveRecord::RecordNotFound, with: :not_found
 
   def index
-    @user = User.find_by!(username: params[:user_username])
-    @posts = @user.posts
+    @user = User.find_by!(id: params[:user_id])
+    @posts = @user.posts.includes(:user, :community)
     @posts = apply_post_sorting(@posts)
-    render json: @posts.as_json(include: {
-        user: { only: [ :username, :avatar_url ] },
-        community: { only: [ :name, :title ] }
-    }).to_json, status: :ok
+    render json: @posts, each_serializer: PostSummarySerializer, status: :ok
   end
 
   def not_found(exception)

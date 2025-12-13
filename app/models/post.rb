@@ -1,5 +1,7 @@
 class Post < ApplicationRecord
   has_many :comments, dependent: :destroy
+  has_many :top_level_comments, -> { where(parent_id: nil) },
+           class_name: "Comment"
   belongs_to :user, counter_cache: true
   has_one_attached :image
   has_many :votes, as: :votable, dependent: :destroy
