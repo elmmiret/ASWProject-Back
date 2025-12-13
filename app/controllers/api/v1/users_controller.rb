@@ -1,5 +1,6 @@
 class Api::V1::UsersController < Api::V1::BaseController
-  before_action :authenticate_user_with_api_key!, only: [ :me, :me_posts, :me_comments, :update, :destroy ]
+  before_action :authenticate_user_with_api_key!, only: [ :me, :me_posts, :me_comments,
+                :me_saved_posts, :me_saved_comments, :update, :destroy ]
 
   # GET /api/v1/users/:id
   def show
@@ -26,6 +27,18 @@ class Api::V1::UsersController < Api::V1::BaseController
     @comments = @current_user.comments.top_level.includes(:user, post: [ :community ])
     @comments = apply_comment_sorting(@comments)
     render json: @comments, include: "**", status: :ok
+  end
+
+  def me_saved_posts
+    @posts = @current_user.saved_posts.includes(:user, :community)
+    @posts = apply_post_sorting(@posts)
+    render json: @posts, each_serializer: PostSummarySerializer, status: :ok
+  end
+
+  def me_saved_comments
+    @comments = @current_user.saved_comments.includes(:user, post: [ :community ])
+    @comments = apply_comment_sorting(@comments)
+    render json: @comments, each_serializer: CommentSummarySerializer, status: :ok
   end
 
   # PUT/PATCH /api/v1/users/me
