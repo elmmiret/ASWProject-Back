@@ -95,3 +95,6 @@ gem "active_model_serializers"
 
 # Allow upvotes
 gem "acts_as_votable"
+
+# Paginator
+gem "kaminari"
