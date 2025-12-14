@@ -971,7 +971,7 @@ paths:
           schema:
             type: string
             enum: [top, new, old]
-            default: top
+            default: new
       responses:
         '200':
           description: Lista de comentarios recuperada con éxito.
