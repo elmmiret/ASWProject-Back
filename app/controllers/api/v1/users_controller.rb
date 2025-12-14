@@ -29,12 +29,14 @@ class Api::V1::UsersController < Api::V1::BaseController
     render json: @comments, include: "**", status: :ok
   end
 
+  # GET /api/v1/users/me/saved_posts
   def me_saved_posts
     @posts = @current_user.saved_posts.includes(:user, :community)
     @posts = apply_post_sorting(@posts)
     render json: @posts, each_serializer: PostSummarySerializer, status: :ok
   end
 
+  # GET /api/v1/users/me/saved_comments
   def me_saved_comments
     @comments = @current_user.saved_comments.includes(:user, post: [ :community ])
     @comments = apply_comment_sorting(@comments)

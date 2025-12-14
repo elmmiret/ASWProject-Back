@@ -1,6 +1,7 @@
 class Api::V1::Users::PostsController < Api::V1::BaseController
   rescue_from ActiveRecord::RecordNotFound, with: :not_found
 
+  # GET /api/v1/users/:id/posts
   def index
     @user = User.find_by!(id: params[:user_id])
     @posts = @user.posts.includes(:user, :community)

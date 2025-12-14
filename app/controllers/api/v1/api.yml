@@ -387,7 +387,7 @@ paths:
   /api/v1/users/{id}/posts:
     get:
       summary: Listar posts de un usuario por ID
-      description: Obtiene los posts creados por un usuario específico (por su ID). Permite paginación y ordenación.
+      description: Obtiene los posts creados por un usuario específico (por su ID).
       tags: [Users, Posts]
       parameters:
         - in: path
@@ -424,7 +424,7 @@ paths:
   /api/v1/users/{id}/comments:
     get:
       summary: Listar comentarios de un usuario por ID (Nivel superior)
-      description: Obtiene los comentarios de nivel superior realizados por un usuario específico (por su ID). Permite paginación y ordenación.
+      description: Obtiene los comentarios de nivel superior realizados por un usuario específico (por su ID).
       tags: [Users, Comments]
       parameters:
         - in: path
@@ -947,7 +947,7 @@ paths:
         '404':
           description: Post no encontrado.
 
-  /api/v1/post/subscribed:
+  /api/v1/posts/subscribed:
     get:
       summary: Listar posts de comunidades suscritas
       description: Obtiene todos los posts que pertenecen a las comunidades a las que el usuario autenticado está suscrito.
