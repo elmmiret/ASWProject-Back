@@ -83,8 +83,13 @@ components:
           type: string
           description: Título visible o nombre completo de la comunidad.
           example: 'Comunidad de Ruby'
+        avatar:
+          type: string
+          description: Enlace del avatar de la comunidad.
+        banner:
+          type: string
+          description: Enlace del banner de la comunidad.
         user:
-          description: Creador o administrador de la comunidad.
           $ref: '#/components/schemas/User'
 
     Post:
@@ -119,7 +124,6 @@ components:
           format: date-time
           description: Fecha de creación.
         user:
-          description: Autor de la publicación.
           $ref: '#/components/schemas/User'
         community:
           type: object
@@ -162,7 +166,6 @@ components:
           description: Puntuación total de votos.
           example: 15
         user:
-          description: Autor del comentario.
           $ref: '#/components/schemas/User'
         replies:
           type: array
@@ -928,6 +931,33 @@ paths:
         '404':
           description: Post no encontrado.
 
+  /api/v1/post/subscribed:
+    get:
+      summary: Listar posts de comunidades suscritas
+      description: Obtiene todos los posts que pertenecen a las comunidades a las que el usuario autenticado está suscrito.
+      tags: [Posts, Subscriptions]
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - in: query
+          name: sort
+          description: Criterio de ordenación.
+          schema:
+            type: string
+            enum: [top, new, old]
+            default: new
+      responses:
+        '200':
+          description: Lista de posts recuperada con éxito.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Post'
+        '401':
+          description: No autorizado.
+
   # --- COMENTARIOS ---
   /api/v1/comments:
     get:
@@ -1154,6 +1184,33 @@ paths:
           description: No autorizado.
         '404':
           description: Comentario no encontrado.
+  
+  /api/v1/comments/subscribed:
+    get:
+      summary: Listar comentarios de comunidades suscritas
+      description: Obtiene todos los comentarios (top-level y respuestas) de los posts que pertenecen a las comunidades a las que el usuario autenticado está suscrito.
+      tags: [Comments, Subscriptions]
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - in: query
+          name: sort
+          description: Criterio de ordenación.
+          schema:
+            type: string
+            enum: [top, new, old]
+            default: new
+      responses:
+        '200':
+          description: Lista de comentarios recuperada con éxito.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Comment'
+        '401':
+          description: No autorizado.
 
   # --- GUARDADOS (SAVES) ---
   /api/v1/posts/{id}/save:
