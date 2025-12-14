@@ -203,6 +203,82 @@ security:
   - ApiKeyAuth: []
 
 paths:
+  # --- BÚSQUEDA (SEARCH) ---
+  /api/v1/search:
+    get:
+      summary: Buscar posts y comentarios
+      description: |
+        Realiza una búsqueda global en títulos y contenidos de posts, y en contenidos de comentarios.
+        Devuelve resultados paginados de posts y comentarios, ordenados según el criterio especificado.
+      tags: [Search]
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+          required: true
+          description: El término de búsqueda a aplicar en posts y comentarios.
+          example: 'rails'
+        - in: query
+          name: sort
+          description: Criterio de ordenación para los resultados.
+          schema:
+            type: string
+            enum: [new, old, top]
+            default: top
+        - in: query
+          name: page
+          description: Número de página para la paginación.
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - in: query
+          name: per_page
+          description: Número de elementos por página.
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Resultados de la búsqueda paginados.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  posts:
+                    type: array
+                    description: Lista paginada de posts coincidentes.
+                    items:
+                      # Asumiendo que PostSummarySerializer devuelve una versión resumida del Post
+                      # Aquí usamos Post, pero en un entorno real usarías un PostSummary ref.
+                      $ref: '#/components/schemas/Post' 
+                  comments:
+                    type: array
+                    description: Lista paginada de comentarios coincidentes.
+                    items:
+                      # Asumiendo que CommentSummarySerializer devuelve una versión resumida del Comment
+                      $ref: '#/components/schemas/Comment'
+                  meta:
+                    type: object
+                    description: Información de paginación unificada.
+                    properties:
+                      current_page:
+                        type: integer
+                        example: 1
+                      per_page:
+                        type: integer
+                        example: 10
+                      total_pages:
+                        type: integer
+                        example: 5
+                      total_count:
+                        type: integer
+                        description: Suma total de posts y comentarios encontrados.
+                        example: 45
   # --- USUARIOS ---
   /api/v1/users/me:
     get:

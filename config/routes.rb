@@ -6,6 +6,8 @@ Rails.application.routes.draw do
   # --- API ROUTES ---
   namespace :api, defaults: { format: :json } do
     namespace :v1 do
+      get "search", to: "search#index", as: "search"
+
       resources :users, only: [ :show ] do
         collection do
           get "me"                       # Para ver el perfil (Api::V1::UsersController#me)
