@@ -104,6 +104,10 @@ components:
           type: string
           nullable: true
           description: Enlace externo asociado (si es un link-post).
+        image_url:
+          type: string
+          nullable: true
+          description: Enlace de rails blob
         score:
           type: integer
           description: Puntuación actual (votos positivos - votos negativos).
@@ -174,6 +178,9 @@ components:
         object_id:
           type: integer
           description: El ID del objeto (post o comentario) que recibió el voto.
+        score:
+          type: integer
+          description: Puntos del objeto (post o comentario)
         status:
           type: string
           enum: [success, error]
@@ -352,18 +359,18 @@ paths:
         '401':
           description: No autorizado.
 
-  /api/v1/users/{username}:
+  /api/v1/users/{id}:
     get:
       summary: Obtener usuario por nombre de usuario
       description: Devuelve la información pública de un usuario específico.
       tags: [Users]
       parameters:
         - in: path
-          name: username
+          name: id
           schema:
-            type: string
+            type: integer
           required: true
-          description: Nombre de usuario del usuario a consultar.
+          description: Identificador numérico del usuario
       responses:
         '200':
           description: Usuario encontrado.
@@ -373,6 +380,172 @@ paths:
                 $ref: '#/components/schemas/User'
         '404':
           description: Usuario no encontrado.
+  
+  /api/v1/users/{id}/posts:
+    get:
+      summary: Listar posts de un usuario por ID
+      description: Obtiene los posts creados por un usuario específico (por su ID). Permite paginación y ordenación.
+      tags: [Users, Posts]
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: El ID del usuario cuyos posts se quieren consultar.
+        - in: query
+          name: sort
+          description: Criterio de ordenación.
+          schema:
+            type: string
+            enum: [new, old, top]
+            default: new
+      responses:
+        '200':
+          description: Posts del usuario recuperados.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Post'
+        '404':
+          description: Usuario no encontrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: "User not found"
+
+  /api/v1/users/{id}/comments:
+    get:
+      summary: Listar comentarios de un usuario por ID (Nivel superior)
+      description: Obtiene los comentarios de nivel superior realizados por un usuario específico (por su ID). Permite paginación y ordenación.
+      tags: [Users, Comments]
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: El ID del usuario cuyos comentarios se quieren consultar.
+        - in: query
+          name: sort
+          description: Criterio de ordenación.
+          schema:
+            type: string
+            enum: [new, old, top]
+            default: new
+      responses:
+        '200':
+          description: Comentarios del usuario recuperados.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Comment'
+        '404':
+          description: Usuario no encontrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: "User not found"
+
+  /api/v1/users/me/posts:
+    get:
+      summary: Listar posts del usuario actual
+      description: Obtiene los posts creados por el usuario autenticado. Permite ordenación.
+      tags: [Users, Posts]
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - in: query
+          name: sort
+          description: Criterio de ordenación.
+          schema:
+            type: string
+            enum: [new, old, top]
+            default: new
+      responses:
+        '200':
+          description: Posts del usuario recuperados.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Post'
+        '401':
+          description: No autorizado.
+
+  /api/v1/users/me/comments:
+    get:
+      summary: Listar comentarios del usuario actual (Nivel superior)
+      description: Obtiene los comentarios de nivel superior realizados por el usuario autenticado. Permite ordenación.
+      tags: [Users, Comments]
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - in: query
+          name: sort
+          description: Criterio de ordenación.
+          schema:
+            type: string
+            enum: [new, old, top]
+            default: new
+      responses:
+        '200':
+          description: Comentarios del usuario recuperados.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Comment'
+        '401':
+          description: No autorizado.
+
+  /api/v1/users/me/saved_posts:
+    get:
+      summary: Listar posts guardados del usuario actual
+      description: Obtiene la lista de posts que el usuario autenticado ha marcado como guardados.
+      tags: [Users, Saves]
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Posts guardados recuperados.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Post'
+        '401':
+          description: No autorizado.
+
+  /api/v1/users/me/saved_comments:
+    get:
+      summary: Listar comentarios guardados del usuario actual
+      description: Obtiene la lista de comentarios que el usuario autenticado ha marcado como guardados.
+      tags: [Users, Saves]
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Comentarios guardados recuperados.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Comment'
+        '401':
+          description: No autorizado.         
 
   # --- COMUNIDADES ---
   /api/v1/communities:
@@ -756,6 +929,29 @@ paths:
           description: Post no encontrado.
 
   # --- COMENTARIOS ---
+  /api/v1/comments:
+    get:
+      summary: Listar todos los comentarios de nivel superior
+      description: Obtiene un listado de todos los comentarios de la aplicación que no son respuestas (top-level). Permite ordenar la lista.
+      tags: [Comments]
+      parameters:
+        - in: query
+          name: sort
+          description: Criterio de ordenación.
+          schema:
+            type: string
+            enum: [top, new, old]
+            default: top
+      responses:
+        '200':
+          description: Lista de comentarios recuperada con éxito.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Comment'
+  
   /api/v1/posts/{post_id}/comments:
     parameters:
       - name: post_id
