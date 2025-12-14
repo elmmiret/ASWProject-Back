@@ -32,6 +32,9 @@ Rails.application.routes.draw do
           post "upvote"
           post "downvote"
         end
+        collection do
+          get :subscribed
+        end
         resources :comments, only: [ :index, :create ]
         resource :save, only: [ :create, :destroy ], controller: "saves"
       end

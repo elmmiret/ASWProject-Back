@@ -64,6 +64,7 @@ class Api::V1::CommentsController < Api::V1::BaseController
     render json: { comment_id: @comment.id, score: @comment.score }.merge(result), status: :ok
   end
 
+  # GET /api/v1/comments/subscribed
   def subscribed
     subscribed_community_ids = @current_user.subscribed_communities.pluck(:id)
 

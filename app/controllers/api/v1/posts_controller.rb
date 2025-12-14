@@ -1,5 +1,5 @@
 class Api::V1::PostsController < Api::V1::BaseController
-    before_action :authenticate_user_with_api_key!, only: [ :create, :update, :destroy, :upvote, :downvote ]
+    before_action :authenticate_user_with_api_key!, only: [ :create, :update, :destroy, :upvote, :downvote, :subscribed ]
     before_action :set_post, only: [ :show, :update, :destroy, :upvote, :downvote ]
     before_action :authorize_user!, only: [ :update, :destroy ]
 
@@ -58,7 +58,17 @@ class Api::V1::PostsController < Api::V1::BaseController
     # POST /api/v1/posts/:id/downvote
     def downvote
       result = Vote.handle_vote_for(votable: @post, user: @current_user, new_value: -1)
-    render json: { post_id: @post.id, score: @post.score }.merge(result), status: :ok
+      render json: { post_id: @post.id, score: @post.score }.merge(result), status: :ok
+    end
+
+    # GET /api/v1/posts/subscribed
+    def subscribed
+      subscribed_community_ids = @current_user.subscribed_communities.pluck(:id)
+      @posts = Post
+               .where(community_id: subscribed_community_ids)
+               .includes(:user, :community)
+      @posts = apply_post_sorting(@posts)
+      render json: @posts, each_serializer: PostSummarySerializer, status: :ok
     end
 
     private
