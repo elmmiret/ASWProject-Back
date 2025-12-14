@@ -42,8 +42,15 @@ class Api::V1::CommunitiesController < Api::V1::BaseController
       @communities = base_scope
     end
 
-    # 3. Renderizamos incluyendo los métodos virtuales que HEMOS CREADO en el select
-    render json: @communities.as_json(methods: [ :posts_size, :total_comments_count, :members_size ])
+    data = @communities.map do |community|
+      json = community.as_json(methods: [:posts_size, :total_comments_count, :members_size])
+      json["avatar"] = community.avatar.attached? ? rails_blob_url(community.avatar, only_path: false) : nil
+      json['banner'] = community.banner.attached? ? rails_blob_url(community.banner, only_path: false) : nil
+
+      json
+    end
+
+    render json: data
   end
 
   # GET /api/v1/communities/:id
@@ -60,6 +67,7 @@ class Api::V1::CommunitiesController < Api::V1::BaseController
         }
       }
     )
+    
     json_response["avatar"] = rails_blob_url(@community.avatar, only_path: false) if @community.avatar.attached?
     json_response["banner"] = rails_blob_url(@community.banner, only_path: false) if @community.banner.attached?
     json_response["posts_size"] = @community.posts.count

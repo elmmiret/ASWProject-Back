@@ -40,6 +40,10 @@ Rails.application.routes.draw do
       end
 
       resources :comments, only: [ :index, :show, :update, :destroy ] do
+        collection do
+          get 'subscribed'
+        end
+
         member do
           post "upvote"
           post "downvote"

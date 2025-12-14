@@ -5,7 +5,6 @@ class Api::V1::CommentsController < Api::V1::BaseController
   before_action :set_comment, only: [ :show, :update, :destroy, :upvote, :downvote ]
   before_action :authorize_user!, only: [ :update, :destroy ]
 
-  # GET /api/v1/posts/:post_id/comments
   # GET /api/v1/comments
   def index
     if params[:post_id].present?
