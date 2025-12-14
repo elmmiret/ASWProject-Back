@@ -43,6 +43,9 @@ Rails.application.routes.draw do
           post "save", to: "saves#create_comment"
           delete "save", to: "saves#destroy_comment"
         end
+        collection do
+          get :subscribed
+        end
       end
     end
   end

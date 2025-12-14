@@ -2,7 +2,7 @@ class CommentSummarySerializer < ActiveModel::Serializer
   attributes :id, :content, :created_at, :updated_at, :parent_id, :score, :post_id, :post_title,
     :community_id, :community_name, :community_title
 
-  belongs_to :user, serializer: UserSerializer
+  belongs_to :user, serializer: UserAvatarSerializer
 
   def post_id
     object.post_id
