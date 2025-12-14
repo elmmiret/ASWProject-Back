@@ -401,7 +401,7 @@ paths:
           description: Criterio de ordenación.
           schema:
             type: string
-            enum: [new, old, top]
+            enum: [new, old, top, comments]
             default: new
       responses:
         '200':
@@ -471,7 +471,7 @@ paths:
           description: Criterio de ordenación.
           schema:
             type: string
-            enum: [new, old, top]
+            enum: [new, old, top, comments]
             default: new
       responses:
         '200':
@@ -519,6 +519,14 @@ paths:
       tags: [Users, Saves]
       security:
         - ApiKeyAuth: []
+      parameters:
+        - in: query
+          name: sort
+          description: Criterio de ordenación.
+          schema:
+            type: string
+            enum: [new, old, top, comments]
+            default: new
       responses:
         '200':
           description: Posts guardados recuperados.
@@ -538,6 +546,14 @@ paths:
       tags: [Users, Saves]
       security:
         - ApiKeyAuth: []
+      parameters:
+        - in: query
+          name: sort
+          description: Criterio de ordenación.
+          schema:
+            type: string
+            enum: [new, old, top]
+            default: new
       responses:
         '200':
           description: Comentarios guardados recuperados.
@@ -944,7 +960,7 @@ paths:
           description: Criterio de ordenación.
           schema:
             type: string
-            enum: [top, new, old]
+            enum: [top, new, old, comments]
             default: new
       responses:
         '200':
