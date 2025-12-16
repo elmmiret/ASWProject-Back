@@ -43,7 +43,17 @@ class Api::V1::CommunitiesController < Api::V1::BaseController
     end
 
     # 3. Renderizamos incluyendo los métodos virtuales que HEMOS CREADO en el select
-    render json: @communities.as_json(methods: [ :posts_size, :total_comments_count, :members_size ])
+    communities_with_avatar = @communities.map do |community|
+      json = community.as_json(methods: [ :posts_size, :total_comments_count, :members_size ])
+      if community.avatar.attached?
+        json['avatar'] = rails_blob_url(community.avatar, only_path: false)
+      else
+        json['avatar'] = nil
+      end
+      json
+    end
+
+    render json: communities_with_avatar
   end
 
   # GET /api/v1/communities/:id
