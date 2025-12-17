@@ -45,8 +45,10 @@ class PostSerializer < ActiveModel::Serializer
   end
 
   def is_saved
-    # Check if a current_user exists and if they have saved this post
-    return false unless scope.present? # 'scope' is usually current_user in AMS
-    scope.saved_posts.exists?(id: object.id)
+    # --- ADD THIS LOG LINE TO DEBUG ---
+    Rails.logger.info "SERIALIZER DEBUG: Scope is #{scope.class} (ID: #{scope&.id})"
+
+    return false if scope.nil?
+    Save.exists?(user_id: scope.id, post_id: object.id)
   end
 end

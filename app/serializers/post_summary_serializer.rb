@@ -17,7 +17,7 @@ class PostSummarySerializer < ActiveModel::Serializer
 
   attributes :id, :title, :content, :score, :comments_count,
     :created_at, :updated_at, :url, :image_url,
-    :community_id, :community_name, :community_title
+    :community_id, :community_name, :community_title, :is_saved
 
   belongs_to :user, serializer: UserAvatarSerializer # Minimal user info
 
@@ -41,5 +41,10 @@ class PostSummarySerializer < ActiveModel::Serializer
 
   def community_title
     object.community.title if object.community
+  end
+
+  def is_saved
+    return false if scope.nil?
+    Save.exists?(user_id: scope.id, post_id: object.id)
   end
 end

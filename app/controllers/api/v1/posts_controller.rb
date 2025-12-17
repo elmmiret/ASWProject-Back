@@ -7,7 +7,7 @@ class Api::V1::PostsController < Api::V1::BaseController
     def index
       @posts = Post.all.includes(:user, :community)
       @posts = apply_post_sorting(@posts)
-      render json: @posts, each_serializer: PostSummarySerializer, status: :ok
+      render json: @posts, each_serializer: PostSummarySerializer, scope: current_user, scope_name: :current_user
     end
 
     # GET /api/v1/posts/:id
@@ -20,7 +20,7 @@ class Api::V1::PostsController < Api::V1::BaseController
           { replies: [ :user ] }
         ] }
       ).find(params[:id])
-      render json: @post, include: "**", status: :ok
+      render json: @post, include: "**", scope: current_user, scope_name: :current_user
     end
 
     # POST /api/v1/posts

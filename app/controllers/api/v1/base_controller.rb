@@ -4,7 +4,7 @@ module Api
       # Desactivamos la verificación CSRF para la API (importante)
       skip_before_action :verify_authenticity_token, raise: false
 
-      before_action :authenticate_user_with_api_key!
+      before_action :set_current_user_if_present
 
       rescue_from ActiveRecord::RecordNotFound, with: :not_found
       rescue_from ActionController::ParameterMissing, with: :bad_request
@@ -26,6 +26,19 @@ module Api
           render json: { error: "Unauthorized: Invalid API Key" }, status: :unauthorized
         end
       end
+
+      def set_current_user_if_present
+        api_key = request.headers["X-Api-Key"]
+        if api_key.present?
+          @current_user = User.find_by(api_key: api_key)
+          # --- ADD THIS LOG LINE TO DEBUG ---
+          Rails.logger.info "AUTH DEBUG: API Key found! User: #{@current_user&.id || 'None'}"
+        else
+          Rails.logger.info "AUTH DEBUG: No API Key header detected."
+        end
+      end
+
+      serialization_scope :current_user
 
       def current_user
         @current_user
