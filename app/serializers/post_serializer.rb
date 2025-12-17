@@ -16,7 +16,7 @@ class PostSerializer < ActiveModel::Serializer
 
   attributes :id, :title, :content, :score, :comments_count,
     :created_at, :updated_at, :url, :image_url,
-    :community_id, :community_name, :community_title
+    :community_id, :community_name, :community_title, :is_saved
 
   belongs_to :user, serializer: UserSerializer
 
@@ -42,5 +42,11 @@ class PostSerializer < ActiveModel::Serializer
 
   def community_title
     object.community.title if object.community
+  end
+
+  def is_saved
+    # Check if a current_user exists and if they have saved this post
+    return false unless scope.present? # 'scope' is usually current_user in AMS
+    scope.saved_posts.exists?(id: object.id)
   end
 end
