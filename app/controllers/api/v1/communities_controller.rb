@@ -77,6 +77,18 @@ class Api::V1::CommunitiesController < Api::V1::BaseController
     json_response["members_size"] = @community.subscriptions.count
 
     if json_response["posts"]
+      # Iteramos sobre cada hash de post en la respuesta JSON
+      json_response["posts"].each do |post_hash|
+        # Buscamos el objeto ActiveRecord correspondiente para acceder al attachment
+        post_obj = @community.posts.find { |p| p.id == post_hash["id"] }
+        
+        # Si el post tiene una imagen adjunta, generamos la URL
+        if post_obj&.image&.attached?
+          post_hash["image_url"] = rails_blob_url(post_obj.image, only_path: false)
+        end
+      end
+
+      # Ordenamos los posts por fecha de creación (más recientes primero)
       json_response["posts"].sort_by! { |p| p["created_at"] }.reverse!
     end
 
