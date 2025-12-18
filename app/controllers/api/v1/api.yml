@@ -6,7 +6,7 @@ info:
 servers:
   - url: http://localhost:3000
     description: Servidor de Desarrollo
-  - url: https://projecte-asw.onrender.com
+  - url: https://asw-project-fc3u.onrender.com
     description: Servidor de Producción
 
 components:
