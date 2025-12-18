@@ -7,7 +7,7 @@ class UserAvatarSerializer < ActiveModel::Serializer
     # Check the current environment to ensure the correct host is provided.
     if Rails.env.production?
       # Use the production domain you configured.
-      { host: "https://projecte-asw.onrender.com" }
+      { host: "https://asw-project-fc3u.onrender.com" }
     else
       # Use the standard development host.
       { host: "http://localhost:3000" }

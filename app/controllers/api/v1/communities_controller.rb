@@ -6,7 +6,7 @@ class Api::V1::CommunitiesController < Api::V1::BaseController
     # Check the current environment to ensure the correct host is provided.
     if Rails.env.production?
       # Use the production domain you configured.
-      { host: "https://projecte-asw.onrender.com" }
+      { host: "https://asw-project-fc3u.onrender.com" }
     else
       # Use the standard development host.
       { host: "http://localhost:3000" }
@@ -46,9 +46,9 @@ class Api::V1::CommunitiesController < Api::V1::BaseController
     communities_with_avatar = @communities.map do |community|
       json = community.as_json(methods: [ :posts_size, :total_comments_count, :members_size ])
       if community.avatar.attached?
-        json['avatar'] = rails_blob_url(community.avatar, only_path: false)
+        json["avatar"] = rails_blob_url(community.avatar, only_path: false)
       else
-        json['avatar'] = nil
+        json["avatar"] = nil
       end
       json
     end
@@ -81,7 +81,7 @@ class Api::V1::CommunitiesController < Api::V1::BaseController
       json_response["posts"].each do |post_hash|
         # Buscamos el objeto ActiveRecord correspondiente para acceder al attachment
         post_obj = @community.posts.find { |p| p.id == post_hash["id"] }
-        
+
         # Si el post tiene una imagen adjunta, generamos la URL
         if post_obj&.image&.attached?
           post_hash["image_url"] = rails_blob_url(post_obj.image, only_path: false)
